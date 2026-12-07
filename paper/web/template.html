@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phases on surfaces guide</title>
+<meta name="claude:search" content="A guided, interactive version of the paper by Algrabli and Shafrir on circle-valued Sobolev maps on closed surfaces. It explains why the least energy of the maps u times e^(i phi) is 2 pi times the shortest system of cuts that joins the vortices of u and carries its winding, derives the matching formula on the flat torus and the case of nonorientable surfaces, and has live figures of cuts, phases and vortices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&amp;display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="band top">
+  <div class="topin">
+    <h1>{{TITLE}}</h1>
+    <div class="authors">{{AUTHORS}}</div>
+  </div>
+</header>
+<div class="bar" id="bar">
+  <button type="button" id="tocbtn" aria-controls="side" aria-expanded="false">Contents</button>
+  <span id="bartitle"></span>
+</div>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Contents">
+    <div class="sidein">
+      <label class="switch"><input type="checkbox" id="proofs" checked> Show proofs</label>
+      <p class="hint">Hover over a reference number, a dotted term or a symbol such as <span class="cal">A</span> to preview it. Click to jump there; the Back button returns you.</p>
+      <h2 class="sh">Contents</h2>
+      <ol class="toc" id="toc">{{TOC}}</ol>
+      <details class="stm">
+        <summary>All numbered statements</summary>
+        <ol>{{STATEMENTS}}</ol>
+      </details>
+    </div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+{{BODY}}
+    </article>
+  </main>
+</div>
+<div id="defs" hidden>{{PREVIEWS}}</div>
+<div id="pop" class="pop" role="tooltip" hidden></div>
+<button type="button" id="back" class="back" hidden>&#8592; Back</button>
+<script src="torus.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

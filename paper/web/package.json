@@ -1,0 +1,12 @@
+{
+  "name": "phases-on-surfaces-web",
+  "private": true,
+  "description": "Builds index.html from ../main-expository.tex (python3 build.py)",
+  "dependencies": {
+    "katex": "0.16.9"
+  },
+  "scripts": {
+    "test": "node test-torus.js",
+    "build": "python3 build.py"
+  }
+}

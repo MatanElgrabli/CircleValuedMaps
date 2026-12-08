@@ -1,0 +1,803 @@
+\documentclass[11pt]{amsart}
+
+% A guided, self-contained version of
+%   M. Algrabli and I. Shafrir, "Phases and homology-constrained minimal
+%   connections on closed surfaces" (repository PhasesOnTorus, branch submission-v1).
+% The statements are those of the paper; the exposition is expanded.
+% The interactive web version is built from this file: see web/build.py.
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\BV}{\mathrm{BV}}
+\newcommand{\rd}{\mathrm{d}}
+\newcommand{\ri}{\mathrm{i}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mass}{\mathbf{M}}
+\newcommand{\Ic}{\mathbf{I}}
+\newcommand{\vol}{\mathrm{vol}_g}
+\newcommand{\Zforms}{\mathcal{Z}^1}
+\newcommand{\Aclass}{\mathcal{A}}
+\newcommand{\Lift}{\mathscr{L}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\Hone}{\mathcal{H}^1}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\bbr}[1]{[\![#1]\!]}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Deg}{deg}
+
+\title[Phases and minimal connections on closed surfaces: a guided proof]{Phases and minimal connections on closed surfaces: a guided proof}
+
+\author{Matan Algrabli}
+\address{Research Institute for Mathematical Sciences, Kyoto University, Kyoto 606-8502, Japan}
+\email{matana@kurims.kyoto-u.ac.jp}
+
+\author{Itai Shafrir}
+\address{Department of Mathematics, Technion -- Israel Institute of Technology, Haifa 3200003, Israel}
+\email{shafrir@technion.ac.il}
+
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+A map from a closed surface to the circle need not have a phase: vortices and winding around the handles of the surface prevent it. The least $W^{1,1}$ energy $\Sigma(u)$ of the maps $ue^{\ri\varphi}$ measures how far a map $u$ is from having one. We explain why $\Sigma(u)$ is $2\pi$ times the least total length of a system of oriented curves that joins the vortices of $u$ and carries its winding, and why removing the winding condition gives the relaxed energy $\Sigma'(u)$, the length of a minimal connection. On flat tori the first formula is an explicit matching problem with one lattice constraint. Nonorientable surfaces are treated on the orientation cover. This answers Open Problem~31 of Brezis and Mironescu. The exposition assumes Sobolev spaces and differential forms on surfaces; the tools beyond that are collected in Section~\ref{sec:tools} or stated where they are used.
+\end{abstract}
+
+\maketitle
+
+\section{The question and the answer}\label{sec:question}
+
+A map from a surface to the unit circle $\Sph^1\subset\C$ is locally of the form $e^{\ri\varphi}$ for a real function $\varphi$, a \emph{phase}. On the whole surface a phase can fail to exist, for two different reasons. We measure the failure by an energy, and the answer is a length.
+
+\subsection*{Setting}
+Throughout, $(M,g)$ is a smooth, closed, connected Riemannian surface; it is oriented until Section~\ref{sec:nonorientable}. Lengths, the norm $|\cdot|_g$ of a $1$-form and the area measure $\vol$ are those of $g$. For $u=u_1+\ri u_2\in W^{1,1}(M;\Sph^1)$ put
+\[
+j(u)=u_1\rd u_2-u_2\rd u_1 .
+\]
+This $1$-form is the derivative of the phase: if $u=e^{\ri\varphi}$ on an open set, with $\varphi$ real and smooth, then $j(u)=\rd\varphi$ there. In general, differentiating $|u|^2=1$ gives $u_1\rd u_1+u_2\rd u_2=0$, hence $\rd u=\ri u\,j(u)$, and so
+\begin{equation}\label{eq:j-norm}
+|j(u)|_g=|\rd u|_g\quad\text{almost everywhere},\qquad j(ue^{\ri\varphi})=j(u)+\rd\varphi\quad\text{for }\varphi\in W^{1,1}(M;\R).
+\end{equation}
+We compare $u$ with the maps that differ from it by a factor that has a phase,
+\[
+E(u)=\bigl\{ue^{\ri\varphi}:\varphi\in W^{1,1}(M;\R)\bigr\}.
+\]
+By \eqref{eq:j-norm}, the least energy in this class is
+\begin{equation}\label{eq:sigma-definition}
+\Sigma(u)=\inf_{v\in E(u)}\int_M|\rd v|_g\dd\vol=\inf_{\varphi\in W^{1,1}(M;\R)}\int_M|j(u)-\rd\varphi|_g\dd\vol ,
+\end{equation}
+the distance in $L^1$ from $j(u)$ to the gradients. If $u$ itself has a phase in $W^{1,1}$, then $j(u)$ is a gradient and $\Sigma(u)=0$. Allowing in addition a smooth circle-valued factor gives the \emph{relaxed energy}
+\begin{equation}\label{eq:sigmap-definition}
+\Sigma'(u)=\inf_{v\in C^\infty(M;\Sph^1)}\Sigma(u\overline v)\le\Sigma(u).
+\end{equation}
+Open Problem~31 of Brezis and Mironescu \cite[p.~429]{BrezisMironescu2021} asks for geometric formulas for $\Sigma$ and $\Sigma'$ on closed surfaces.
+
+\subsection*{Two obstructions}
+Figure~\ref{fig:field} shows, on the flat torus $\T^2=\R^2/(2\pi\Z)^2$, the two reasons why a phase can fail to exist.
+
+\emph{Winding.} For integers $D_1,D_2$ the map $u=e^{\ri(D_1x+D_2y)}$ is smooth, but $D_1x+D_2y$ is not a function on the torus: it increases by $2\pi D_1$ along every horizontal circle and by $2\pi D_2$ along every vertical one. Here $j(u)=D_1\rd x+D_2\rd y$. To bound $\Sigma(u)$ from below, let $\beta=e_1\rd x+e_2\rd y$ be a constant form with $e_1^2+e_2^2=1$. For $1$-forms $\alpha,\beta$ on a surface, $\alpha\wedge\beta=f\,\vol$ with $|f|\le|\alpha|_g|\beta|_g$, and $\int_{\T^2}\rd\varphi\wedge\beta=0$ because $\beta$ is closed. Therefore
+\[
+\int_{\T^2}|j(u)-\rd\varphi|\dd x\dd y\ \ge\ \int_{\T^2}\bigl(j(u)-\rd\varphi\bigr)\wedge\beta=4\pi^2(D_1e_2-D_2e_1).
+\]
+The best choice of $(e_1,e_2)$ gives $\Sigma(u)\ge4\pi^2\sqrt{D_1^2+D_2^2}$, and $\varphi=0$ gives equality. On the other hand $u$ is smooth, so $v=u$ is allowed in \eqref{eq:sigmap-definition}. Hence
+\begin{equation}\label{eq:plane-wave}
+\Sigma\bigl(e^{\ri(D_1x+D_2y)}\bigr)=4\pi^2\sqrt{D_1^2+D_2^2},\qquad\Sigma'\bigl(e^{\ri(D_1x+D_2y)}\bigr)=0 .
+\end{equation}
+Winding is the obstruction that $\Sigma$ sees and $\Sigma'$ does not.
+
+\emph{Vortices.} In a chart, the map $z/|z|=e^{\ri\theta}$ is smooth away from the origin and lies in $W^{1,1}$, since its derivative has norm $1/r$. Its phase $\theta$ increases by $2\pi$ around every circle centred at the origin, so no neighbourhood of the origin carries a continuous phase, and no smooth factor can change that. Both $\Sigma$ and $\Sigma'$ see vortices.
+
+\begin{definition}\label{def:vortex}
+Unless stated otherwise, $u$ is continuous outside a finite set:
+\begin{equation}\label{eq:assumptions}
+u\in W^{1,1}(M;\Sph^1)\cap C(M\setminus A;\Sph^1),\qquad A\subset M\ \text{finite}.
+\end{equation}
+For $a\in A$ let $d_a\in\Z$ be the degree of $u$ on a small positively oriented circle around $a$, that is, the number of turns that $u$ makes around $\Sph^1$ along it. A point $a$ with $d_a\ne0$ is a \emph{vortex} of $u$, \emph{positive} or \emph{negative} according to the sign of $d_a$. The \emph{vortex measure} of $u$ is
+\begin{equation}\label{eq:charges}
+B_u=\sum_{a\in A}d_a\delta_a=\sum_{i=1}^m\bigl(\delta_{P_i}-\delta_{N_i}\bigr),
+\end{equation}
+where $P_1,\dots,P_m$ and $N_1,\dots,N_m$ list the positive and the negative vortices, each repeated $|d_a|$ times.
+\end{definition}
+
+The two lists have the same length because $\sum_ad_a=0$ on a closed surface (Section~\ref{sec:jacobian}). The case $m=0$ is allowed.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.8\textwidth}{\centering Interactive figure in the web version: a map to the circle on the flat torus, drawn by colour and by arrows, with an optimal cut.}}
+\caption{A map $u:\T^2\to\Sph^1$ on the square $[0,2\pi]^2$, whose opposite edges are identified. The colour is the argument of $u$, and the arrows are its values. Winding shows as colours that run through the whole circle along a closed path; at a vortex all colours meet (dot: positive, ring: negative). The view \emph{in space} glues the square into a torus, as the surface of a doughnut; an arrow at angle $\psi$ points $\cos\psi$ along the circles $y=\mathrm{const}$ and $\sin\psi$ along the circles $x=\mathrm{const}$. Drag it to turn it. The thick curve is a shortest cut that carries the winding: a phase of $u$ exists away from it and jumps by $2\pi$ across it, and $\Sigma(u)$ is $2\pi$ times its length.}
+\label{fig:field}
+\end{figure}
+
+\subsection*{The answer}
+A phase that is allowed to jump always exists, and it has to jump: across curves that end at the vortices, and across closed curves that account for the winding. The main theorem says that $\Sigma(u)$ is $2\pi$ times the least total length of such curves.
+
+A \emph{cut system} for $u$ is a finite family $\cC$ of oriented Lipschitz curves in $M$ that consists of $m$ arcs $\gamma_1,\dots,\gamma_m$, where $\gamma_i$ runs from $N_{\sigma(i)}$ to $P_i$ for some permutation $\sigma$ of $\{1,\dots,m\}$, and of finitely many closed curves. We write $\length(\cC)$ for the sum of the lengths of its curves and $\int_{\cC}\omega$ for the sum of the integrals of a $1$-form $\omega$ over them. The cut system \emph{carries the winding of $u$} if
+\begin{equation}\label{eq:winding}
+\int_{\cC}\omega=\frac1{2\pi}\int_Mj(u)\wedge\omega\qquad\text{for every smooth closed $1$-form $\omega$ on $M$.}
+\end{equation}
+For an exact form $\omega=\rd f$ both sides equal $\sum_ad_af(a)$, the right side by fact (J1) of Section~\ref{sec:jacobian}. So \eqref{eq:winding} amounts to $2\operatorname{genus}(M)$ equations, one for each member of a basis of the first de Rham cohomology; on a sphere it is empty.
+
+\begin{theorem}[The surface formulas]\label{thm:main}
+Under \eqref{eq:assumptions},
+\begin{equation}\label{eq:thm-sigma}
+\Sigma(u)=2\pi\min\bigl\{\length(\cC):\ \cC\text{ is a cut system for $u$ that carries the winding of $u$}\bigr\}
+\end{equation}
+and
+\begin{equation}\label{eq:thm-sigmap}
+\Sigma'(u)=2\pi\min\bigl\{\length(\cC):\ \cC\text{ is a cut system for $u$}\bigr\}
+=2\pi\min_{\sigma}\sum_{i=1}^m\dist_g\bigl(N_{\sigma(i)},P_i\bigr),
+\end{equation}
+where $\sigma$ runs over the permutations of $\{1,\dots,m\}$ and the last minimum is $0$ if $m=0$. Both minima over cut systems are attained, by curves that are geodesics away from their endpoints.
+\end{theorem}
+
+The second formula is the length of a \emph{minimal connection} of the vortices, in the sense of Brezis, Coron and Lieb \cite{BCL1986}: the positive and negative vortices are matched in the cheapest way. The first formula adds the winding, and the two cannot be paid for separately. In the last example of Figure~\ref{fig:field}, a pair of vortices at horizontal distance $a<\pi$ is multiplied by $e^{\ri x}$. Then $\Sigma'(u)=2\pi a$, the winding alone would cost $4\pi^2$ by \eqref{eq:plane-wave}, and (Example~\ref{ex:one-pair})
+\[
+\Sigma(u)=2\pi\sqrt{a^2+4\pi^2}<2\pi a+4\pi^2 :
+\]
+one arc that goes once around the torus is shorter than a short arc together with a closed geodesic.
+
+\subsection*{Context}
+Circle-valued Sobolev maps, their liftings and their Jacobians are the subject of the book \cite{BrezisMironescu2021}. Liftings of bounded variation with the optimal constant were obtained by Dávila and Ignat \cite{DavilaIgnat2003}. The interplay between $W^{1,1}$ maps into $\Sph^1$, their liftings and minimal connections was developed by Brezis, Mironescu and Ponce \cite{BMP2005}; see also \cite{BBM2004} for $H^{1/2}$ maps and \cite{ABL1988} for minimal connections and the co-area formula. The classes $E(u)$ and the distances between them were studied in \cite{BMS2018}. The relation between liftings and Plateau problems for integral currents is developed by Canevari and Le \cite[Theorem~B]{CanevariLe2026} for torus-valued maps on Euclidean space. Here the target is the circle, and the topology of the source forces a prescribed homology class.
+
+\subsection*{Plan}
+The proof combines three ideas; Figure~\ref{fig:roadmap} shows how the results depend on one another.
+\begin{enumerate}
+\item \emph{Phases are cuts} (Section~\ref{sec:cuts}). The jumps of a phase of bounded variation, oriented and counted with multiplicity, form a current with boundary $B_u$ that carries the winding of $u$, and every such current arises in this way. Since $\Sigma(u)$ is the least total jump of a phase, it is $2\pi$ times the least mass of such a current (Theorem~\ref{thm:currents}).
+\item \emph{Smooth factors move the winding} (Section~\ref{sec:relaxed}). Replacing $u$ by $u\overline v$ with $v$ smooth keeps the vortices and shifts the winding, and every shift occurs. So $\Sigma'(u)$ is the least mass without the winding condition, which is a matching problem (Proposition~\ref{prop:relaxed}).
+\item \emph{Currents are made of curves} (Sections~\ref{sec:curves} and~\ref{sec:torus}). A current of least mass is a finite system of geodesic arcs and closed geodesics, which gives Theorem~\ref{thm:main}. Lifted to the universal cover, the curves are compared with geodesics there; on a flat torus this turns the minimum into a matching problem with lattice vectors (Theorem~\ref{thm:torus}).
+\end{enumerate}
+Section~\ref{sec:nonorientable} treats nonorientable surfaces on their orientation cover, and Section~\ref{sec:complements} describes the classes $E(u)$, maps with infinitely many vortices, and an annulus.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.8\textwidth}{\centering Interactive figure in the web version: the dependency chart of the results.}}
+\caption{The logical structure. An arrow means that the result at its tail is used in the proof of the result at its head. Select a box to see what its proof uses and what relies on it.}
+\label{fig:roadmap}
+\end{figure}
+
+\section{Tools}\label{sec:tools}
+
+\subsection{Degree and the Jacobian}\label{sec:jacobian}
+
+A continuous map $w$ from an oriented circle $c$ to $\Sph^1$ has a \emph{degree} $\Deg w\in\Z$, the number of turns it makes. If $w$ is absolutely continuous, then
+\begin{equation}\label{eq:degree}
+\Deg w=\frac1{2\pi}\int_cj(w),
+\end{equation}
+because $j(w)$ is the derivative of a continuous phase along $c$.
+
+The \emph{distributional Jacobian} of $u\in W^{1,1}(M;\Sph^1)$ is $Ju=\frac12\rd j(u)$; explicitly, $\langle Ju,f\rangle=\frac12\int_Mj(u)\wedge\rd f$ for smooth $f$. For a smooth map into $\C$ this is $\rd u_1\wedge\rd u_2$, which vanishes when the values lie on the circle. We use two facts.
+\begin{itemize}
+\item[(J1)] \emph{The Jacobian counts the vortices} \cite[Theorem~2.1]{BrezisMironescu2021}. Under \eqref{eq:assumptions}, $Ju=\pi\sum_{a\in A}d_a\delta_a=\pi B_u$, that is,
+\[
+\int_Mj(u)\wedge\rd f=2\pi\sum_{a\in A}d_af(a)\qquad\text{for every smooth $f$.}
+\]
+This is Stokes' formula on $M$ with small discs around the points of $A$ removed: there $\rd j(u)=0$, and by \eqref{eq:degree} the integral of $j(u)$ over the boundary of the disc around $a$ is $2\pi d_a$. Taking $f=1$ gives $\sum_ad_a=0$.
+\item[(J2)] \emph{Factorization} \cite[Proposition~14.2 and Section~14.6.2]{BrezisMironescu2021}. For $u,w\in W^{1,1}(M;\Sph^1)$,
+\[
+Jw=Ju\quad\Longleftrightarrow\quad w=u\,\overline v\,e^{\ri\varphi}\ \text{ for some }v\in C^\infty(M;\Sph^1)\text{ and }\varphi\in W^{1,1}(M;\R).
+\]
+In particular, a map with $Jw=0$ is a smooth map times a map that has a phase in $W^{1,1}$.
+\end{itemize}
+
+\subsection{Functions of bounded variation and liftings}\label{sec:bv}
+
+A function $\phi\in L^1(M)$ has \emph{bounded variation} if its distributional derivative $D\phi$ is a finite measure with values in the covectors; $|D\phi|(M)$ is its total variation. Such a measure splits as
+\[
+D\phi=\nabla\phi\,\vol+D^s\phi,\qquad D^s\phi=(\phi^+-\phi^-)\,\nu_\phi\,\Hone\llcorner J_\phi+D^c\phi ,
+\]
+where $\nabla\phi\in L^1$ is the absolutely continuous part and $D^s\phi$ is the part singular with respect to area. The singular part consists of the jump part and the Cantor part $D^c\phi$. The \emph{jump set} $J_\phi$ is a countable union of pieces of Lipschitz curves, up to a set of zero length; $\phi$ has one-sided limits $\phi^-<\phi^+$ on its two sides, $\nu_\phi$ is the unit normal that points to the side of $\phi^+$, $\Hone$ measures length, and $\Hone\llcorner J_\phi$ is its restriction to $J_\phi$. The Sobolev space $W^{1,1}(M)$ consists of the functions with $D^s\phi=0$. The indicator function of a smooth domain $\Omega$ has $D1_\Omega=\nu\,\Hone\llcorner\partial\Omega$, with $\nu$ the inner normal. See \cite{AFP2000}.
+
+A \emph{lifting} of $u$, or \emph{phase} of bounded variation, is an element of
+\[
+\Lift(u)=\bigl\{\phi\in\BV(M;\R):\ e^{\ri\phi}=u\ \text{almost everywhere}\bigr\}.
+\]
+Two liftings $\phi_1,\phi_2$ of $u$ differ by $2\pi k$ with $k=(\phi_1-\phi_2)/(2\pi)\in\BV(M;\Z)$, since $e^{\ri(\phi_1-\phi_2)}=1$ almost everywhere. The analytic input of the whole proof consists of the following two facts.
+\begin{itemize}
+\item[(L1)] \emph{Optimal liftings} \cite[Theorem~1.5$'$, p.~405, and Section~14.6.2]{BrezisMironescu2021}. The set $\Lift(u)$ is not empty, and
+\[
+\Sigma(u)=\min_{\phi\in\Lift(u)}|D^s\phi|(M).
+\]
+\item[(L2)] \emph{Liftings only jump, by multiples of $2\pi$} \cite[Theorem~3.96]{AFP2000}. If $\phi\in\Lift(u)$, then
+\[
+\nabla\phi=j(u)\ \text{ almost everywhere},\qquad D^c\phi=0,\qquad\phi^+-\phi^-\in2\pi\Z\ \text{ on }J_\phi .
+\]
+This is the chain rule in $\BV$, applied to $\cos\phi=u_1$ and $\sin\phi=u_2$.
+\end{itemize}
+
+In words, (L1) says that the distance from $j(u)$ to the gradients is the least total jump of a phase. The inequality $\Sigma(u)\le|D^s\phi|(M)$ comes from smoothing: a jump of $2\pi$ across a curve can be spread over a thin strip at a cost of about $2\pi$ per unit length, as the dipole of Section~\ref{sec:relaxed} does for a segment. The substance of (L1) is the existence of a lifting whose jumps cost no more than $\Sigma(u)$.
+
+\subsection{Currents}\label{sec:currents}
+
+A \emph{$k$-current} on $M$ is a continuous linear functional on the smooth $k$-forms. We need three kinds.
+\begin{itemize}
+\item A finite sum of point masses $\sum_ad_a\delta_a$ is a $0$-current; it acts on functions.
+\item An oriented Lipschitz curve $\gamma:[0,1]\to M$ defines the $1$-current $\bbr{\gamma}(\omega)=\int_\gamma\omega$, and a $1$-form $\alpha\in L^1$ defines the $1$-current $\omega\mapsto\int_M\alpha\wedge\omega$.
+\item A function $f\in L^1(M)$ defines the $2$-current $\bbr{f}(\eta)=\int_Mf\eta$, where the orientation of $M$ is used.
+\end{itemize}
+The \emph{boundary} of a current is $\partial T(\omega)=T(\rd\omega)$, so that $\partial\partial T=0$. Thus $\partial\bbr{\gamma}=\delta_{\gamma(1)}-\delta_{\gamma(0)}$, and $\partial\bbr{1_\Omega}$ is the boundary curve of a smooth domain $\Omega$, oriented with $\Omega$ on its left, by Stokes' formula. A current without boundary is a \emph{cycle}.
+
+The \emph{mass} of a $1$-current is $\Mass(T)=\sup\{T(\omega):|\omega|_g\le1\text{ everywhere}\}$. The mass of $\bbr{\gamma}$ is at most the length of $\gamma$, with equality if $\gamma$ is injective, and the mass of $\omega\mapsto\int_M\alpha\wedge\omega$ is $\int_M|\alpha|_g\dd\vol$.
+
+A $1$-current is \emph{integer rectifiable} if
+\[
+T(\omega)=\int_R\theta\,\omega(t)\dd\Hone
+\]
+for a set $R\subset M$ that is a countable union of pieces of Lipschitz curves, a unit tangent field $t$ on $R$, and an integer-valued multiplicity $\theta$ with $\Mass(T)=\int_R|\theta|\dd\Hone<\infty$. It is \emph{integral} if in addition its boundary is a finite sum of point masses with integer coefficients. We write $\Ic_1(M)$ for the integral $1$-currents and $\Zforms(M)$ for the smooth closed $1$-forms. Currents are understood in the sense of Federer and Fleming \cite{Federer1969}; for integral currents on a compact Riemannian manifold this agrees with the metric theory of Ambrosio and Kirchheim \cite{AmbrosioKirchheim2000}, in which fact (C2) is proved. We use three facts.
+\begin{itemize}
+\item[(C1)] \emph{Cycles that bound.} If $Z\in\Ic_1(M)$ is a cycle and $Z(\omega)=0$ for every $\omega\in\Zforms(M)$, then $Z=\partial\bbr{k}$ for some $k\in\BV(M;\Z)$. Indeed, the homology of integral currents is the singular homology with integer coefficients \cite[Section~4.4.1]{Federer1969}, and $H_1(M;\Z)$ has no torsion, so $Z$ bounds an integral $2$-current. Every integral $2$-current in $M$ is $\bbr{k}$ with $k\in\BV(M;\Z)$ \cite[Theorem~3.7]{AmbrosioKirchheim2000}. The smooth counterpart is Poincaré duality for de Rham cohomology \cite[Section~5]{BottTu1982}: a smooth closed $1$-form $\alpha$ with $\int_M\alpha\wedge\omega=0$ for every $\omega\in\Zforms(M)$ is exact.
+\item[(C2)] \emph{Decomposition into curves} \cite[Theorem~5.3]{BonicattoDelNinPasqualetto2022}. Every $T\in\Ic_1(M)$ is a sum $\sum_n\bbr{\gamma_n}$ of at most countably many oriented Lipschitz curves, each an arc or a closed curve, without cancellation:
+\[
+\Mass(T)=\sum_n\length(\gamma_n),\qquad\Mass(\partial T)=\sum_n\Mass(\partial\bbr{\gamma_n}).
+\]
+If $\partial T=B_u$, the second equality leaves exactly $m$ arcs. They start at the negative vortices and end at the positive ones, and use each $N_i$ and each $P_i$ once. All other curves are closed.
+\item[(C3)] \emph{Compactness} \cite[Section~4.2.17]{Federer1969}. A sequence in $\Ic_1(M)$ with bounded mass and bounded boundary mass has a subsequence that converges on every smooth form to an element of $\Ic_1(M)$, and the mass is lower semicontinuous under this convergence.
+\end{itemize}
+
+\section{Phases are cuts}\label{sec:cuts}
+
+\subsection{The current of a map}
+
+The $1$-form $j(u)$ defines the $1$-current
+\begin{equation}\label{eq:Tu}
+T_u(\omega)=\frac1{2\pi}\int_Mj(u)\wedge\omega ,
+\end{equation}
+of mass $\frac1{2\pi}\int_M|\rd u|_g\dd\vol$. By (J1),
+\begin{equation}\label{eq:boundary-Tu}
+\partial T_u(f)=T_u(\rd f)=\sum_{a\in A}d_af(a),\qquad\text{that is,}\qquad\partial T_u=B_u .
+\end{equation}
+In a chart, $j(u)\wedge\omega=\omega(X)\dd x\dd y$ for the vector field $X=(-j_2,j_1)$, which is $j(u)$ turned by a right angle. So $T_u$ is a flow along the level lines of the phase, with one unit of flux for each $2\pi$ of phase, and \eqref{eq:boundary-Tu} says that its flow lines leave the negative vortices and arrive at the positive ones (Figure~\ref{fig:flow}). The flux across a closed curve, in these units, is the degree of $u$ on it, by \eqref{eq:degree}.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.8\textwidth}{\centering Interactive figure in the web version: the current $T_u$ as a flow of small arrows.}}
+\caption{The current $T_u$ as a flow on the torus. The small arrows move along $X=(-j_2,j_1)$ over the colours of the argument of $u$, so they follow the level lines of the phase, faster where $|\rd u|$ is larger. They leave the negative vortices (rings) and arrive at the positive ones (dots), and winding makes them cross the square. The last example is the map $v_c$ of Lemma~\ref{lem:classes}: its flow runs along a collar of the closed curve $c$. The thick curve is a shortest admissible cut (Definition~\ref{def:admissible}): it has the boundary and the winding of the flow, but it is concentrated on curves.}
+\label{fig:flow}
+\end{figure}
+
+The current $T_u$ has the boundary and the winding of $u$, but it is spread over the surface. The admissible cuts are the currents with the same two properties that are concentrated on curves.
+
+\begin{definition}\label{def:admissible}
+The class of \emph{admissible cuts} of $u$ is
+\begin{equation}\label{eq:admissible}
+\Aclass(u)=\bigl\{T\in\Ic_1(M):\ \partial T=B_u,\quad T(\omega)=T_u(\omega)\ \text{for every }\omega\in\Zforms(M)\bigr\}.
+\end{equation}
+\end{definition}
+
+A cut system $\cC$ defines the integral current $T_{\cC}=\sum_{\gamma\in\cC}\bbr{\gamma}$, with $\partial T_{\cC}=B_u$ and $\Mass(T_{\cC})\le\length(\cC)$, and $\cC$ carries the winding of $u$ in the sense of \eqref{eq:winding} exactly when $T_{\cC}\in\Aclass(u)$.
+
+\subsection{The dictionary}
+
+\begin{lemma}[Phases and cuts]\label{lem:lifting-current}
+For $\phi\in\Lift(u)$ define the \emph{cut current}
+\begin{equation}\label{eq:cut-current}
+T_\phi=T_u+\partial\bbr{\phi/(2\pi)} .
+\end{equation}
+\begin{enumerate}
+\item[(a)] $T_\phi$ is the jump set of $\phi$, oriented so that the larger value of $\phi$ lies on its left, with multiplicity $(\phi^+-\phi^-)/(2\pi)$. In formulas,
+\[
+T_\phi(\omega)=-\frac1{2\pi}\int_MD^s\phi\wedge\omega=\int_{J_\phi}\frac{\phi^+-\phi^-}{2\pi}\,\omega(t_\phi)\dd\Hone ,
+\]
+where $t_\phi$ is the unit tangent of $J_\phi$ that has $\nu_\phi$ on its left.
+\item[(b)] $T_\phi\in\Aclass(u)$ and $2\pi\Mass(T_\phi)=|D^s\phi|(M)$.
+\item[(c)] Every element of $\Aclass(u)$ is $T_\phi$ for some $\phi\in\Lift(u)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\omega$ be a smooth $1$-form. By the definition of the distributional derivative,
+\[
+\partial\bbr{\phi/(2\pi)}(\omega)=\frac1{2\pi}\int_M\phi\,\rd\omega=-\frac1{2\pi}\int_MD\phi\wedge\omega .
+\]
+By (L2), $D\phi=j(u)\,\vol+D^s\phi$, where the gradient is identified with its covector, and $D^s\phi=(\phi^+-\phi^-)\,\nu_\phi\,\Hone\llcorner J_\phi$. The term with $j(u)$ cancels $T_u(\omega)$, which gives the first equality. For a unit covector $\nu$ and the unit vector $t$ that has $\nu$ on its left, $\nu\wedge\omega=-\omega(t)\,\vol$. This gives the second equality.
+
+(b) By (L2) the multiplicity $(\phi^+-\phi^-)/(2\pi)$ is a positive integer, so by (a) the current $T_\phi$ is integer rectifiable and its mass is
+\[
+\int_{J_\phi}\frac{\phi^+-\phi^-}{2\pi}\dd\Hone=\frac{|D^s\phi|(M)}{2\pi}.
+\]
+Its boundary is $\partial T_u=B_u$, because $\partial\partial=0$; this is a finite sum of point masses with integer coefficients, so $T_\phi\in\Ic_1(M)$. If $\omega$ is closed, then $\partial\bbr{\phi/(2\pi)}(\omega)=\bbr{\phi/(2\pi)}(\rd\omega)=0$, so $T_\phi(\omega)=T_u(\omega)$.
+
+(c) Fix $\phi_0\in\Lift(u)$, which exists by (L1), and let $T\in\Aclass(u)$. Then $T-T_{\phi_0}$ is an integral cycle that vanishes on $\Zforms(M)$. By (C1) it equals $\partial\bbr{k}$ for some $k\in\BV(M;\Z)$. The function $\phi=\phi_0+2\pi k$ is a lifting of $u$, and $T_\phi=T_{\phi_0}+\partial\bbr{k}=T$.
+\end{proof}
+
+\begin{theorem}[$\Sigma$ as a least mass]\label{thm:currents}
+The class $\Aclass(u)$ is not empty,
+\begin{equation}\label{eq:main-sigma}
+\Sigma(u)=2\pi\min_{T\in\Aclass(u)}\Mass(T),
+\end{equation}
+and the minimum is attained. Moreover, for any $T_0\in\Aclass(u)$,
+\begin{equation}\label{eq:affine-class}
+\Aclass(u)=\bigl\{T_0+\partial\bbr{k}:\ k\in\BV(M;\Z)\bigr\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:lifting-current}, the map $\phi\mapsto T_\phi$ sends $\Lift(u)$ onto $\Aclass(u)$, and $2\pi\Mass(T_\phi)=|D^s\phi|(M)$. So (L1) gives \eqref{eq:main-sigma}, and an optimal lifting gives a minimizer. Two liftings differ by $2\pi k$ with $k\in\BV(M;\Z)$ (Section~\ref{sec:bv}), so their cut currents differ by $\partial\bbr{k}$; this is \eqref{eq:affine-class}.
+\end{proof}
+
+Formula \eqref{eq:affine-class} describes how a cut can be moved. Adding $2\pi$ to the phase on a region $\Omega$ adds the boundary of $\Omega$ to the cut; where the new jump cancels an old one, the cut disappears. All admissible cuts of $u$ are obtained from one of them in this way. Figure~\ref{fig:cut} shows three members of the class for one map.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.8\textwidth}{\centering Interactive figure in the web version: three phases of one map on the torus and their cuts.}}
+\caption{Three phases of one map and their cuts. The map is the last one of Figure~\ref{fig:field}: a pair of vortices together with one turn of winding in the horizontal direction. The shading shows a phase $\phi$ of $u$, on a scale from light to dark. It is continuous except across the cut $T_\phi$ (thick, with its orientation), where it jumps by $2\pi$ and is larger on the left. The first cut is the shortest. The second consists of the shortest arc between the vortices and a closed curve. The third adds $2\pi$ to the first phase on a disc, which adds the boundary of the disc to the cut.}
+\label{fig:cut}
+\end{figure}
+
+\section{Smooth factors move the winding}\label{sec:relaxed}
+
+Let $v\in C^\infty(M;\Sph^1)$. Then $j(v)$ is a smooth closed form, and $u\overline v$ satisfies \eqref{eq:assumptions} with the same degrees $d_a$. Hence
+\begin{equation}\label{eq:shift}
+j(u\overline v)=j(u)-j(v),\qquad B_{u\overline v}=B_u,\qquad T_{u\overline v}=T_u-T_v ,
+\end{equation}
+and $T_v$ is a cycle. So the factor $\overline v$ leaves the boundary condition in \eqref{eq:admissible} unchanged and shifts the winding condition by $T_v$. Every shift by a cycle occurs:
+
+\begin{lemma}[Smooth maps realize every winding]\label{lem:classes}
+For every cycle $Z\in\Ic_1(M)$ there is $v\in C^\infty(M;\Sph^1)$ such that $T_v(\omega)=Z(\omega)$ for every $\omega\in\Zforms(M)$.
+\end{lemma}
+
+\begin{proof}
+\emph{One curve.} Let $c$ be a smooth simple closed curve in $M$, with an orientation. It has a collar $U$ on its left, bounded by $c$ and by a parallel curve $c'$. Let $\chi$ be a smooth function on $U$ that equals $0$ near $c$ and $1$ near $c'$. The map $v_c$ that equals $e^{-2\pi\ri\chi}$ on $U$ and $1$ elsewhere is smooth, and it turns once across the collar (last example of Figure~\ref{fig:flow}). For a closed form $\omega$, Stokes' formula on $U$ gives
+\[
+T_{v_c}(\omega)=-\int_U\rd\chi\wedge\omega=-\int_U\rd(\chi\omega)=\int_{c'}\omega=\int_c\omega .
+\]
+Here the boundary of $U$ consists of $c$, where $\chi=0$, and of $c'$ with the reversed orientation; the last equality holds because $c$ and $c'$ bound $U$ and $\omega$ is closed.
+
+\emph{Products.} As in \eqref{eq:shift}, $T_{vw}=T_v+T_w$ and $T_{\overline v}=-T_v$ for smooth $v$ and $w$.
+
+\emph{The general case.} The group $H_1(M;\Z)$ is generated by the classes of finitely many smooth simple closed curves $c_1,\dots,c_q$, and the homology of integral currents is the singular homology \cite[Section~4.4.1]{Federer1969}. So there are integers $n_1,\dots,n_q$ such that $Z-\sum_in_i\bbr{c_i}$ is the boundary of an integral $2$-current. Then $Z(\omega)=\sum_in_i\int_{c_i}\omega$ for every closed $\omega$, and $v=\prod_iv_{c_i}^{n_i}$ has the required property.
+\end{proof}
+
+On the torus the lemma is explicit: $v=e^{\ri(ax+by)}$ has $T_v(\rd x)=-2\pi b$ and $T_v(\rd y)=2\pi a$, and by Section~\ref{sec:displacement} these two numbers determine $T_v$ on closed forms.
+
+\begin{proposition}[$\Sigma'$ as a matching problem]\label{prop:relaxed}
+The relaxed energy is
+\begin{equation}\label{eq:main-sigmap}
+\Sigma'(u)=2\pi\min\bigl\{\Mass(T):\ T\in\Ic_1(M),\ \partial T=B_u\bigr\}
+=2\pi\min_{\sigma}\sum_{i=1}^m\dist_g\bigl(N_{\sigma(i)},P_i\bigr),
+\end{equation}
+and both minima are attained.
+\end{proposition}
+
+\begin{proof}
+We first show that
+\begin{equation}\label{eq:union}
+\bigcup_{v\in C^\infty(M;\Sph^1)}\Aclass(u\overline v)=\bigl\{T\in\Ic_1(M):\ \partial T=B_u\bigr\}.
+\end{equation}
+The left side is contained in the right side by \eqref{eq:shift}. Conversely, let $T\in\Ic_1(M)$ with $\partial T=B_u$, and fix $T_0\in\Aclass(u)$. Then $T_0-T$ is a cycle, and Lemma~\ref{lem:classes} gives a smooth $v$ with $T_v=T_0-T$ on closed forms. For closed $\omega$,
+\[
+T(\omega)=T_0(\omega)-T_v(\omega)=T_u(\omega)-T_v(\omega)=T_{u\overline v}(\omega),
+\]
+so $T\in\Aclass(u\overline v)$. Now apply \eqref{eq:main-sigma} to each $u\overline v$ and take the infimum over $v$: by \eqref{eq:union}, $\Sigma'(u)$ is $2\pi$ times the infimum of the mass over all integral currents with boundary $B_u$.
+
+Let $T$ be such a current. By (C2) it contains $m$ arcs that join the negative vortices to the positive ones according to a permutation $\sigma$, and its mass is at least the sum of their lengths, hence at least $\sum_i\dist_g(N_{\sigma(i)},P_i)$. Conversely, minimizing geodesics between the pairs of an optimal permutation form a current with boundary $B_u$ and mass at most the matching minimum. So the infimum is attained and equals that minimum. If $m=0$, the minimizer is $T=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:S1}
+The relaxed energy is the least energy of a map with the vortices of $u$:
+\[
+\Sigma'(u)=\inf\Bigl\{\int_M|\rd w|_g\dd\vol:\ w\in W^{1,1}(M;\Sph^1),\ Jw=Ju\Bigr\}.
+\]
+\end{corollary}
+
+\begin{proof}
+By (J2), the maps $w$ with $Jw=Ju$ are the elements of the classes $E(u\overline v)$ with $v$ smooth. The infimum of the energy over $E(u\overline v)$ is $\Sigma(u\overline v)$ by \eqref{eq:sigma-definition}, and the infimum over $v$ is $\Sigma'(u)$.
+\end{proof}
+
+\subsection*{A dipole}
+For one pair of vortices the value $2\pi\dist_g(N,P)$ can be seen by hand. In a flat chart put $N=(-1,0)$ and $P=(1,0)$, let $h_\eps(x)=\eps(1-|x|)$ for $|x|<1$, and define
+\[
+u_\eps(x,y)=\exp\Bigl[\ri\pi\Bigl(1-\frac{y}{h_\eps(x)}\Bigr)\Bigr]\quad\text{if }|y|<h_\eps(x),\qquad u_\eps=1\quad\text{elsewhere}
+\]
+(Figure~\ref{fig:dipole}). This map is continuous away from $N$ and $P$. Its phase runs through $2\pi$ along every vertical segment across the lens $\{|y|<h_\eps(x)\}$, so its degrees are $-1$ at $N$ and $+1$ at $P$. The vertical derivative of the phase is $\pi/h_\eps$ on a segment of length $2h_\eps$, and the horizontal derivative contributes at most $2\pi\eps$ in total. Therefore
+\[
+4\pi\ \le\ \int|\rd u_\eps|\ \le\ 4\pi+2\pi\eps ,
+\]
+and the energy tends to $2\pi|P-N|$ as $\eps\to0$. In the limit the currents $T_{u_\eps}$ concentrate on the segment from $N$ to $P$: the dipole is a smoothed version of a phase that jumps by $2\pi$ across this segment.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.8\textwidth}{\centering Interactive figure in the web version: the dipole $u_\eps$ for a variable $\eps$.}}
+\caption{The dipole $u_\eps$ in a flat chart, with $N=(-1,0)$ and $P=(1,0)$. The arrows are the values of $u_\eps$; outside the lens $\{|y|<h_\eps(x)\}$ the map is constant. As $\eps$ decreases, the turn of the phase is squeezed onto the segment from $N$ to $P$, and the energy decreases to $2\pi|P-N|=4\pi$.}
+\label{fig:dipole}
+\end{figure}
+
+\section{Currents are made of curves}\label{sec:curves}
+
+\begin{proposition}[Minimizers are finite systems of geodesics]\label{prop:curves}
+Let $T$ be a minimizer in \eqref{eq:main-sigma}.
+\begin{enumerate}
+\item[(a)] There is a cut system $\cC$ that carries the winding of $u$ such that $T=T_{\cC}$ and $\Mass(T)=\length(\cC)$. Its curves are geodesics away from their endpoints.
+\item[(b)] If $\phi\in\Lift(u)$ and $|D^s\phi|(M)=\Sigma(u)$, then $D^s\phi$ is concentrated on the union $\Gamma$ of the curves of such a cut system, and $\phi\in W^{1,1}(M\setminus\Gamma)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By (C2), $T$ is a sum of $m$ arcs between the vortices and of at most countably many closed curves, and its mass is the sum of their lengths.
+
+\emph{No closed curve is homologous to zero.} If a closed curve $c$ of the decomposition had $\bbr{c}(\omega)=0$ for every closed $\omega$, then $T-\bbr{c}$ would belong to $\Aclass(u)$, with mass at most $\Mass(T)-\length(c)$. This contradicts the minimality of $T$.
+
+\emph{There are finitely many closed curves.} Choose $r>0$ such that every ball of radius $r$ in $M$ is \emph{geodesically convex}: any two of its points are joined by a unique minimizing geodesic, which lies in the ball \cite[Chapter~3, Section~4]{doCarmo1992}. Such a ball is contractible. A closed curve of length less than $2r$ lies in such a ball, so it is homologous to zero. Hence every closed curve of the decomposition has length at least $2r$, and there are at most $\Mass(T)/(2r)$ of them.
+
+So the curves of the decomposition form a cut system $\cC$ with $T=T_{\cC}$ and $\length(\cC)=\Mass(T)$, and $\cC$ carries the winding because $T\in\Aclass(u)$.
+
+\emph{The curves are geodesics.} Take a short piece of a curve of $\cC$, away from the endpoints of the curve and inside a geodesically convex ball, and replace it by the minimizing geodesic with the same endpoints. The two pieces differ by a closed curve in a contractible ball, so the new cut system still carries the winding. It cannot be shorter than $\cC$. Hence every curve of $\cC$ minimizes length locally.
+
+(b) If $|D^s\phi|(M)=\Sigma(u)$, then $T_\phi$ minimizes \eqref{eq:main-sigma} by Lemma~\ref{lem:lifting-current}(b), so $T_\phi=T_{\cC}$ for a cut system as in (a). This current vanishes on the forms supported in $M\setminus\Gamma$, so by Lemma~\ref{lem:lifting-current}(a) the measure $D^s\phi$ vanishes there. Thus $D\phi=j(u)\,\vol$ on $M\setminus\Gamma$, which means $\phi\in W^{1,1}(M\setminus\Gamma)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+A cut system $\cC$ that carries the winding of $u$ has $T_{\cC}\in\Aclass(u)$ and $\length(\cC)\ge\Mass(T_{\cC})$, so $2\pi\length(\cC)\ge\Sigma(u)$ by \eqref{eq:main-sigma}. Equality holds for the cut system of a minimizer, by Proposition~\ref{prop:curves}(a), and its curves are geodesics. This is \eqref{eq:thm-sigma}.
+
+Every cut system $\cC$ has $\partial T_{\cC}=B_u$, so $2\pi\length(\cC)\ge\Sigma'(u)$ by \eqref{eq:main-sigmap}, and the geodesics of an optimal matching in the proof of Proposition~\ref{prop:relaxed} form a cut system of length $\Sigma'(u)/(2\pi)$. This is \eqref{eq:thm-sigmap}.
+\end{proof}
+
+\begin{remark}[A prescribed homology class]\label{rem:homology}
+Fix a reference cut system $\cC_0$ that consists of $m$ arcs. For every cut system $\cC$ the current $T_{\cC}-T_{\cC_0}$ is a cycle, and $\cC$ carries the winding of $u$ if and only if the class of this cycle is the class $h_u\in H_1(M;\Z)$ determined by
+\[
+\langle h_u,\omega\rangle=T_u(\omega)-T_{\cC_0}(\omega)\qquad\text{for }\omega\in\Zforms(M).
+\]
+So $\Sigma(u)/(2\pi)$ is the least length of a connection of the vortices in a prescribed homology class, and $\Sigma'(u)/(2\pi)$ is the least length over all classes. On the sphere there is one class, and $\Sigma=\Sigma'$.
+\end{remark}
+
+\begin{remark}[Duality and calibrations]\label{rem:duality}
+The lower bound in Section~\ref{sec:question} paired $j(u)-\rd\varphi$ with a closed form of norm at most one. This is the general mechanism. Pair $1$-forms in $L^1$ and in $L^\infty$ by $\int_M\alpha\wedge\beta$; the forms $\beta$ that annihilate all gradients $\rd\varphi$ are the weakly closed ones. By the Hahn--Banach theorem the distance \eqref{eq:sigma-definition} is the maximum of $\int_Mj(u)\wedge\beta$ over the closed forms $\beta\in L^\infty$ with $|\beta|_g\le1$. Write $\beta=h+\rd f$ with $h$ harmonic, that is, closed and co-closed, and $f$ Lipschitz (Hodge decomposition \cite[Section~31]{deRham1984}), and use (J1). Then
+\[
+\Sigma(u)=2\pi\max\Bigl\{T_u(h)+\sum_{a\in A}d_af(a):\ |h+\rd f|_g\le1\Bigr\}.
+\]
+A maximizer \emph{calibrates} every minimizer $T$ of \eqref{eq:main-sigma}: $T(h)+\partial T(f)=\Mass(T)$, see \cite{HarveyLawson1982}. Without the harmonic part, $\Sigma'(u)=2\pi\max\{\sum_ad_af(a):|\rd f|_g\le1\}$ is the Kantorovich--Rubinstein duality \cite{Villani2009} for the matching problem \eqref{eq:main-sigmap}. On the flat torus the harmonic forms are the constant ones, and the choice $f=0$ gives
+\begin{equation}\label{eq:flux-bound}
+\Sigma(u)\ \ge\ \Bigl|\int_{\T^2}j(u)\dd x\dd y\Bigr| ,
+\end{equation}
+the Euclidean norm of the vector $\bigl(\int j_1,\int j_2\bigr)$.
+\end{remark}
+
+\section{The flat torus}\label{sec:torus}
+
+On the flat torus $\T^2=\R^2/(2\pi\Z)^2$ the winding condition is a single vector equation, and the minimum in Theorem~\ref{thm:main} becomes a finite problem in the plane.
+
+\subsection{Displacement}\label{sec:displacement}
+
+The \emph{displacement} of a $1$-current $T$ on $\T^2$ is the vector $(T(\rd x),T(\rd y))\in\R^2$. For an oriented Lipschitz curve it is the difference between the endpoints of a lift of the curve to the plane, and for a closed curve it belongs to $2\pi\Z^2$.
+
+Every closed $1$-form on $\T^2$ is the sum of a form with constant coefficients and an exact form. Indeed, the integral of a closed form over a horizontal circle does not depend on the height of the circle, so it is $2\pi$ times the mean of the first coefficient; the same holds for vertical circles. Subtracting the form of the mean coefficients leaves a closed form with zero integral over every closed curve, which is exact. The values of a current on exact forms are determined by its boundary. Therefore a current $T\in\Ic_1(\T^2)$ with $\partial T=B_u$ belongs to $\Aclass(u)$ if and only if its displacement is that of $T_u$, namely
+\begin{equation}\label{eq:b}
+b=\bigl(T_u(\rd x),T_u(\rd y)\bigr)=\frac1{2\pi}\int_{\T^2}(-j_2,j_1)\dd x\dd y,\qquad j(u)=j_1\rd x+j_2\rd y .
+\end{equation}
+
+To compute $b$, choose a fundamental square whose boundary avoids $A$, and translate the coordinates so that it is $[0,2\pi]^2$. Let $p_i,n_i\in(0,2\pi)^2$ be the representatives of $P_i,N_i$, and put
+\[
+D_1=\Deg\bigl(u|_{\{y=0\}}\bigr),\qquad D_2=\Deg\bigl(u|_{\{x=0\}}\bigr),\qquad s=\sum_{a\in A}d_a\,a=\sum_{i=1}^m(p_i-n_i),
+\]
+where both circles are oriented in the direction of the increasing coordinate, and $a$ stands for the representative of the vortex in the square.
+
+\begin{lemma}[Flux]\label{lem:flux}
+With these choices,
+\begin{equation}\label{eq:flux}
+b=s+2\pi(-D_2,D_1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For almost every $y$ the restriction of $u$ to the horizontal circle at height $y$ is absolutely continuous, and by \eqref{eq:degree} its degree is $I_1(y)=\frac1{2\pi}\int_0^{2\pi}j_1(x,y)\dd x$. Apply (J1) to a function $f=f(y)$ supported in $(0,2\pi)$. Since $j(u)\wedge\rd f=j_1f'\dd x\dd y$,
+\[
+\int_0^{2\pi}I_1(y)f'(y)\dd y=\sum_{a\in A}d_af(y_a),\qquad a=(x_a,y_a).
+\]
+So $I_1$ is constant between the heights of the vortices, and it drops by $d_a$ when the slice moves up across $a$. Near the bottom edge $u$ is continuous, so $I_1=D_1$ there. The same argument for the vertical slices, with $I_2(x)=\frac1{2\pi}\int_0^{2\pi}j_2(x,y)\dd y$ and $j(u)\wedge\rd f=-j_2f'\dd x\dd y$ for $f=f(x)$, gives jumps of the opposite sign. Hence
+\[
+I_1(y)=D_1-\sum_{y_a<y}d_a,\qquad I_2(x)=D_2+\sum_{x_a<x}d_a\qquad\text{almost everywhere.}
+\]
+Integrate, and use $\sum_ad_a=0$:
+\[
+\frac1{2\pi}\int_{\T^2}j_1=\int_0^{2\pi}I_1=2\pi D_1+\sum_ad_ay_a,\qquad
+\frac1{2\pi}\int_{\T^2}j_2=\int_0^{2\pi}I_2=2\pi D_2-\sum_ad_ax_a .
+\]
+By \eqref{eq:b} this is \eqref{eq:flux}.
+\end{proof}
+
+\subsection{The formula}
+
+\begin{theorem}[The flat torus]\label{thm:torus}
+Let $p_i$, $n_i$, $D_1$, $D_2$ be as in Section~\ref{sec:displacement}. Put $K=(-D_2,D_1)$. If $m\ge1$, then
+\begin{equation}\label{eq:torus-formula}
+\Sigma(u)=2\pi\min\Bigl\{\sum_{i=1}^m\bigl|p_i-n_{\sigma(i)}+2\pi k_i\bigr|:\ \sigma\text{ a permutation},\ k_1,\dots,k_m\in\Z^2,\ k_1+\dots+k_m=K\Bigr\},
+\end{equation}
+and the minimum is attained. If $m=0$, then
+\begin{equation}\label{eq:torus-continuous}
+\Sigma(u)=4\pi^2\sqrt{D_1^2+D_2^2}.
+\end{equation}
+In both cases $\Sigma'(u)$ is given by \eqref{eq:thm-sigmap}; for $m\ge1$ this is \eqref{eq:torus-formula} without the condition $k_1+\dots+k_m=K$.
+\end{theorem}
+
+In words: join each $n_{\sigma(i)}$ by a straight segment to one of the copies $p_i+2\pi k_i$ of $p_i$ in the plane. For $\Sigma'$ every copy is allowed, and the nearest one is chosen. For $\Sigma$ the lattice vectors must add up to $K$, the winding vector $(D_1,D_2)$ turned by a right angle. This is the rotation that turns $j(u)$ into $T_u$ in Section~\ref{sec:cuts}: the cuts of a winding run along the level lines of the phase. Figure~\ref{fig:torus} computes both minima.
+
+\begin{proof}
+Let $\cC$ be a cut system for $u$, with arcs $\gamma_i$ from $N_{\sigma(i)}$ to $P_i$ and closed curves $c_r$. Lift $\gamma_i$ to the plane, starting at $n_{\sigma(i)}$. The lift ends at $p_i+2\pi k_i$ for some $k_i\in\Z^2$, so the displacement of $\gamma_i$ is $\delta_i=p_i-n_{\sigma(i)}+2\pi k_i$, and its length is at least $|\delta_i|$. A closed curve $c_r$ has displacement $2\pi z_r$ with $z_r\in\Z^2$ and length at least $2\pi|z_r|$. Put $z=\sum_rz_r$. Since $\sum_i(p_i-n_{\sigma(i)})=s$, the displacement of $\cC$ is $s+2\pi(\sum_ik_i+z)$. By Section~\ref{sec:displacement} and Lemma~\ref{lem:flux},
+\[
+\cC\text{ carries the winding of }u\quad\Longleftrightarrow\quad\sum_{i=1}^mk_i+z=K .
+\]
+
+Let $\cC$ carry the winding. If $m=0$, then $z=K$ and $\length(\cC)\ge2\pi\sum_r|z_r|\ge2\pi|K|$. If $m\ge1$, replace $k_1$ by $k_1+z$. The new lattice vectors add up to $K$, and by the triangle inequality their cost in \eqref{eq:torus-formula} is
+\[
+|\delta_1+2\pi z|+\sum_{i=2}^m|\delta_i|\ \le\ \sum_{i=1}^m|\delta_i|+2\pi\sum_r|z_r|\ \le\ \length(\cC).
+\]
+So closed curves are never needed when there is a vortex: an arc can take over their displacement at no extra cost.
+
+Conversely, for $m\ge1$ and lattice vectors with sum $K$, the projections of the segments from $n_{\sigma(i)}$ to $p_i+2\pi k_i$ form a cut system that carries the winding, and its length is the cost. For $m=0$, the projection of the segment from a point $x_0$ to $x_0+2\pi K$ is a closed curve that carries the winding, of length $2\pi|K|$. A bound on the cost bounds every $k_i$, so the minimum in \eqref{eq:torus-formula} is attained. Now \eqref{eq:thm-sigma} gives \eqref{eq:torus-formula} and \eqref{eq:torus-continuous}. The statement on $\Sigma'$ follows from \eqref{eq:thm-sigmap}, because $\dist(N,P)=\min_{k\in\Z^2}|p-n+2\pi k|$ on the flat torus.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.8\textwidth}{\centering Interactive figure in the web version: the matching problem of Theorem~\ref{thm:torus} with movable vortices.}}
+\caption{Theorem~\ref{thm:torus} at work. Drag the vortices (dot: positive, ring: negative), and choose the number of pairs, the degrees $D_1$, $D_2$ of $u$ on the bottom and the left edge, and the lattice (Section~\ref{sec:other}). \emph{Fundamental domain:} opposite edges are identified; the thick curve is a minimizer of \eqref{eq:torus-formula}, of length $\Sigma(u)/(2\pi)$, and the dashed one a minimal connection, of length $\Sigma'(u)/(2\pi)$; the background is $u$, or a phase that jumps only across the thick curve. \emph{Plane:} the proof of the theorem, with the lattice copies of the vortices; each $n_{\sigma(i)}$ is joined to a copy of $p_i$. Select copies of the positive vortices to build your own cut system: it carries the winding exactly when the chosen lattice vectors add up to $K$. Drag the corner $\omega_2$ to change the lattice. \emph{In space:} the cuts on a torus in space; drag to turn it.}
+\label{fig:torus}
+\end{figure}
+
+\begin{example}[One pair of vortices]\label{ex:one-pair}
+Let $m=1$, with representatives $p$ and $n$. The condition in \eqref{eq:torus-formula} forces $k_1=K$, and $p-n+2\pi K=b$ by Lemma~\ref{lem:flux}. Hence
+\[
+\Sigma(u)=2\pi\bigl|p-n+2\pi K\bigr|=2\pi|b|=\Bigl|\int_{\T^2}j(u)\dd x\dd y\Bigr| ,\qquad\Sigma'(u)=2\pi\min_{k\in\Z^2}|p-n+2\pi k| .
+\]
+So for one pair the lower bound \eqref{eq:flux-bound} is an equality, and the cut is a single geodesic arc. The example after Theorem~\ref{thm:main} is the case $p-n=(a,0)$ and $(D_1,D_2)=(1,0)$, where $K=(0,1)$. With $n=(\pi/2,\pi/2)$ and $p=(\pi,\pi/2)$ this gives $\Sigma'(u)=\pi^2$ and $\Sigma(u)=\pi^2\sqrt{17}$.
+\end{example}
+
+\begin{example}[Winding without vortices]\label{ex:plane-waves}
+For $u=e^{\ri(D_1x+D_2y)}$ formula \eqref{eq:torus-continuous} is the first half of \eqref{eq:plane-wave}, and the proof above gives the optimal cut. It is the closed geodesic in the direction $K=(-D_2,D_1)$, along which $u$ is constant, traversed $\gcd(D_1,D_2)$ times. For $u=e^{\ri(x+2y)}$ it is one closed geodesic of length $2\pi\sqrt5$, which crosses the square three times.
+\end{example}
+
+\begin{remark}[The choice of the square]\label{rem:coordinates}
+Moving the square across a vortex changes the representatives and one of the degrees $D_1$, $D_2$, but not the right side of \eqref{eq:torus-formula}. By Lemma~\ref{lem:flux} the constraint has the intrinsic form
+\begin{equation}\label{eq:K-flux}
+2\pi K=b-s=\frac1{2\pi}\int_{\T^2}(-j_2,j_1)\dd x\dd y-\sum_{i=1}^m(p_i-n_i),
+\end{equation}
+which involves $u$ only through the integral of $j(u)$ and the vortices. So $K$ is the same for all maps in $E(u)$.
+\end{remark}
+
+\subsection{Other surfaces}\label{sec:other}
+
+The proof of Theorem~\ref{thm:torus} lifts the curves of a cut system to the universal cover and compares them with geodesics there. This works on every closed oriented surface.
+
+\emph{Flat tori.} Let $M=\R^2/\Lambda$, where the lattice $\Lambda$ is spanned by $\omega_1$ and $\omega_2$. Take a fundamental parallelogram $\{x_0+t_1\omega_1+t_2\omega_2:0\le t_1,t_2\le1\}$ whose boundary avoids $A$, with representatives $p_i,n_i$ and with the degrees $D_1,D_2$ of $u$ on its edges in the directions $\omega_1,\omega_2$. The proof of Lemma~\ref{lem:flux}, carried out in the coordinates $(t_1,t_2)$, gives $b=s-D_2\omega_1+D_1\omega_2$. The proof of Theorem~\ref{thm:torus} then gives \eqref{eq:torus-formula} with $2\pi k_i$ replaced by the lattice vector $k_{i,1}\omega_1+k_{i,2}\omega_2$, under the same condition $k_1+\dots+k_m=K$.
+
+\emph{The universal cover.} Let $X$ be the universal cover of $M$, with the lifted metric and its distance $d_X$, and let $\Gamma$ be the group of deck transformations. For $g\in\Gamma$ let $\theta(g)\in H_1(M;\Z)$ be the class of the projection of a path from a point $x$ to $gx$; it does not depend on $x$, and $\theta$ is the abelianization of $\Gamma\cong\pi_1(M)$ \cite[Theorem~2A.1]{Hatcher2002}. Let
+\[
+\ell(g)=\inf_{x\in X}d_X(x,gx),
+\]
+the least length of a closed curve in $M$ whose lifts run from points $x$ to $gx$. Fix lifts $\tilde n_i$ and $\tilde p_i$ of the vortices. For a permutation $\sigma$ let $\cC_\sigma$ be the cut system of the projections of geodesics from $\tilde n_{\sigma(i)}$ to $\tilde p_i$, and let $h_\sigma$ be the class of Remark~\ref{rem:homology} for $\cC_0=\cC_\sigma$.
+
+\begin{proposition}[Lifting to the universal cover]\label{prop:cover}
+If $m\ge1$, then
+\begin{equation}\label{eq:cover}
+\frac{\Sigma(u)}{2\pi}=\min\Bigl\{\sum_{i=1}^md_X\bigl(\tilde n_{\sigma(i)},g_i\tilde p_i\bigr)+\sum_{r=1}^q\ell(h_r):\ \sigma,\ q\ge0,\ g_i,h_r\in\Gamma,\ \sum_{i=1}^m\theta(g_i)+\sum_{r=1}^q\theta(h_r)=h_\sigma\Bigr\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\cC$ be a cut system with arcs $\gamma_i$ from $N_{\sigma(i)}$ to $P_i$ and closed curves $c_1,\dots,c_q$. The lift of $\gamma_i$ that starts at $\tilde n_{\sigma(i)}$ ends at a point $g_i\tilde p_i$, so its length is at least $d_X(\tilde n_{\sigma(i)},g_i\tilde p_i)$. A lift of $c_r$ runs from a point $x$ to $h_rx$, so the length of $c_r$ is at least $\ell(h_r)$. Follow the lift of $\gamma_i$ and then, backwards, the image under $g_i$ of the lift of the $i$-th arc of $\cC_\sigma$: this is a path from $\tilde n_{\sigma(i)}$ to $g_i\tilde n_{\sigma(i)}$. Hence the cycle $T_{\cC}-T_{\cC_\sigma}$ has the class $\sum_i\theta(g_i)+\sum_r\theta(h_r)$, and by Remark~\ref{rem:homology} the cut system $\cC$ carries the winding if and only if this class is $h_\sigma$. Conversely, for data that satisfy the condition, the projections of geodesics from $\tilde n_{\sigma(i)}$ to $g_i\tilde p_i$, together with closed curves of length close to $\ell(h_r)$, form a cut system that carries the winding. So the infimum of the right side of \eqref{eq:cover} is the minimum in \eqref{eq:thm-sigma}, and the data of a minimizing cut system attain it.
+\end{proof}
+
+On a flat torus every $g\in\Gamma$ is a translation by a lattice vector $\lambda$, and $d_X(x,x+\lambda)=|\lambda|=\ell(g)$ for every $x$. So an arc can absorb the closed curves at no cost, and \eqref{eq:cover} reduces to Theorem~\ref{thm:torus}. On a hyperbolic surface $X$ is the hyperbolic plane and $\Gamma$ consists of isometries $g\ne\mathrm{id}$ with $2\cosh(\ell(g)/2)=|\operatorname{tr}g|$ \cite[Chapter~7]{Beardon1983}, where $g$ is written as a matrix of determinant one. The infimum $\ell(g)$ is attained exactly on the axis of $g$, a geodesic that projects to a closed geodesic of $M$, and $d_X(x,gx)>\ell(g)$ off the axis. So closed geodesics can be part of an optimal cut. This happens, for instance, when $N_1$ and $P_1$ are very close and $h_{\mathrm{id}}\ne0$, unless $N_1$ lies on a shortest closed geodesic in the class $h_{\mathrm{id}}$.
+
+\begin{example}[A surface of genus two]\label{ex:genus2}
+In the Poincaré disc, the unit disc with the metric $2|\rd z|/(1-|z|^2)$, let $O$ be the regular octagon centred at $0$ with interior angles $\pi/4$, and number its sides $0,\dots,7$ counterclockwise. For $k\in\{0,1,4,5\}$ let $s_k$ be the orientation-preserving isometry that maps side $k+2$ onto side $k$ and $O$ onto the octagon across side $k$. Identifying the paired sides gives a closed hyperbolic surface $M$ of genus two. The side pairings generate $\Gamma$, with one relation, a product of two commutators \cite[Section~9.8]{Beardon1983}, \cite[Section~1.2]{Hatcher2002}. So $\theta$ identifies $H_1(M;\Z)$ with $\Z^4$: the coordinates of $\theta(g)$ count how often a path from $x$ to $gx$ leaves a copy of $O$ through side $0$, $1$, $4$, $5$, minus how often it leaves through side $2$, $3$, $6$, $7$. Figure~\ref{fig:genus2} evaluates \eqref{eq:cover} for one pair of vortices in $O$, with $\cC_{\mathrm{id}}$ the geodesic segment from $N_1$ to $P_1$ in $O$ and a class $h_{\mathrm{id}}$ chosen by the reader.
+\end{example}
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.8\textwidth}{\centering Interactive figure in the web version: cuts on a surface of genus two.}}
+\caption{Proposition~\ref{prop:cover} on the surface of genus two of Example~\ref{ex:genus2}. Sides of the octagon with the same colour are identified, in the direction of their arrows. Drag the vortices; a vortex that leaves through a side comes back through the paired side. Choose the class $h_{\mathrm{id}}$, which records how often the cut must cross each pair of sides. \emph{Octagon:} a minimizing cut system drawn on $M$, with its arcs and closed geodesics. \emph{Universal cover:} the copies $gO$ of the octagon tile the disc; the minimizing arc runs from $\tilde n_1$ to a copy $g\tilde p_1$ of the positive vortex. Select a copy $g\tilde p_1$ to set $h_{\mathrm{id}}=\theta(g)$: the minimizer in this class need not be the arc to that copy, and may use a closed geodesic instead.}
+\label{fig:genus2}
+\end{figure}
+
+\section{Nonorientable surfaces}\label{sec:nonorientable}
+
+Open Problem~31 does not require an orientation. In this section $M$ is a smooth, closed, connected, nonorientable Riemannian surface. The energies \eqref{eq:sigma-definition} and \eqref{eq:sigmap-definition} are defined as before, since $|\rd u|_g$ and the area measure do not need an orientation; we write $\Sigma_M$ and $\Sigma'_M$. The degree of a vortex, however, has a sign only after a local orientation is chosen, so the vortices cannot be divided into positive and negative ones. We pass to a surface where they can.
+
+\subsection{The orientation cover}
+
+Let $\varpi:\widetilde M\to M$ be the \emph{orientation cover} of $M$: a closed, connected, oriented surface with the pulled-back metric, on which a fixed-point-free isometry $\tau$ with $\tau\circ\tau=\mathrm{id}$ reverses the orientation, such that $\varpi\circ\tau=\varpi$ and $M=\widetilde M/\tau$. Functions and maps on $M$ correspond to the $\tau$-invariant ones on $\widetilde M$. For $u$ as in \eqref{eq:assumptions} put $\widetilde u=u\circ\varpi$. Each vortex of $u$ has two preimages, which are vortices of $\widetilde u$ of opposite degrees, because $\tau$ reverses the orientation of small circles.
+
+The \emph{push-forward} of a current $T$ on $\widetilde M$ is $\tau_\#T(\omega)=T(\tau^*\omega)$; for a curve, $\tau_\#\bbr{\gamma}=\bbr{\tau\circ\gamma}$. A current is \emph{anti-invariant} if $\tau_\#T=-T$. We use two rules, both consequences of the fact that $\tau$ reverses the orientation, so that $\int_{\widetilde M}\tau^*\eta=-\int_{\widetilde M}\eta$ for $2$-forms:
+\begin{equation}\label{eq:tau-rules}
+\tau_\#T_w=-T_{w\circ\tau}\quad\text{for }w\in W^{1,1}(\widetilde M;\Sph^1),\qquad\tau_\#\bbr{f}=-\bbr{f\circ\tau}\quad\text{for }f\in L^1(\widetilde M).
+\end{equation}
+In particular $T_{\widetilde u}$ and $B_{\widetilde u}=\partial T_{\widetilde u}$ are anti-invariant.
+
+\begin{theorem}[Nonorientable surfaces]\label{thm:nonorientable}
+Let $u\in W^{1,1}(M;\Sph^1)$ be continuous outside a finite set. Then
+\begin{equation}\label{eq:nonorientable-sigma}
+\Sigma_M(u)=\pi\min\bigl\{\Mass(T):\ T\in\Aclass(\widetilde u),\ \tau_\#T=-T\bigr\}
+\end{equation}
+and
+\begin{equation}\label{eq:nonorientable-sigmap}
+\Sigma'_M(u)=\pi\min\bigl\{\Mass(T):\ T\in\Ic_1(\widetilde M),\ \partial T=B_{\widetilde u},\ \tau_\#T=-T\bigr\}.
+\end{equation}
+Both minima are attained.
+\end{theorem}
+
+The constant is $\pi$ instead of $2\pi$ because every cut is counted twice on the cover. An anti-invariant cut contains, with each curve $\gamma$, the mirror image $\tau\circ\gamma$ with the opposite orientation, and the two project to the same curve in $M$. So $\Sigma_M(u)$ is again $2\pi$ times a length in $M$.
+
+\begin{lemma}[Realization]\label{lem:realization}
+For every anti-invariant cycle $Z\in\Ic_1(\widetilde M)$ there is $v\in C^\infty(M;\Sph^1)$ such that $T_{v\circ\varpi}(\omega)=Z(\omega)$ for every $\omega\in\Zforms(\widetilde M)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:classes} there is a smooth $w_0:\widetilde M\to\Sph^1$ with $T_{w_0}=Z$ on closed forms. Put $\alpha=j(w_0)/(2\pi)$. By \eqref{eq:tau-rules}, the closed form $\tau^*\alpha=j(w_0\circ\tau)/(2\pi)$ satisfies, for closed $\omega$,
+\[
+\int_{\widetilde M}\tau^*\alpha\wedge\omega=T_{w_0\circ\tau}(\omega)=-\tau_\#T_{w_0}(\omega)=-Z(\tau^*\omega)=Z(\omega)=\int_{\widetilde M}\alpha\wedge\omega .
+\]
+By (C1), $\tau^*\alpha-\alpha=\rd f$ for a smooth function $f$. Put $w=w_0e^{\ri\pi f}$. Then $j(w)=2\pi\alpha+\pi\rd f=2\pi\beta$ for the invariant form $\beta=(\alpha+\tau^*\alpha)/2$, and $T_w=Z$ on closed forms. It remains to show that $w$ is invariant.
+
+Since $j(w\circ\tau)=\tau^*j(w)=j(w)$, the current $T_w$ is anti-invariant by \eqref{eq:tau-rules}. The cycle $Z$ belongs to $\Aclass(w)$, so by Lemma~\ref{lem:lifting-current}(c) there is $\eta\in\Lift(w)$ with $Z=T_w+\partial\bbr{\eta/(2\pi)}$. Apply $\tau_\#$ and use \eqref{eq:tau-rules} once more: $\partial\bbr{\eta\circ\tau-\eta}=0$. A function of bounded variation with zero derivative on a connected surface is constant, so $\eta\circ\tau-\eta=c$. Composing with $\tau$ gives $-c=c$, hence $\eta\circ\tau=\eta$ and $w\circ\tau=w$ almost everywhere, and then everywhere by continuity. So $w=v\circ\varpi$ for a smooth $v:M\to\Sph^1$.
+\end{proof}
+
+The last step uses that $Z$ is an integral current. The invariance of $j(w)$ alone only gives $w\circ\tau=\pm w$; Example~\ref{ex:klein} shows that the sign matters.
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonorientable}]
+\emph{The first formula.} Liftings of $u$ on $M$ correspond to $\tau$-invariant liftings $\psi$ of $\widetilde u$, and $|D^s\psi|(\widetilde M)$ is twice the total jump on $M$, because $\varpi$ is a local isometry and every point has two preimages. Fact (L1) does not involve an orientation and holds on $M$. So
+\[
+\Sigma_M(u)=\frac12\min\bigl\{|D^s\psi|(\widetilde M):\ \psi\in\Lift(\widetilde u),\ \psi\circ\tau=\psi\bigr\}.
+\]
+For $\psi\in\Lift(\widetilde u)$, the rules \eqref{eq:tau-rules} give $\tau_\#T_\psi=-T_{\psi\circ\tau}$. So the cut current of an invariant lifting is anti-invariant. Conversely, let $T\in\Aclass(\widetilde u)$ be anti-invariant. By Lemma~\ref{lem:lifting-current}(c), $T=T_\psi$ for some $\psi\in\Lift(\widetilde u)$. Then $T_{\psi\circ\tau}=T_\psi$, so $\partial\bbr{\psi\circ\tau-\psi}=0$, and as in the proof of Lemma~\ref{lem:realization} this gives $\psi\circ\tau=\psi$. With $2\pi\Mass(T_\psi)=|D^s\psi|(\widetilde M)$ we obtain \eqref{eq:nonorientable-sigma}, and the minimum is attained.
+
+\emph{The second formula.} Let $T_0$ be the cut current of an invariant lifting of $\widetilde u$, and let $T\in\Ic_1(\widetilde M)$ be anti-invariant with $\partial T=B_{\widetilde u}$. Lemma~\ref{lem:realization}, applied to the cycle $T_0-T$, gives a smooth $v$ on $M$ with $T_{v\circ\varpi}=T_0-T$ on closed forms. As in the proof of Proposition~\ref{prop:relaxed}, this means that $T\in\Aclass(\widetilde u\,\overline{v\circ\varpi})$, the class of the map $u\overline v$ on the cover. Conversely, every current in such a class has boundary $B_{\widetilde u}$. So the anti-invariant currents with boundary $B_{\widetilde u}$ are the anti-invariant elements of the classes of the maps $u\overline v$ with $v$ smooth, and \eqref{eq:nonorientable-sigma} for each of these maps gives \eqref{eq:nonorientable-sigmap} with an infimum. The infimum is attained by (C3), since anti-invariance and the boundary are preserved in the limit.
+\end{proof}
+
+\begin{example}[The flat Klein bottle]\label{ex:klein}
+Let $M$ be the quotient of the plane by the maps $(x,y)\mapsto(x,y+2\pi)$ and $(x,y)\mapsto(x+\pi,-y)$. Its orientation cover is $\T^2=\R^2/(2\pi\Z)^2$, with $\tau(x,y)=(x+\pi,-y)$ (Figure~\ref{fig:klein}).
+
+(i) \emph{Anti-invariant cycles.} Let $Z$ be an anti-invariant integral cycle on $\T^2$. Then $Z(\rd x)=0$, because $\tau^*\rd x=\rd x$. Moreover $Z(\rd y)\in4\pi\Z$. Indeed, by Lemma~\ref{lem:realization}, $Z(\rd y)=T_w(\rd y)$ for a smooth invariant map $w$, and $T_w(\rd y)=2\pi D_1$ by Lemma~\ref{lem:flux}. The degree $D_1$ of $w$ on the circle $\{y=0\}$ is even, because $w(x+\pi,0)=w(x,0)$. So a vertical circle is not homologous to an anti-invariant integral cycle, although $\tau$ maps it to a vertical circle with the opposite orientation.
+
+(ii) \emph{Winding.} The maps $e^{2\ri kx}$, $k\in\Z$, are invariant, so they define maps $v_k$ on $M$. Their displacement on the cover is $(0,4\pi k)$ by Lemma~\ref{lem:flux}. Every $T\in\Aclass(\widetilde v_k)$ has $\Mass(T)\ge|T(\rd y)|=4\pi|k|$, with equality for $k$ times the sum of the upward vertical circles $\{x=c\}$ and $\{x=c+\pi\}$, which is anti-invariant. Hence
+\[
+\Sigma_M(v_k)=4\pi^2|k|=\int_M|\rd v_k| .
+\]
+The map $e^{\ri x}$ does not define a map on $M$, and no anti-invariant cut has its displacement, by (i).
+
+(iii) \emph{Vortices of degree two.} Let $f=\sin x+\ri\sin y$. Since $f\circ\tau=-f$, the map $\widetilde u=f^2/|f|^2$ is invariant and defines $u\in W^{1,1}(M;\Sph^1)$. On $\T^2$ it has degree $2$ at $(0,0)$ and $(\pi,\pi)$ and degree $-2$ at $(\pi,0)$ and $(0,\pi)$. On $M$ these are two vortices, $\varpi(0,0)$ and $\varpi(0,\pi)$. Every positive vortex is at distance $\pi$ from every negative one, so every current with boundary $B_{\widetilde u}$ has mass at least $4\pi$. Let $\gamma$, $\gamma'$, $\eta$, $\eta'$ be the horizontal segments from $(0,0)$ to $(\pi,0)$, from $(\pi,0)$ to $(2\pi,0)$, from $(0,\pi)$ to $(\pi,\pi)$ and from $(\pi,\pi)$ to $(2\pi,\pi)$. The current
+\[
+T_*=\bbr{\gamma'}-\bbr{\gamma}+\bbr{\eta}-\bbr{\eta'}
+\]
+is anti-invariant, because $\tau$ exchanges $\gamma$ with $\gamma'$ and $\eta$ with $\eta'$. It has boundary $B_{\widetilde u}$, mass $4\pi$ and displacement $0$. The displacement of $T_{\widetilde u}$ is also $0$, because $j_1$ is odd in $y$ and $j_2$ is odd in $x$. So $T_*$ is a minimizer in both formulas of Theorem~\ref{thm:nonorientable}, and
+\[
+\Sigma_M(u)=\Sigma'_M(u)=4\pi^2 .
+\]
+On $M$ the segments $\gamma$ and $\gamma'$ project to one closed geodesic of length $\pi$ through the vortex $\varpi(0,0)$, and $\eta$, $\eta'$ to another through $\varpi(0,\pi)$. An optimal phase jumps by $2\pi$ across these two curves. Each of them joins a vortex to itself, and takes the place of the arcs between vortices of opposite sign in Theorem~\ref{thm:main}.
+\end{example}
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.8\textwidth}{\centering Interactive figure in the web version: the Klein bottle and its orientation cover.}}
+\caption{The flat Klein bottle of Example~\ref{ex:klein}, drawn on its orientation cover: the torus, shown as the square $[-\pi/2,3\pi/2]^2$ with opposite edges identified, so that the vortices lie inside. The colour is the argument of the map, which is $\tau$-invariant. The left half of the square is a fundamental domain, and $\tau$ maps each point $p$ of it to a point of the right half with the same colour. Drag $p$ to follow its image. The thick curves are anti-invariant minimizers: two vertical circles for the winding $v_1$, and the four segments of $T_*$ for the map with two vortices of degree two.}
+\label{fig:klein}
+\end{figure}
+
+\begin{remark}\label{rem:nonorientable}
+The condition $\tau_\#T=-T$ in Theorem~\ref{thm:nonorientable} is an equality of currents, and it cannot be replaced by a condition on homology classes with real coefficients, by part~(i) of Example~\ref{ex:klein}. Part~(iii) shows that the second formula is not a matching of positive and negative vortices on $M$.
+\end{remark}
+
+\section{Complements}\label{sec:complements}
+
+In this section $M$ is again oriented.
+
+\subsection{The classes $E(u)$}
+
+The class $E(u)$ is determined by the two obstructions of Section~\ref{sec:question}. The following statement holds for arbitrary maps in $W^{1,1}(M;\Sph^1)$.
+
+\begin{proposition}[Classification]\label{prop:classification}
+Let $u,v\in W^{1,1}(M;\Sph^1)$. Then $v\in E(u)$ if and only if
+\[
+Jv=Ju\qquad\text{and}\qquad\int_M\bigl(j(v)-j(u)\bigr)\wedge\omega=0\quad\text{for every }\omega\in\Zforms(M).
+\]
+On the flat torus, if $Jv=Ju$, the second condition reads $\int_{\T^2}j(v)=\int_{\T^2}j(u)$.
+\end{proposition}
+
+\begin{proof}
+If $v=ue^{\ri\varphi}$, then $j(v)-j(u)=\rd\varphi$ by \eqref{eq:j-norm}, and both conditions follow by integration by parts. Conversely, let both conditions hold. By (J2), $v=u\,\overline w\,e^{\ri\psi}$ with $w$ smooth and $\psi\in W^{1,1}(M;\R)$, so $j(v)-j(u)=\rd\psi-j(w)$. The second condition says that $\int_Mj(w)\wedge\omega=0$ for every closed $\omega$. By (C1), $j(w)=\rd f$ for a smooth function $f$. Then $j(we^{-\ri f})=0$, so $we^{-\ri f}$ is a constant $e^{\ri c}$, and $v=ue^{\ri(\psi-f-c)}\in E(u)$. On the torus the constant forms $\rd x$ and $\rd y$ suffice, by Section~\ref{sec:displacement}.
+\end{proof}
+
+\subsection{Maps with infinitely many vortices}
+
+Let $u\in W^{1,1}(M;\Sph^1)$ be arbitrary. Then $Ju$ is a distribution, and the computation \eqref{eq:boundary-Tu} gives $\partial T_u=Ju/\pi$. Let $\Aclass_\infty(u)$ be the set of the integer rectifiable $1$-currents $T$ of finite mass with $\partial T=Ju/\pi$ and $T=T_u$ on $\Zforms(M)$.
+
+\begin{proposition}[General maps]\label{prop:general}
+For every $u\in W^{1,1}(M;\Sph^1)$,
+\[
+\Sigma(u)=2\pi\min_{T\in\Aclass_\infty(u)}\Mass(T),\qquad\Sigma'(u)=2\pi\min\bigl\{\Mass(T):\ \partial T=Ju/\pi\bigr\},
+\]
+where the second minimum is over the integer rectifiable currents of finite mass. If $Ju$ is a measure, then $Ju=\pi\sum_{a\in A}d_a\delta_a$ for a finite set $A$ and integers $d_a$, and Theorem~\ref{thm:main}, Proposition~\ref{prop:curves} and Theorem~\ref{thm:torus}, with $K$ defined by \eqref{eq:K-flux}, hold for $u$.
+\end{proposition}
+
+\begin{proof}
+Facts (L1) and (L2) hold for every $u\in W^{1,1}(M;\Sph^1)$, and the proof of Lemma~\ref{lem:lifting-current} applies without change: $T_\phi$ is integer rectifiable, of finite mass, with boundary $Ju/\pi$, and the difference of two elements of $\Aclass_\infty(u)$ is an integral cycle that vanishes on closed forms. This gives the formula for $\Sigma$. The argument of Section~\ref{sec:relaxed} gives the formula for $\Sigma'$ with an infimum, which is attained by (C3) applied to the differences $T-T_0$ with $T_0$ fixed. If $Ju$ is a measure, then every $T_\phi$ has a boundary of finite mass, so it is an integral current, and $Ju/\pi$ is a finite sum of point masses with integer coefficients \cite[Section~4.2.16]{Federer1969}. Then $\Aclass_\infty(u)=\Aclass(u)$ and the proofs of Sections~\ref{sec:cuts} to~\ref{sec:torus} apply, with \eqref{eq:K-flux} in place of Lemma~\ref{lem:flux}. Here $K\in\Z^2$, because every element of $\Aclass(u)$ has a displacement in $s+2\pi\Z^2$.
+\end{proof}
+
+So for a map with infinitely many vortices the Jacobian is not a measure, and the minimal cuts are integer rectifiable currents whose boundary has infinite mass.
+
+\subsection{An annulus}
+
+The winding condition is also present on planar domains with holes, which we do not treat in general. On a smooth bounded domain $\Omega\subset\R^2$ define $\Sigma$ and $\Sigma'$ by \eqref{eq:sigma-definition} and \eqref{eq:sigmap-definition}, with $v\in C^\infty(\overline\Omega;\Sph^1)$.
+
+\begin{example}[An annulus]\label{ex:annulus}
+Let $\Omega=\{1<|x|<R\}$ and $u=e^{\ri d\theta}$ with $d\in\Z$, in polar coordinates $(r,\theta)$. Then $\Sigma'(u)=0$, by the choice $v=u$, and
+\[
+\Sigma(u)=2\pi|d|(R-1).
+\]
+The lower bound is the argument of Section~\ref{sec:question}. The form $\rd r$ is closed, it has norm one, and it vanishes on the vectors tangent to $\partial\Omega$. So $\int_\Omega\rd\varphi\wedge\rd r=0$ for every $\varphi\in W^{1,1}(\Omega)$, and
+\[
+\int_\Omega|j(u)-\rd\varphi|\ \ge\ \Bigl|\int_\Omega j(u)\wedge\rd r\Bigr|=\Bigl|\int_\Omega d\,\rd\theta\wedge\rd r\Bigr|=2\pi|d|(R-1).
+\]
+For the upper bound, the phase $d\theta$ jumps by $2\pi d$ across a radial segment of length $R-1$, and smoothing it as in the dipole of Section~\ref{sec:relaxed} gives maps in $E(u)$ whose energy tends to $2\pi|d|(R-1)$. The cut joins the two boundary circles, which play the role of a pair of vortices. On the disc $\{|x|<R\}$, where $u$ has a vortex of degree $d$ at the origin, the same argument gives $\Sigma(u)=\Sigma'(u)=2\pi|d|R$, because every smooth map on the disc has a phase. Removing the disc $\{|x|\le1\}$ lowers $\Sigma$ by $2\pi|d|$ and makes $\Sigma'$ vanish (Figure~\ref{fig:annulus}).
+\end{example}
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.8\textwidth}{\centering Interactive figure in the web version: the annulus and the disc.}}
+\caption{Example~\ref{ex:annulus}. The colour is the argument of $u=e^{\ri d\theta}$, or a phase that jumps by $2\pi d$ across the radial cut. On the annulus the cut runs between the two boundary circles; on the disc it runs from the vortex to the boundary, and it is one unit longer.}
+\label{fig:annulus}
+\end{figure}
+
+\begin{thebibliography}{99}
+
+\bibitem{ABL1988} F.~J.~Almgren, W.~Browder and E.~H.~Lieb, \emph{Co-area, liquid crystals, and minimal surfaces}, in: Partial Differential Equations (Tianjin, 1986), Lecture Notes in Mathematics 1306, Springer, 1988, pp.~1--22.
+
+\bibitem{AFP2000} L.~Ambrosio, N.~Fusco and D.~Pallara, \emph{Functions of Bounded Variation and Free Discontinuity Problems}, Oxford Mathematical Monographs, Clarendon Press, 2000.
+
+\bibitem{AmbrosioKirchheim2000} L.~Ambrosio and B.~Kirchheim, \emph{Currents in metric spaces}, Acta Math. 185 (2000), 1--80.
+
+\bibitem{BonicattoDelNinPasqualetto2022} P.~Bonicatto, G.~Del Nin and E.~Pasqualetto, \emph{Decomposition of integral metric currents}, J. Funct. Anal. 282 (2022), 109378.
+
+\bibitem{Beardon1983} A.~F.~Beardon, \emph{The Geometry of Discrete Groups}, Graduate Texts in Mathematics 91, Springer, 1983.
+
+\bibitem{BottTu1982} R.~Bott and L.~W.~Tu, \emph{Differential Forms in Algebraic Topology}, Graduate Texts in Mathematics 82, Springer, 1982.
+
+\bibitem{BBM2004} J.~Bourgain, H.~Brezis and P.~Mironescu, \emph{$H^{1/2}$ maps with values into the circle: minimal connections, lifting, and the Ginzburg--Landau equation}, Publ. Math. Inst. Hautes Études Sci. 99 (2004), 1--115.
+
+\bibitem{BCL1986} H.~Brezis, J.-M.~Coron and E.~H.~Lieb, \emph{Harmonic maps with defects}, Comm. Math. Phys. 107 (1986), 649--705.
+
+\bibitem{BrezisMironescu2021} H.~Brezis and P.~Mironescu, \emph{Sobolev Maps to the Circle: From the Perspective of Analysis, Geometry, and Topology}, Progress in Nonlinear Differential Equations and their Applications 96, Birkhäuser, 2021.
+
+\bibitem{BMP2005} H.~Brezis, P.~Mironescu and A.~C.~Ponce, \emph{$W^{1,1}$-maps with values into $\Sph^1$}, in: Geometric Analysis of PDE and Several Complex Variables, Contemporary Mathematics 368, American Mathematical Society, 2005, pp.~69--100.
+
+\bibitem{BMS2018} H.~Brezis, P.~Mironescu and I.~Shafrir, \emph{Distances between classes in $W^{1,1}(\Omega;\Sph^1)$}, Calc. Var. Partial Differential Equations 57 (2018), Art.~14.
+
+\bibitem{CanevariLe2026} G.~Canevari and V.~P.~C.~Le, \emph{Energy-minimizing torus-valued maps with prescribed singularities, Plateau's problem, and BV-lifting}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) 27 (2026), 255--304.
+
+\bibitem{DavilaIgnat2003} J.~Dávila and R.~Ignat, \emph{Lifting of BV functions with values in $S^1$}, C. R. Math. Acad. Sci. Paris 337 (2003), 159--164.
+
+\bibitem{deRham1984} G.~de Rham, \emph{Differentiable Manifolds: Forms, Currents, Harmonic Forms}, Grundlehren der mathematischen Wissenschaften 266, Springer, 1984.
+
+\bibitem{doCarmo1992} M.~P.~do Carmo, \emph{Riemannian Geometry}, Birkhäuser, 1992.
+
+\bibitem{Federer1969} H.~Federer, \emph{Geometric Measure Theory}, Grundlehren der mathematischen Wissenschaften 153, Springer, 1969.
+
+\bibitem{Hatcher2002} A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002.
+
+\bibitem{HarveyLawson1982} R.~Harvey and H.~B.~Lawson,~Jr., \emph{Calibrated geometries}, Acta Math. 148 (1982), 47--157.
+
+\bibitem{Villani2009} C.~Villani, \emph{Optimal Transport: Old and New}, Grundlehren der mathematischen Wissenschaften 338, Springer, 2009.
+
+\end{thebibliography}
+
+\end{document}

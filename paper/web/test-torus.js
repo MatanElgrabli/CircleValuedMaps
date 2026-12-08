@@ -133,4 +133,59 @@ for (const [D1, D2] of [[0, 0], [1, 0], [0, 1], [-2, 3]]) {
   ok(near(L, Math.hypot(3 * TAU, 2 * TAU)), 'wrapSegment preserves length');
   ok(pcs.every(([a, b]) => [a, b].every(p => p[0] >= -1e-9 && p[0] <= TAU + 1e-9 && p[1] >= -1e-9 && p[1] <= TAU + 1e-9)), 'pieces inside square');
 }
+// 8. other lattices: tau = (0.5, sqrt3/2) and a skew one
+for (const tau of [[0.5, Math.sqrt(3) / 2], [0.31, 0.72], [-0.4, 1.3]]) {
+  const P3 = [[1, 1], [4, 2]], N3 = [[5, 5], [3, 3.5]];
+  for (const [D1, D2] of [[0, 0], [1, -1]]) {
+    const f = T.makeField(P3, N3, D1, D2, tau);
+    let maxe = 0;
+    for (let k = 0; k < 50; k++) {
+      const x = Math.random() * TAU, y = Math.random() * TAU;
+      maxe = Math.max(maxe, Math.abs(T.wrap(f.phase(x + TAU, y) - f.phase(x, y))), Math.abs(T.wrap(f.phase(x, y + TAU) - f.phase(x, y))));
+    }
+    const circ = (c, r) => T.degreeAlong(t => f.phase(c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)));
+    ok(maxe < 1e-9 && T.degreeAlong(t => f.phase(t, 0)) === D1 && T.degreeAlong(t => f.phase(0, t)) === D2
+      && P3.every(p => circ(p, .15) === 1) && N3.every(q => circ(q, .15) === -1), `tau=(${tau}) D=(${D1},${D2}) periodic, degrees`);
+    const G = 24, g = f.grid(G);
+    let ge = 0;
+    for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) ge = Math.max(ge, Math.abs(T.wrap(g[j * G + i] - f.phase((i + .5) * TAU / G, (j + .5) * TAU / G))));
+    ok(ge < 1e-9, `tau=(${tau}) grid matches phase`);
+    const K = [-D2, D1], sol = T.solve(P3.map(v => T.snap(v, 128)), N3.map(v => T.snap(v, 128)), K, tau);
+    const fs = T.makeField(P3.map(v => T.snap(v, 128)), N3.map(v => T.snap(v, 128)), D1, D2, tau);
+    ok(T.lift(fs.grid(128), 128, T.wrapAll(sol.segs, 0, 0), 0, 0).bad === 0, `tau=(${tau}) optimal cut lifts consistently`);
+  }
+  // brute force
+  let worst = 0;
+  for (let t = 0; t < 60; t++) {
+    const m = 1 + (t % 3), rnd = () => [Math.random() * TAU, Math.random() * TAU];
+    const P = Array.from({ length: m }, rnd), N = Array.from({ length: m }, rnd);
+    const K = [Math.floor(Math.random() * 5) - 2, Math.floor(Math.random() * 5) - 2];
+    const s = T.solve(P, N, K, tau);
+    let best = Infinity;
+    const W = 5, L = (c, k) => T.lengthOf([c[0] + TAU * k[0], c[1] + TAU * k[1]], tau);
+    const rec = (perm, i, used, kx, ky) => {
+      const c = [P[i][0] - N[perm[i]][0], P[i][1] - N[perm[i]][1]];
+      if (i === m - 1) { best = Math.min(best, used + L(c, [K[0] - kx, K[1] - ky])); return; }
+      for (let x = -W; x <= W; x++) for (let y = -W; y <= W; y++) rec(perm, i + 1, used + L(c, [x, y]), kx + x, ky + y);
+    };
+    const ps = m === 1 ? [[0]] : m === 2 ? [[0, 1], [1, 0]] : [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    for (const p of ps) rec(p, 0, 0, 0, 0);
+    worst = Math.max(worst, s.len - best);
+  }
+  ok(worst < 1e-9, `tau=(${tau}) solver matches brute force (${worst.toExponential(2)})`);
+  // the flux lemma on this lattice: b - s = -D2 w1 + D1 w2 (plane coordinates)
+  const f = T.makeField(P3, N3, 1, 2, tau), G = 300, h = TAU / G;
+  let J = [0, 0];
+  for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
+    const x = (i + .5) * h, y = (j + .5) * h, e = 1e-5;
+    const gx = T.wrap(f.phase(x + e, y) - f.phase(x - e, y)) / (2 * e), gy = T.wrap(f.phase(x, y + e) - f.phase(x, y - e)) / (2 * e);
+    // plane gradient: d/dX = d/dxi1, d/dY = (d/dxi2 - tr d/dxi1)/ti; area element ti
+    J[0] += gx * tau[1]; J[1] += (gy - tau[0] * gx);
+  }
+  J = J.map(v => v * h * h);
+  const b = [-J[1] / TAU, J[0] / TAU];
+  const sp = T.toPlane([P3[0][0] + P3[1][0] - N3[0][0] - N3[1][0], P3[0][1] + P3[1][1] - N3[0][1] - N3[1][1]], tau);
+  const w2 = T.toPlane([0, TAU], tau), pred = [sp[0] - 2 * TAU + 1 * w2[0], sp[1] + w2[1]];
+  ok(Math.hypot(b[0] - pred[0], b[1] - pred[1]) < 0.05, `tau=(${tau}) flux: b=(${b.map(v => v.toFixed(3))}) pred=(${pred.map(v => v.toFixed(3))})`);
+}
 console.log(fails ? `${fails} FAILURES` : 'all passed');

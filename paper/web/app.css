@@ -13,6 +13,7 @@
 --blue:light-dark(#1c3f7c,#9db6e8);
 --acc:light-dark(#8c1c2b,#e8909a);
 --vio:light-dark(#6b3fa0,#bda2e6);
+--grn:light-dark(#2d6a3e,#93d3a2);
 --panel:light-dark(#f5f1e6,#232326);
 --card:var(--sheet);
 --hi:light-dark(#f6e7bd,#4a3d1c);
@@ -222,3 +223,4 @@ figcaption{margin-inline:0}
 .try .sl{grid-column:1 / -1;display:grid;grid-template-columns:auto minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pc0{color:var(--acc)}.pc1{color:var(--blue)}.pc2{color:var(--vio)}.pc3{color:var(--grn)}

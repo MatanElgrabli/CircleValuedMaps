@@ -6,30 +6,36 @@
 const TAU = 2 * Math.PI;
 const wrap = x => x - TAU * Math.round(x / TAU);
 
-/* ---------- a map with prescribed vortices and edge degrees ----------
-   For zeros p_i and poles n_i, the product of theta_1((z - p_i)/2 | i) / theta_1((z - n_i)/2 | i)
-   is periodic in x and is multiplied by exp(i s) under z -> z + 2 pi i, where s = sum (p_i - n_i).
-   Dividing by its modulus and by exp(i Re(s) y / 2 pi) gives a map of the torus to the circle
-   with degree +1 at each p_i and -1 at each n_i.  A factor exp(i(a x + b y)) sets the edge degrees. */
-const NT = 6;
-const QW = [];
-for (let n = 0; n < NT; n++) QW.push((n % 2 ? -2 : 2) * Math.exp(-Math.PI * (n + 0.5) * (n + 0.5)));
+/* ---------- coordinates ----------
+   The torus is R^2 / Lambda with Lambda spanned by w1 = (2 pi, 0) and w2 = 2 pi tau, tau = (tr, ti), ti > 0.
+   Points are given in chart coordinates xi in [0, 2 pi]^2, with plane point x = xi1 + tr xi2, y = ti xi2;
+   translating by a lattice vector adds 2 pi k to xi.  The square torus is tau = (0, 1). */
+const SQUARE = [0, 1];
+const toPlane = (v, tau) => { tau = tau || SQUARE; return [v[0] + tau[0] * v[1], tau[1] * v[1]]; };
+const toChart = (z, tau) => { tau = tau || SQUARE; return [z[0] - tau[0] / tau[1] * z[1], z[1] / tau[1]]; };
 
-function thetaArg(x, y) { // the argument of theta_1((x + i y)/2 | i)
+/* ---------- a map with prescribed vortices and edge degrees ----------
+   With q = exp(i pi tau) and theta_1(w) = 2 sum (-1)^n q^((n+1/2)^2) sin((2n+1) w), the product of
+   theta_1((z - p_i)/2) / theta_1((z - n_i)/2) is periodic under z -> z + 2 pi and is multiplied by exp(i s),
+   s = sum (p_i - n_i), under z -> z + 2 pi tau.  Its argument, minus Re(s) xi2 / (2 pi), is the phase of a map
+   of the torus to the circle with degree +1 at each p_i and -1 at each n_i; adding a xi1 + b xi2 with integers
+   a, b sets the degrees D1, D2 on the edges xi2 = 0 and xi1 = 0. */
+const NT = 6;
+function coefficients(tau) {
+  const C = [];
+  for (let n = 0; n < NT; n++) {
+    const e = (n + 0.5) * (n + 0.5), mag = (n % 2 ? -2 : 2) * Math.exp(-Math.PI * tau[1] * e), ang = Math.PI * tau[0] * e;
+    C.push([mag * Math.cos(ang), mag * Math.sin(ang)]);
+  }
+  return C;
+}
+function thetaArg(C, al, be) { // the argument of theta_1(al + i be)
   let re = 0, im = 0;
   for (let n = 0; n < NT; n++) {
-    const a = (n + 0.5) * x, b = (n + 0.5) * y;
-    re += QW[n] * Math.sin(a) * Math.cosh(b);
-    im += QW[n] * Math.cos(a) * Math.sinh(b);
+    const k = 2 * n + 1, X = Math.sin(k * al) * Math.cosh(k * be), Y = Math.cos(k * al) * Math.sinh(k * be);
+    re += C[n][0] * X - C[n][1] * Y; im += C[n][0] * Y + C[n][1] * X;
   }
   return Math.atan2(im, re);
-}
-
-function rawPhase(P, N, x, y) {
-  let a = 0, sx = 0;
-  for (const p of P) { a += thetaArg(x - p[0], y - p[1]); sx += p[0]; }
-  for (const q of N) { a -= thetaArg(x - q[0], y - q[1]); sx -= q[0]; }
-  return a - sx * y / TAU;
 }
 
 function degreeAlong(f, samples) { // f: [0, 2 pi] -> phase, sampled on a closed circle
@@ -43,35 +49,49 @@ function degreeAlong(f, samples) { // f: [0, 2 pi] -> phase, sampled on a closed
   return Math.round(tot / TAU);
 }
 
-function makeField(P, N, D1, D2) {
-  const a = D1 - degreeAlong(t => rawPhase(P, N, t, 0));
-  const b = D2 - degreeAlong(t => rawPhase(P, N, 0, t));
-  const phase = (x, y) => rawPhase(P, N, x, y) + a * x + b * y;
-  let sx = 0;
-  for (const p of P) sx += p[0];
-  for (const q of N) sx -= q[0];
-  /* phases at the centres of a G x G grid on the square (ox, oy) + [0, 2 pi]^2;
-     the series separates in x and y, so the grid costs little */
-  function grid(G, ox, oy) {
-    ox = ox || 0; oy = oy || 0;
+function makeField(P, N, D1, D2, tau) {
+  tau = tau || SQUARE;
+  const [tr, ti] = tau, C = coefficients(tau);
+  const vz = P.map(v => [v, 1]).concat(N.map(v => [v, -1])).map(([v, s]) => [v[0] + tr * v[1], ti * v[1], s]);
+  const sRe = vz.reduce((t, [vr, , s]) => t + s * vr, 0);
+  const raw = (x, y) => {
+    const zr = x + tr * y, zi = ti * y;
+    let a = 0;
+    for (const [vr, vi, s] of vz) a += s * thetaArg(C, (zr - vr) / 2, (zi - vi) / 2);
+    return a - sRe * y / TAU;
+  };
+  const a = D1 - degreeAlong(t => raw(t, 0)), b = D2 - degreeAlong(t => raw(0, t));
+  const phase = (x, y) => raw(x, y) + a * x + b * y;
+  /* phases at the centres of a G x G grid on the chart square; the real part of the argument of sin is a
+     sum of a term in the column and a term in the row, so the addition formulas separate the work */
+  function grid(G) {
     const out = new Float64Array(G * G), h = TAU / G;
-    const sa = new Float64Array(NT * G), ca = new Float64Array(NT * G), cb = new Float64Array(NT * G), sb = new Float64Array(NT * G);
-    const all = P.map(p => [p, 1]).concat(N.map(q => [q, -1]));
-    for (const [v, sign] of all) {
-      for (let n = 0; n < NT; n++) for (let i = 0; i < G; i++) {
-        const u = (n + 0.5) * (ox + (i + 0.5) * h - v[0]), w = (n + 0.5) * (oy + (i + 0.5) * h - v[1]);
-        sa[n * G + i] = Math.sin(u); ca[n * G + i] = Math.cos(u);
-        cb[n * G + i] = QW[n] * Math.cosh(w); sb[n * G + i] = QW[n] * Math.sinh(w);
+    const sA = new Float64Array(NT * G), cA = new Float64Array(NT * G), sB = new Float64Array(NT * G), cB = new Float64Array(NT * G);
+    const ch = new Float64Array(NT * G), sh = new Float64Array(NT * G);
+    for (const [vr, vi, s] of vz) {
+      for (let n = 0; n < NT; n++) {
+        const k = 2 * n + 1;
+        for (let i = 0; i < G; i++) {
+          const t = (i + 0.5) * h, A = k * (t - vr) / 2, B = k * tr * t / 2, be = k * (ti * t - vi) / 2;
+          sA[n * G + i] = Math.sin(A); cA[n * G + i] = Math.cos(A);
+          sB[n * G + i] = Math.sin(B); cB[n * G + i] = Math.cos(B);
+          ch[n * G + i] = Math.cosh(be); sh[n * G + i] = Math.sinh(be);
+        }
       }
       for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
         let re = 0, im = 0;
-        for (let n = 0; n < NT; n++) { re += sa[n * G + i] * cb[n * G + j]; im += ca[n * G + i] * sb[n * G + j]; }
-        out[j * G + i] += sign * Math.atan2(im, re);
+        for (let n = 0; n < NT; n++) {
+          const ii = n * G + i, jj = n * G + j;
+          const sk = sA[ii] * cB[jj] + cA[ii] * sB[jj], ck = cA[ii] * cB[jj] - sA[ii] * sB[jj];
+          const X = sk * ch[jj], Y = ck * sh[jj];
+          re += C[n][0] * X - C[n][1] * Y; im += C[n][0] * Y + C[n][1] * X;
+        }
+        out[j * G + i] += s * Math.atan2(im, re);
       }
     }
     for (let j = 0; j < G; j++) {
-      const y = oy + (j + 0.5) * h;
-      for (let i = 0; i < G; i++) out[j * G + i] += (b - sx / TAU) * y + a * (ox + (i + 0.5) * h);
+      const y = (j + 0.5) * h;
+      for (let i = 0; i < G; i++) out[j * G + i] += (b - sRe / TAU) * y + a * (i + 0.5) * h;
     }
     return out;
   }
@@ -88,18 +108,24 @@ function perms(m) {
   return out;
 }
 
-/* min over permutations s and k_1 + ... + k_m = K of sum |p_i - n_s(i) + 2 pi k_i|.
-   Exact: every k_i is searched in the disc where one term alone does not exceed the best total so far. */
-function solve(P, N, K) {
+/* min over permutations s and k_1 + ... + k_m = K of sum |p_i - n_s(i) + 2 pi k_i|, lengths measured in the
+   plane (chart coordinates in, chart coordinates out).  Exact: every k_i is searched in the region where one
+   term alone does not exceed the best total found so far. */
+function lengthOf(c, tau) { const z = toPlane(c, tau); return Math.hypot(z[0], z[1]); }
+function searchBox(c, r, tau) { // the integer k with |M(c + 2 pi k)| <= r lie in this box
+  tau = tau || SQUARE;
+  const rho = [Math.hypot(1, tau[0] / tau[1]) * r, r / tau[1]];
+  return [0, 1].map(d => [Math.ceil((-c[d] - rho[d]) / TAU), Math.floor((-c[d] + rho[d]) / TAU)]);
+}
+function solve(P, N, K, tau) {
   const m = P.length;
+  const cost = (c, k) => lengthOf([c[0] + TAU * k[0], c[1] + TAU * k[1]], tau);
   if (!m) {
-    const len = TAU * Math.hypot(K[0], K[1]);
     const c = [Math.PI + 0.1234, Math.PI + 0.0457]; // a generic point of the closed geodesic
-    const segs = len ? [[[c[0] - Math.PI * K[0], c[1] - Math.PI * K[1]], [c[0] + Math.PI * K[0], c[1] + Math.PI * K[1]]]] : [];
-    return { len, sigma: [], ks: [], segs };
+    const segs = K[0] || K[1] ? [[[c[0] - Math.PI * K[0], c[1] - Math.PI * K[1]], [c[0] + Math.PI * K[0], c[1] + Math.PI * K[1]]]] : [];
+    return { len: cost([0, 0], K), sigma: [], ks: [], segs };
   }
   let best = null;
-  const cost = (c, k) => Math.hypot(c[0] + TAU * k[0], c[1] + TAU * k[1]);
   for (const s of perms(m)) {
     const c = P.map((p, i) => [p[0] - N[s[i]][0], p[1] - N[s[i]][1]]);
     if (!best) { // a first candidate: the whole of K on the first arc
@@ -113,15 +139,14 @@ function solve(P, N, K) {
         if (tot < best.len - 1e-12) best = { len: tot, sigma: s.slice(), ks: ks.concat([k]) };
         return;
       }
-      const r = best.len - used;
-      for (let x = Math.ceil((-c[i][0] - r) / TAU); x <= (-c[i][0] + r) / TAU; x++)
-        for (let y = Math.ceil((-c[i][1] - r) / TAU); y <= (-c[i][1] + r) / TAU; y++) {
-          const d = cost(c[i], [x, y]);
-          if (used + d >= best.len) continue;
-          ks.push([x, y]);
-          rec(i + 1, used + d, kx + x, ky + y);
-          ks.pop();
-        }
+      const [bx, by] = searchBox(c[i], best.len - used, tau);
+      for (let x = bx[0]; x <= bx[1]; x++) for (let y = by[0]; y <= by[1]; y++) {
+        const d = cost(c[i], [x, y]);
+        if (used + d >= best.len) continue;
+        ks.push([x, y]);
+        rec(i + 1, used + d, kx + x, ky + y);
+        ks.pop();
+      }
     })(0, 0, 0, 0);
   }
   best.segs = best.sigma.map((si, i) => [N[si], [P[i][0] + TAU * best.ks[i][0], P[i][1] + TAU * best.ks[i][1]]]);
@@ -129,19 +154,24 @@ function solve(P, N, K) {
 }
 
 /* the same without the constraint: a minimal connection */
-function relaxed(P, N) {
+function nearest(c, tau) { // the k minimizing |c + 2 pi k|
+  let bd = lengthOf(c, tau), bk = [0, 0];
+  const [bx, by] = searchBox(c, bd, tau);
+  for (let x = bx[0]; x <= bx[1]; x++) for (let y = by[0]; y <= by[1]; y++) {
+    const d = lengthOf([c[0] + TAU * x, c[1] + TAU * y], tau);
+    if (d < bd - 1e-12) { bd = d; bk = [x, y]; }
+  }
+  return [bd, bk];
+}
+function relaxed(P, N, tau) {
   const m = P.length;
   let best = { len: m ? Infinity : 0, sigma: [], ks: [], segs: [] };
   for (const s of perms(m)) {
     let tot = 0;
     const ks = [];
     for (let i = 0; i < m; i++) {
-      let bd = Infinity, bk = null;
-      for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) {
-        const d = Math.hypot(P[i][0] - N[s[i]][0] + TAU * x, P[i][1] - N[s[i]][1] + TAU * y);
-        if (d < bd) { bd = d; bk = [x, y]; }
-      }
-      tot += bd; ks.push(bk);
+      const [d, k] = nearest([P[i][0] - N[s[i]][0], P[i][1] - N[s[i]][1]], tau);
+      tot += d; ks.push(k);
     }
     if (m && tot < best.len - 1e-12) best = { len: tot, sigma: s.slice(), ks };
   }
@@ -241,7 +271,7 @@ function circle(c, r, n) {
   return out;
 }
 
-const api = { TAU, wrap, makeField, degreeAlong, solve, relaxed, wrapSegment, wrapAll, lift, circle, snap, rawPhase };
+const api = { TAU, wrap, makeField, degreeAlong, solve, relaxed, wrapSegment, wrapAll, lift, circle, snap, toPlane, toChart, lengthOf };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 else root.Torus = api;
 })(typeof window !== 'undefined' ? window : globalThis);

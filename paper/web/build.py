@@ -602,11 +602,12 @@ ROAD_NODES = [
     ('T62', 3, 3, 'thm:torus', r'Theorem~\ref{thm:torus}\\ the flat torus'),
     ('T71', 1, 4, 'thm:nonorientable', r'Theorem~\ref{thm:nonorientable}\\ nonorientable surfaces\\ (with Lemma~\ref{lem:realization})'),
     ('P82', 2, 4, 'prop:general', r'Proposition~\ref{prop:general}\\ infinitely many vortices'),
+    ('P66', 3, 4, 'prop:cover', r'Proposition~\ref{prop:cover}\\ other surfaces:\\ the universal cover'),
 ]
 ROAD_EDGES = [
     ('L32', 'T33', 's', 'n'), ('T33', 'P42', 'e', 'w'), ('L41', 'P42', 's', 'n'), ('T33', 'P51', 's', 'n'),
     ('P51', 'T12', 'e', 'w'), ('P42', 'T12', 's', 'n'), ('T12', 'T62', 'e', 'w'), ('L61', 'T62', 's', 'n'),
-    ('L32', 'T71', 'w', 'w', 'loop'), ('P42', 'T71', 'sw', 'ne'), ('T12', 'P82', 's', 'n'),
+    ('L32', 'T71', 'w', 'w', 'loop'), ('P42', 'T71', 'sw', 'ne'), ('T12', 'P82', 's', 'n'), ('T12', 'P66', 'se', 'nw'),
 ]
 
 
@@ -618,7 +619,7 @@ def seg(group, items, first=0):
 
 def canvas(cid, label, cls=''):
     return ('<div class="sqfig%s"><canvas id="%s" role="img" aria-label="%s"%s></canvas></div>'
-            % (' ' + cls if cls else '', cid, label, ' tabindex="0"' if 'drag' in cls else ''))
+            % (' ' + cls if cls else '', cid, label, ' tabindex="0"' if ('drag' in cls or 'turn' in cls) else ''))
 
 
 def stepper(name, html_label, value):
@@ -632,11 +633,21 @@ def figure_html(n):
     caption = '<figcaption><span class="fn">Figure %d.</span> %s</figcaption>' % (n + 1, rich(cap))
     if label == 'fig:field':
         w = ('<div class="ctl" id="fieldctl"><span class="ctl-l">Map</span>%s'
-             '<label class="chk"><input type="checkbox" id="fieldcut" checked> shortest cut</label></div>%s'
+             '<label class="chk"><input type="checkbox" id="fieldcut" checked> shortest cut</label></div>'
+             '<div class="ctl"><span class="ctl-l">View</span>%s</div>%s'
              '<p class="readout" id="fieldout" aria-live="polite"></p>'
              % (seg('fp', [('0', '<i>e</i><sup><i>ix</i></sup>'), ('1', '<i>e</i><sup><i>i</i>(<i>x</i>+2<i>y</i>)</sup>'),
                            ('2', 'a pair of vortices'), ('3', 'the pair times <i>e</i><sup><i>ix</i></sup>')]),
-                canvas('fieldcv', 'A map from the torus to the circle, by colour and arrows, with a shortest cut')))
+                seg('fv', [('flat', 'the square'), ('space', 'in space')]),
+                canvas('fieldcv', 'A map from the torus to the circle, by colour and arrows, with a shortest cut', 'turn')))
+    elif label == 'fig:flow':
+        w = ('<div class="ctl" id="flowctl"><span class="ctl-l">Map</span>%s</div>'
+             '<div class="ctl"><label class="chk"><input type="checkbox" id="flowcut"> shortest cut</label>'
+             '<button type="button" class="seg" id="flowplay" aria-pressed="true">pause</button></div>%s'
+             '<p class="readout" id="flowout" aria-live="polite"></p>'
+             % (seg('fl', [('0', '<i>e</i><sup><i>ix</i></sup>'), ('1', 'a pair'), ('2', 'the pair times <i>e</i><sup><i>ix</i></sup>'),
+                           ('3', 'two pairs'), ('4', 'a collar map <i>v<sub>c</sub></i>')]),
+                canvas('flowcv', 'The current of a map on the torus, drawn as small moving arrows along the level lines of the phase')))
     elif label == 'fig:roadmap':
         nodes = ''.join('<button type="button" class="node%s" data-n="%s" data-t="%s" style="grid-column:%d;grid-row:%d"><span class="nl">%s</span></button>'
                         % (' main' if k == 'T12' else '', k, lid(t), c, r, tex_inline(lab))
@@ -657,10 +668,14 @@ def figure_html(n):
              % canvas('dipcv', 'The dipole map: arrows inside a thin lens between two vortices', 'wide'))
     elif label == 'fig:torus':
         w = ('<div class="ctl" id="torusctl"><span class="ctl-l">Pairs</span>%s%s%s</div>'
+             '<div class="ctl"><span class="ctl-l">Lattice</span>%s</div>'
+             '<div class="ctl"><span class="ctl-l">View</span>%s</div>'
              '<div class="ctl"><span class="ctl-l">Background</span>%s</div>%s'
              '<p class="readout" id="torusout" aria-live="polite"></p>'
              % (seg('tp', [('1', '1'), ('2', '2'), ('3', '3')]),
                 stepper('D1', '<i>D</i><sub>1</sub>', 1), stepper('D2', '<i>D</i><sub>2</sub>', 0),
+                seg('tl', [('sq', 'square'), ('hex', 'hexagonal'), ('skew', 'skew')]),
+                seg('tv', [('fd', 'fundamental domain'), ('plane', 'plane'), ('space', 'in space')]),
                 seg('tb', [('map', 'the map'), ('phase', 'a phase that jumps across the thick cut')]),
                 canvas('toruscv', 'The torus with draggable vortices, a minimizing cut and a minimal connection', 'drag')))
     elif label == 'fig:klein':
@@ -668,6 +683,21 @@ def figure_html(n):
              '<p class="readout" id="kleinout" aria-live="polite"></p>'
              % (seg('kp', [('w', 'the winding <i>v</i><sub>1</sub>'), ('v', 'two vortices of degree two')]),
                 canvas('kleincv', 'The Klein bottle on its orientation cover, with a draggable point and its image', 'drag')))
+    elif label == 'fig:genus2':
+        w = ('<div class="ctl"><span class="ctl-l">View</span>%s</div>'
+             '<div class="ctl" id="genusctl"><span class="ctl-l">Class</span>%s</div>%s'
+             '<p class="readout" id="genusout" aria-live="polite"></p>'
+             % (seg('gv', [('oct', 'octagon'), ('cover', 'universal cover')]),
+                ''.join(stepper('H%d' % (d + 1), '<span class="pc%d"><i>h</i><sub>%d</sub></span>' % (d, d + 1), 1 if d == 0 else 0) for d in range(4)),
+                canvas('genuscv', 'A regular octagon with paired sides, two draggable vortices and a minimizing cut', 'drag')))
+    elif label == 'fig:annulus':
+        w = ('<div class="ctl"><span class="ctl-l">Domain</span>%s%s</div>'
+             '<div class="ctl"><label for="annR"><i>R</i></label><input type="range" id="annR" min="150" max="400" value="250">'
+             '<output id="annRv" for="annR">2.50</output><span class="ctl-l">Background</span>%s</div>%s'
+             '<p class="readout" id="annout" aria-live="polite"></p>'
+             % (seg('av', [('ann', 'annulus'), ('disc', 'disc')]), stepper('d', '<i>d</i>', 1),
+                seg('ab', [('map', 'the map'), ('phase', 'a phase')]),
+                canvas('annuluscv', 'An annulus or a disc with the map e to the i d theta and a radial cut')))
     else:
         die('no interactive figure for ' + label)
     return '<figure class="figure" id="%s">%s%s</figure>' % (lid(label), w, caption)

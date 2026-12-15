@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancelling the winding · Circle-valued maps</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #142038;
+    --muted: #55637a;
+    --blue: #2856cd;
+    --rule: #dde3ed;
+    --serif: Georgia, "Times New Roman", serif;
+    --math: "Cambria Math", Cambria, "Times New Roman", serif;
+    font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: #f6f8fc;
+  }
+  * { box-sizing: border-box }
+  body, h1, h2, p, figure { margin: 0 }
+  button, input { font: inherit; color: inherit; cursor: pointer }
+  button {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: .55em; padding: 0; border: 0; background: none; border-radius: 7px;
+    white-space: nowrap;
+  }
+  button:focus-visible, input:focus-visible { outline: 3px solid #799eff; outline-offset: 4px }
+  button:hover { color: var(--blue) }
+  svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+  [hidden] { display: none !important }
+  .wrap { width: min(1190px, 92%); margin: auto }
+  header { border-bottom: 1px solid var(--rule); background: white }
+  header .wrap, .intro, .tools, .controls, .key, .switch, .brand, .modes, .view, .clock {
+    display: flex; align-items: center;
+  }
+  header .wrap, .intro, .tools { justify-content: space-between }
+  header .wrap { min-height: 68px }
+  .brand { gap: 11px; font-size: 18px; font-weight: 620; letter-spacing: -.04em }
+  .brand svg { color: var(--blue); width: 43px; height: 38px; stroke-width: 1.45 }
+  #explain { height: 40px; font-weight: 550; font-size: 14px; color: #36455f }
+  #explain:hover { color: var(--blue) }
+  .intro { gap: 22px; margin: clamp(28px, 5.4vh, 65px) 0 29px }
+  h1 { font: 400 clamp(38px, 4.25vw, 57px)/1.1 var(--serif); letter-spacing: -.044em }
+  .intro p { color: var(--muted); margin-top: 11px; font-size: clamp(15px, 1.27vw, 17px) }
+  .modes, .view { flex: none; font-size: 14px; font-weight: 550 }
+  .modes { background: #e8edf5; padding: 4px; border-radius: 11px; gap: 2px }
+  .modes button { padding: 9px 17px; color: var(--muted) }
+  .modes [aria-pressed="true"] { color: var(--blue); background: white; box-shadow: 0 1px 4px #26375421 }
+  .modes button:hover { color: var(--blue) }
+  .stage {
+    background: white; border: 1px solid var(--rule); border-radius: 19px;
+    box-shadow: 0 4px 16px #2a447605, 0 1px 3px #2a447604;
+  }
+  .tools { padding: 22px 28px 0 }
+  .view { gap: 4px }
+  .view button { height: 36px; padding: 0 13px; color: var(--muted) }
+  .view button:hover { background: #f3f6fb }
+  .view [aria-pressed=true] { color: var(--blue); background: #edf2ff }
+  .view svg { width: 21px; height: 21px }
+  .switch, .key { font-size: 14px; font-weight: 500; gap: 10px; color: #46546b }
+  .key { margin-left: auto }
+  .scale { height: 8px; width: 106px; border-radius: 6px }
+  .key .math { font-size: 15px }
+  .switch { padding-left: 23px; margin-left: 23px; border-left: 1px solid var(--rule); border-radius: 0 }
+  .switch::after {
+    content: ""; width: 34px; height: 20px; border-radius: 20px;
+    background: radial-gradient(circle at 10px, white 7px, transparent 7.6px), #aab4c5;
+  }
+  .switch[aria-checked=true]::after { background: radial-gradient(circle at 24px, white 7px, transparent 7.6px), var(--blue) }
+  .equation {
+    display: grid; grid-template-columns: 1fr 5.5% 1fr 5.5% 1fr;
+    align-items: start; padding: clamp(20px, 3.8vh, 44px) 3% clamp(26px, 4.5vh, 50px);
+  }
+  figure { text-align: center; min-width: 0 }
+  .surface, .op { aspect-ratio: 1.29; width: 100%; position: relative; display: grid; place-items: center }
+  .surface::before {
+    content: ""; position: absolute; inset: 80% 5% -1%;
+    background: radial-gradient(ellipse closest-side, #2430642e, #3b467218 56%, transparent);
+    filter: blur(5px);
+  }
+  .surface canvas { display: block; position: relative; width: 100%; height: 100%; cursor: crosshair }
+  .op { font: 400 clamp(30px, 3.8vw, 55px)/1 var(--math); color: #63718a; width: auto; aspect-ratio: auto; align-self: stretch; margin-bottom: 91px }
+  .square .surface { aspect-ratio: 1.09 }
+  .square .surface::before { display: none }
+  .square .surface canvas { width: 86%; height: auto; aspect-ratio: 1; border-radius: 5px; outline: 1px solid #0e20431c }
+  figcaption { margin-top: 16px; line-height: 1.25 }
+  .label { display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 16px; font-weight: 600; letter-spacing: -.015em }
+  .turn { color: var(--blue); font-size: 14px; font-weight: 550; letter-spacing: 0; white-space: nowrap }
+  .turn::before { content: "·"; margin-right: 9px; color: #94a1b8 }
+  .math { font-family: var(--math); color: var(--ink); white-space: nowrap; font-size: 1.12em }
+  .formula { font-size: clamp(21px, 2.05vw, 28px); height: 56px; margin-top: 5px; display: flex; align-items: center; justify-content: center }
+  .frac { display: inline-grid; vertical-align: middle; text-align: center; font-size: .76em; line-height: 1.22 }
+  .frac span { padding: 1px 6px }
+  .frac span:first-child { border-bottom: 1px solid }
+  sup, sub { font-size: .68em; line-height: 0 }
+  .root { border-top: 1px solid; padding: 0 .05em; margin-left: -.06em }
+  .controls { border-top: 1px solid var(--rule); gap: 19px; padding: 19px 30px }
+  .controls button { flex: none }
+  #play { border-radius: 50%; background: var(--blue); color: white; width: 46px; height: 46px }
+  #play:hover { background: #183fa8 }
+  #play svg { width: 21px; height: 21px; fill: currentColor; stroke-width: 1 }
+  #restart { height: 38px; width: 32px }
+  #restart svg { width: 23px; height: 23px }
+  #position { min-width: 0; flex: 1; appearance: none; background: transparent; height: 40px; margin: 0 }
+  #position::-webkit-slider-runnable-track { height: 5px; border-radius: 8px; background: var(--progress) }
+  #position::-moz-range-track { height: 5px; border-radius: 8px; background: var(--progress) }
+  #position::-webkit-slider-thumb { appearance: none; width: 15px; height: 15px; background: var(--blue); border-radius: 50%; margin-top: -5px; box-shadow: 0 0 0 2px white }
+  #position::-moz-range-thumb { width: 15px; height: 15px; background: var(--blue); border-radius: 50%; border: 2px solid white }
+  .clock, #value { font-variant-numeric: tabular-nums; white-space: nowrap }
+  .clock { font-size: 14px; font-weight: 550; gap: 7px }
+  .clock span { color: var(--muted); font-weight: 400 }
+  #value { min-width: 96px; text-align: right; border-left: 1px solid var(--rule); font-size: 19px }
+  .note { font-size: 16px; text-align: center; color: var(--muted); margin: 23px auto 32px; max-width: 90%; text-wrap: balance }
+  dialog { width: min(560px, 93vw); border: none; border-radius: 19px; background: white; color: var(--ink); padding: 32px; box-shadow: 0 20px 70px #1c2e5540 }
+  dialog::backdrop { background: #10213c5e }
+  dialog h2 { font: 31px/1.2 var(--serif); letter-spacing: -.03em; margin-bottom: 18px }
+  dialog p { margin-top: 13px; color: #3b4960 }
+  dialog .math { font-size: 1.08em }
+  #close { float: right; padding: 5px }
+  @media (min-width: 961px) and (max-height: 850px) {
+    header .wrap { min-height: 56px }
+    .intro { margin: 2.9vh 0 2.6vh }
+    h1 { font-size: clamp(38px, 6vh, 50px) }
+    .intro p { margin-top: 7px }
+    .tools { padding-top: 15px }
+    .equation { padding-block: 2vh 2.2vh }
+    .square .surface { aspect-ratio: 1.21 }
+    .square .surface canvas { width: 79% }
+    .controls { padding-block: 12px }
+    #play { width: 42px; height: 42px }
+    .note { margin: 12px auto 10px }
+  }
+  @media (min-width: 961px) and (max-height: 710px) {
+    .wrap { max-width: max(940px, 156vh) }
+    .intro { margin-block: 14px }
+    .tools { padding-top: 12px }
+    .equation { padding-block: 8px }
+    figcaption { margin-top: 8px }
+    .formula { font-size: 23px }
+  }
+  @media (max-width: 960px) {
+    .wrap { width: 94% }
+    .intro { margin: 26px 0 }
+    .intro p { max-width: 56ch }
+    .tools { padding: 18px 18px 0 }
+    .equation { padding-inline: 2%; grid-template-columns: 1fr 5% 1fr 5% 1fr }
+    .label { font-size: 14px; gap: 6px }
+    .turn { font-size: 13px }
+    .turn::before { margin-right: 6px }
+    .controls { padding: 15px 21px; gap: 15px }
+  }
+  @media (max-width: 740px) {
+    .wrap { width: 92% }
+    .intro { align-items: start; flex-direction: column; gap: 17px; margin: 23px 0 18px }
+    .intro p { max-width: 100%; margin-top: 8px; line-height: 1.45 }
+    header .wrap { min-height: 56px }
+    .brand { font-size: 16px; gap: 7px }
+    .brand svg { width: 35px }
+    .modes { font-size: 13px }
+    .modes button { padding: 6px 14px }
+    .scale { width: 60px }
+    .key, .switch { font-size: 13px; gap: 6px }
+    .switch { margin-left: 12px; padding-left: 12px }
+    .view button { padding: 0 8px; font-size: 13px }
+    .tools { padding: 13px 13px 0 }
+    .label { flex-direction: column; gap: 2px }
+    .turn::before { display: none }
+    .op { margin-bottom: 97px }
+    figcaption { margin-top: 9px }
+    .formula { font-size: clamp(15px, 3.08vw, 21px) }
+    .controls { padding: 12px 15px; gap: 12px }
+    .clock, #explain { font-size: 13px }
+    #play { height: 38px; width: 38px }
+    #value { font-size: 17px; min-width: 74px }
+    .note { margin-top: 14px; font-size: 14px; max-width: 100% }
+  }
+  @media (max-width: 590px) {
+    h1 { font-size: clamp(29px, 8.4vw, 39px) }
+    .intro p { font-size: 14px }
+    #explain svg { display: none }
+    .stage { border-radius: 14px }
+    .tools { flex-wrap: wrap; padding: 10px 12px 0 }
+    .key { display: none }
+    .switch { border: 0; margin: 0; padding: 0 }
+    .equation { grid-template-columns: 1fr; padding: 9px 13px 13px }
+    figure { display: grid; grid-template-columns: 46% 1fr; align-items: center; gap: 4px }
+    .op { margin: -5px 0; height: 25px; width: 46%; font-size: 25px }
+    figcaption { margin: 0 }
+    .formula { font-size: clamp(14px, 4.3vw, 22px); height: 42px }
+    .controls { gap: 9px; padding: 10px 12px }
+    #restart { width: 26px }
+    #value { font-size: 16px; min-width: 62px }
+    .clock { font-size: 12px; gap: 4px }
+    dialog { padding: 22px; font-size: 15px }
+  }
+  @media (max-width: 365px) {
+    .clock span, .view svg { display: none }
+    .brand { font-size: 14px }
+    #explain { font-size: 12px }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 48 40" aria-hidden="true" id="logo"></svg>
+      Circle-valued maps
+    </div>
+    <button id="explain" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 4.5V19c3-.5 7-.5 10 1.5 3-2 7-2 10-1.5V4.5C19 4 15 4 12 6v14.5"/></svg>
+      How it works
+    </button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Cancelling the winding</h1>
+      <p id="summary">A smooth circle-valued factor cancels one turn and leaves both vortices in place.</p>
+    </div>
+    <div class="modes" role="group" aria-label="Example">
+      <button aria-pressed="true" id="pair">Vortex pair</button>
+      <button aria-pressed="false" id="pure">Pure winding</button>
+    </div>
+  </div>
+  <section class="stage" aria-label="Pointwise multiplication on the flat torus">
+    <div class="tools">
+      <div class="view" role="group" aria-label="View of the torus">
+        <button id="torus" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-20 12 12)"><ellipse cx="12" cy="12" rx="10.5" ry="7"/><ellipse cx="12" cy="11.5" rx="4.7" ry="2"/><path d="M5.5 10.5Q12 16.5 18.5 10.5"/></g></svg>
+          Torus
+        </button>
+        <button id="flat" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" stroke-width="1.1"/></svg>
+          Flat square
+        </button>
+      </div>
+      <div class="key">Phase <span class="math">0</span><div class="scale"></div><span class="math">2π</span></div>
+      <button class="switch" id="cuts" role="switch" aria-checked="true">Show cuts</button>
+    </div>
+    <div class="equation">
+      <figure>
+        <div class="surface"><canvas id="original" role="img" aria-label="The original circle-valued map u with one positive horizontal turn"></canvas></div>
+        <figcaption>
+          <div class="label">Original map <span class="turn">+1 turn</span></div>
+          <div class="formula math"><span>Σ(<i>u</i>) = <span id="before">π²√<span class="root">17</span></span></span></div>
+        </figcaption>
+      </figure>
+      <div class="op">×</div>
+      <figure>
+        <div class="surface"><canvas id="factor" role="img" aria-label="The smooth multiplier g sub r with one negative horizontal turn"></canvas></div>
+        <figcaption>
+          <div class="label">Smooth factor <span class="turn">−1 turn</span></div>
+          <div class="formula math"><span><i>g</i><sub><i>r</i></sub> =
+            <span class="frac"><span><i>e</i><sup>−<i>ix</i></sup> + <i>r</i></span><span>1 + <i>r</i> <i>e</i><sup>−<i>ix</i></sup></span></span>
+          </span></div>
+        </figcaption>
+      </figure>
+      <div class="op">=</div>
+      <figure>
+        <div class="surface"><canvas id="product" role="img" aria-label="The pointwise product u times g sub r with no horizontal winding"></canvas></div>
+        <figcaption>
+          <div class="label">Product <span class="turn">0 turns</span></div>
+          <div class="formula math"><span>Σ(<i>u g</i><sub><i>r</i></sub>) = Σ′(<i>u</i>) = <span id="after">π²</span></span></div>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="controls">
+      <button id="play" aria-label="Pause" title="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <button id="restart" aria-label="Replay from start" title="Replay from start">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a8 8 0 1 1 .6 6M5 4v6h6"/></svg>
+      </button>
+      <input id="position" type="range" min="0" max="10000" step="10" value="0" aria-label="Animation time">
+      <div class="clock"><time id="elapsed">0:00</time><span>/ 0:10</span></div>
+      <div class="math" id="value"><i>r</i> = <span id="radius">0.96</span></div>
+    </div>
+  </section>
+  <p class="note" id="note">As <span class="math"><i>r</i></span> falls to zero, the reverse turn spreads around the torus until <span class="math"><i>g</i><sub>0</sub> = <i>e</i><sup>−<i>ix</i></sup></span> cancels the <span class="math"><i>e</i><sup><i>ix</i></sup></span> in <span class="math"><i>u</i></span>.</p>
+</main>
+<dialog id="math" aria-labelledby="mathTitle">
+  <button id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <h2 id="mathTitle">How it works</h2>
+  <p>Each color gives an angle on the unit circle. Point at a map to see how multiplication adds the angles at that point. In the square <span class="math">[−π, π]²</span>, opposite edges match. Count turns along the bottom edge from left to right.</p>
+  <p id="mapInfo"></p>
+  <p>The smooth factor <span class="math"><i>g</i><sub><i>r</i></sub></span> makes one backward turn for every <span class="math">0 ≤ <i>r</i> &lt; 1</span>. Near 1, that turn fits into a narrow strip. At zero, it spreads evenly and cancels the forward turn point by point.</p>
+  <p>The multiplier has no global real phase, but <span class="math"><i>e</i><sup><i>ix</i></sup> <i>g</i><sub><i>r</i></sub></span> does. Multiplying by a factor with a real phase preserves <span class="math">Σ</span>. So <span class="math">Σ(<i>u g</i><sub><i>r</i></sub>) = Σ′(<i>u</i>)</span> in every frame.</p>
+  <p>The dark lines show shortest cuts. On the flat torus, <span class="math">Σ</span> equals <span class="math">2π</span> times the cut length. Minimizing over smooth circle-valued factors gives <span class="math">Σ′</span>.</p>
+  <p id="cutInfo"></p>
+</dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {PI, sin, cos, atan2} = Math, TAU = 2 * PI;
+const canvases = ['original','factor','product'].map($);
+let pair = true, flat = false, cuts = true;
+
+// The flat metric lives on [-π,π]². This embedding is just the display.
+const tilt = .66, tube = .365;
+function project(x, y) {
+  const a = y + tilt, radius = 1 + tube*cos(a);
+  const front = radius*cos(x), up = tube*sin(a);
+  return [radius*sin(x), front*sin(tilt) - up*cos(tilt)];
+}
+function visible(x, y) {
+  return cos(y+tilt)*cos(x)*cos(tilt) + sin(y+tilt)*sin(tilt) > 0;
+}
+
+// A small wire drawing of the same surface in the header.
+function logo() {
+  let lines = '';
+  function line(point) {
+    let pen = 'M';
+    for (let i = 0; i <= 180; ++i) {
+      const [x,y] = point(TAU*i/180);
+      if (!visible(x,y)) { pen = 'M'; continue; }
+      const [u,v] = project(x,y);
+      lines += pen + (24+15*u).toFixed(1) + ' ' + (20+15*v).toFixed(1);
+      pen = 'L';
+    }
+  }
+  for (let i = 0; i < 18; ++i) line(y => [TAU*i/18,y]);
+  for (let i = 0; i < 9; ++i) line(x => [x,TAU*i/9-tilt]);
+  $('logo').innerHTML = '<path transform="rotate(-19 24 20)" d="'+lines+'"/>';
+}
+logo();
+
+// The two Jacobian signs of F at (-π/4,0), (π/4,0) are − and +.
+// w = F/|F| has degree zero on both edges, and u = w exp(ix).
+function original(x, y) {
+  return pair ? x + atan2(.72*sin(y), Math.SQRT1_2 - cos(x) + 1 - cos(y)) : x;
+}
+// g_r = (exp(-ix)+r)/(1+r exp(-ix)). Use the half-angle form to
+// resolve its narrow transition near the seam even when r is close to 1.
+function factor(x, r) {
+  return -2*atan2((1-r)*sin(x/2), (1+r)*cos(x/2));
+}
+
+const colors = ['#427aff','#25c3ec','#34d6b1','#abdc68','#ffda56','#ff9851',
+                '#ff636c','#e557b1','#ad6df7','#726dff','#427aff'];
+document.querySelector('.scale').style.background = 'linear-gradient(90deg,'+colors.join(',')+')';
+
+// Precompute a cyclic color table with diffuse shading and a soft highlight.
+const hues = 2048, mask = hues - 1, unit = hues / TAU;
+const palette = new Uint32Array(256*hues);
+const bytes = new Uint8ClampedArray(palette.buffer);
+const rgb = colors.map(c => c.slice(1).match(/../g).map(hex => parseInt(hex,16)));
+for (let h = 0; h < hues; ++h) {
+  const t = h/hues * (rgb.length-1), k = Math.floor(t), s = t-k;
+  for (let light = 0; light < 256; ++light) {
+    const idx = 4*(hues*light+h);
+    const diffuse = Math.min(1,light/180), gloss = Math.max(0,(light-180)/100);
+    for (let c = 0; c < 3; ++c) {
+      const base = rgb[k][c]*(1-s) + rgb[k+1][c]*s;
+      bytes[idx+c] = base * (diffuse-gloss) + 255*gloss;
+    }
+    bytes[idx+3] = 255;
+  }
+}
+
+let width, height, zoom, pixels, contexts, frames;
+function toScreen(x, y) {
+  if (flat) return [(x/TAU+.5)*width,(.5-y/TAU)*height];
+  const [u,v] = project(x,y);
+  return [width/2+u*zoom, height*.47+v*zoom];
+}
+
+// Rasterize the parametric surface once per resize. Each pixel retains its
+// flat coordinates, so all three maps always use the same point of the torus.
+function surface() {
+  const size = width*height;
+  const X = new Float32Array(size), Y = new Float32Array(size);
+  if (flat) {
+    for (let j=0; j<height; ++j) for (let i=0; i<width; ++i) {
+      X[j*width+i] = TAU*((i+.5)/width-.5);
+      Y[j*width+i] = TAU*(.5-(j+.5)/height);
+    }
+    return {X,Y};
+  }
+  X.fill(NaN);
+  function triangle(a, b, c) {
+    const [ax,ay] = a, bx = b[0]-ax, by = b[1]-ay, cx = c[0]-ax, cy = c[1]-ay;
+    const det = bx*cy-cx*by;
+    if (det >= 0) return; // back face
+    // Include the common seam even if sin(±π) rounds to opposite sides of a pixel.
+    const i0 = Math.ceil(Math.min(ax,b[0],c[0])-.500001), i1 = Math.floor(Math.max(ax,b[0],c[0])-.499999);
+    const j0 = Math.ceil(Math.min(ay,b[1],c[1])-.500001), j1 = Math.floor(Math.max(ay,b[1],c[1])-.499999);
+    for (let j=j0; j<=j1; ++j) for (let i=i0; i<=i1; ++i) {
+      const dx=i+.5-ax, dy=j+.5-ay;
+      const u=(dx*cy-dy*cx)/det, v=(dy*bx-dx*by)/det;
+      if (u < -1e-7 || v < -1e-7 || u+v > 1.0000001) continue;
+      X[j*width+i] = a[2] + u*(b[2]-a[2]) + v*(c[2]-a[2]);
+      Y[j*width+i] = a[3] + u*(b[3]-a[3]) + v*(c[3]-a[3]);
+    }
+  }
+  const nx = 216, ny = 112;
+  let prev;
+  for (let j=0; j<=ny; ++j) {
+    const row = [], y = (j/ny-.5)*TAU;
+    for (let i=0; i<=nx; ++i) {
+      const x = (i/nx-.5)*TAU;
+      row.push([...toScreen(x,y),x,y]);
+      if (i && j) {
+        triangle(prev[i-1],prev[i],row[i-1]);
+        triangle(row[i-1],prev[i],row[i]);
+      }
+    }
+    prev = row;
+  }
+  return {X,Y};
+}
+function shade(x,y) {
+  const a = y+tilt;
+  const nx = sin(x)*cos(a), ny = sin(tilt)*cos(x)*cos(a)-cos(tilt)*sin(a);
+  const nz = cos(tilt)*cos(x)*cos(a)+sin(tilt)*sin(a);
+  const light = -.38*nx - .77*ny + .51*nz;
+  const spec = Math.pow(Math.max(0,-.22*nx-.44*ny+.869*nz),24);
+  const occlusion = Math.max(0,-cos(a));
+  const brightness = 134 + 62*light + 30*spec - 29*occlusion + 14*(1-nz)**4;
+  // Thin parameter lines let the eye follow each circle across the surface.
+  const d = Math.min(Math.abs(sin(12*x))*(1+tube*cos(a))/12, Math.abs(sin(6*y))*tube/6);
+  const grid = Math.max(0,1-d*zoom/2.4);
+  return Math.round(Math.max(0, Math.min(255, brightness + 15*grid)));
+}
+
+const samples = 16384;
+const shift = new Int16Array(samples);
+function prepare() {
+  const rect = canvases[0].getBoundingClientRect();
+  width = Math.min(900, Math.round(rect.width*Math.max(2,devicePixelRatio)));
+  height = flat ? width : Math.round(width / 1.29);
+  zoom = width*.35;
+  contexts = canvases.map(canvas => {
+    canvas.width = width;
+    canvas.height = height;
+    return canvas.getContext('2d');
+  });
+  frames = contexts.map(ctx => ctx.createImageData(width,height));
+  const {X,Y} = surface();
+  const n = width*height;
+  const indices = new Uint32Array(n), angles = new Uint16Array(n);
+  const phase = new Int16Array(n), light = new Uint32Array(n);
+  const start = new Uint32Array(frames[0].data.buffer);
+  let count = 0;
+  for (let i=0; i<n; ++i) {
+    const x=X[i], y=Y[i];
+    if (!Number.isFinite(x)) continue;
+    indices[count] = i;
+    angles[count] = Math.min(samples-1,Math.max(0,Math.floor((x/TAU+.5)*samples)));
+    phase[count] = Math.round(unit*original(x,y));
+    light[count] = hues*(flat ? 180 : shade(x,y));
+    start[i] = palette[light[count] + (phase[count]&mask)];
+    count++;
+  }
+  pixels = {indices,angles,phase,light,count,X,Y};
+  probe = null;
+  draw(true);
+}
+
+function draw(all = false) {
+  if (!pixels) return;
+  const r = parameter();
+  for (let i=0; i<samples; ++i) {
+    shift[i] = Math.round(unit*factor(TAU*((i+.5)/samples-.5),r));
+  }
+  const {indices,angles,phase,light,count} = pixels;
+  const mid = new Uint32Array(frames[1].data.buffer), result = new Uint32Array(frames[2].data.buffer);
+  for (let i=0; i<count; ++i) {
+    const offset = shift[angles[i]], k = indices[i], L = light[i];
+    mid[k] = palette[L + (offset&mask)];
+    result[k] = palette[L + ((phase[i]+offset)&mask)];
+  }
+  for (let m=all ? 0 : 1; m<3; ++m) {
+    const ctx = contexts[m];
+    ctx.putImageData(frames[m],0,0);
+    if (flat) arrows(ctx,m,r);
+    if (m !== 1) connection(ctx,m===0);
+    if (probe) showValue(ctx,m,r);
+  }
+}
+
+// A common point on the three surfaces shows the two unit vectors and their product.
+let probe;
+function showValue(ctx,m,r) {
+  const {x,y,px,py} = probe;
+  const a = (m===1 ? 0 : original(x,y)) + (m===0 ? 0 : factor(x,r));
+  const radius = Math.max(22,width*.053);
+  ctx.save();
+  ctx.translate(px,py);
+  ctx.scale(radius,radius);
+  ctx.beginPath();
+  ctx.arc(0,0,1,0,TAU);
+  ctx.fillStyle = 'white';
+  ctx.fill();
+  ctx.strokeStyle = '#142038';
+  ctx.lineWidth = .085;
+  ctx.stroke();
+  ctx.rotate(-a);
+  ctx.lineWidth = .14;
+  ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.lineTo(.76,0);
+  ctx.moveTo(.45,-.28);
+  ctx.lineTo(.76,0);
+  ctx.lineTo(.45,.28);
+  ctx.stroke();
+  ctx.restore();
+}
+for (const canvas of canvases) {
+  canvas.onpointermove = canvas.onpointerdown = event => {
+    const box = canvas.getBoundingClientRect();
+    const px = (event.clientX-box.left)*width/box.width;
+    const py = (event.clientY-box.top)*height/box.height;
+    const k = Math.floor(py)*width+Math.floor(px);
+    const x = pixels.X[k], y = pixels.Y[k];
+    probe = Number.isFinite(x) ? {x,y,px,py} : null;
+    draw(true);
+  };
+  canvas.onpointerleave = () => { probe = null; draw(true) };
+}
+
+function arrows(ctx,m,r) {
+  const n = 12, step = width/n;
+  ctx.save();
+  ctx.fillStyle = '#0b1532c9';
+  ctx.strokeStyle = '#ffffff77';
+  ctx.lineWidth = width/550;
+  for (let i=0; i<n; ++i) for (let j=0; j<n; ++j) {
+    const x = ((i+.5)/n-.5)*TAU, y = (.5-(j+.5)/n)*TAU;
+    const angle = (m===1 ? 0 : original(x,y)) + (m===0 ? 0 : factor(x,r));
+    ctx.save();
+    ctx.translate((i+.5)*step,(j+.5)*step);
+    ctx.rotate(-angle);
+    ctx.beginPath();
+    ctx.moveTo(-.28*step,-.045*step);
+    ctx.lineTo(.036*step,-.045*step);
+    ctx.lineTo(.036*step,-.16*step);
+    ctx.lineTo(.31*step,0);
+    ctx.lineTo(.036*step,.16*step);
+    ctx.lineTo(.036*step,.045*step);
+    ctx.lineTo(-.28*step,.045*step);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function connection(ctx, wound) {
+  const ink = '#111d36', d = width/320;
+  ctx.save();
+  if (cuts && (pair || wound)) {
+    // Lift the shortest arc: displacement (π/2,2π) or (π/2,0).
+    // Split at y = ±π in the flat view. Cull the back in space.
+    ctx.beginPath();
+    for (let half=0; half<2; ++half) {
+      let down = false;
+      for (let j=0; j<=180; ++j) {
+        const t = (half+j/180)/2;
+        const x = pair ? (t-.5)*PI/2 : 0;
+        const y = wound ? TAU*(t-half) : 0;
+        if (!flat && !visible(x,y)) { down = false; continue; }
+        const [px,py] = toScreen(x,y);
+        if (down) ctx.lineTo(px,py);
+        else ctx.moveTo(px,py);
+        down = true;
+      }
+    }
+    ctx.lineJoin = ctx.lineCap = 'round';
+    ctx.strokeStyle = '#fffffff2'; ctx.lineWidth = 6*d; ctx.stroke();
+    ctx.strokeStyle = ink; ctx.lineWidth = 3.4*d; ctx.stroke();
+  }
+  if (pair) for (const sign of [-1,1]) {
+    const [px,py] = toScreen(sign*PI/4,0);
+    ctx.beginPath();
+    ctx.arc(px,py,9.2*d,0,TAU);
+    ctx.strokeStyle = 'white'; ctx.lineWidth = 2*d;
+    ctx.fillStyle = ink; ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(px-4*d,py); ctx.lineTo(px+4*d,py);
+    if (sign>0) {ctx.moveTo(px,py-4*d); ctx.lineTo(px,py+4*d)}
+    ctx.lineCap = 'round';
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Playback changes the concentration of a degree −1 factor, never the degree.
+const duration = Number($('position').max);
+let time = 0, running = false, lastTick, request;
+function parameter() {
+  return .96 * (1 + cos(PI*time/duration))/2;
+}
+function update() {
+  const fraction = time/duration, r = parameter();
+  const stamp = '0:'+String(Math.floor(time/1000)).padStart(2,'0');
+  $('elapsed').textContent = stamp;
+  $('radius').textContent = r.toFixed(2);
+  $('position').value = time;
+  $('position').setAttribute('aria-valuetext',stamp+' of 0:10, r = '+r.toFixed(2));
+  $('position').style.setProperty('--progress','linear-gradient(to right,var(--blue) '+fraction*100+'%, #dee5f0 '+fraction*100+'%)');
+  draw();
+}
+function tick(now) {
+  time = Math.min(duration, time+Math.max(0,now-lastTick));
+  lastTick = now;
+  update();
+  if (time < duration) request = requestAnimationFrame(tick);
+  else play(false);
+}
+function play(on) {
+  cancelAnimationFrame(request);
+  running = on;
+  if (on) {
+    if (time >= duration) { time = 0; update() }
+    lastTick = performance.now();
+    request = requestAnimationFrame(tick);
+  }
+  const label = on ? 'Pause' : time >= duration ? 'Replay' : 'Play';
+  $('play').title = label;
+  $('play').setAttribute('aria-label',label);
+  $('playIcon').setAttribute('d',on ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M6 3l14 9L6 21z');
+}
+$('play').onclick = () => play(!running);
+$('restart').onclick = () => { time=0; update(); play(true) };
+$('position').oninput = event => {
+  time = Number(event.target.value);
+  play(false);
+  update();
+};
+document.addEventListener('visibilitychange',() => { lastTick=performance.now() });
+document.addEventListener('keydown',event => {
+  if (event.key===' ' && event.target===document.body && !$('math').open) {
+    event.preventDefault();
+    play(!running);
+  }
+});
+function example(withPair) {
+  pair = withPair;
+  $('pair').setAttribute('aria-pressed',pair);
+  $('pure').setAttribute('aria-pressed',!pair);
+  $('summary').textContent = pair ?
+    'A smooth circle-valued factor cancels one turn and leaves both vortices in place.' :
+    'A smooth circle-valued factor cancels the only turn, leaving a constant map at the end.';
+  $('before').innerHTML = pair ? 'π²√<span class="root">17</span>' : '4π²';
+  $('after').textContent = pair ? 'π²' : '0';
+  $('mapInfo').innerHTML = pair ?
+    'Write <span class="math"><i>u</i> = <i>w e</i><sup><i>ix</i></sup></span>. The map <span class="math"><i>w</i> = <i>F</i>/|<i>F</i>|</span> has vortices of opposite signs at <span class="math">(±π/4, 0)</span> and zero winding on the edges. Here <span class="math"><i>F</i> = cos(π/4) − cos <i>x</i> + 1 − cos <i>y</i></span> <span class="math">+ 0.72<i>i</i> sin <i>y</i></span>.' :
+    'The map <span class="math"><i>u</i> = <i>e</i><sup><i>ix</i></sup></span> winds once with no vortices. At the end, the product is identically 1.';
+  $('cutInfo').innerHTML = pair ?
+    'The original cut rises a full period while crossing a distance <span class="math">π/2</span>. Its length is <span class="math">√((π/2)² + (2π)²)</span>. The product needs just the direct connection of length <span class="math">π/2</span>.' :
+    'The original cut is a closed loop of length <span class="math">2π</span>. The product has a global real phase and needs no cut.';
+  prepare();
+}
+function view(square) {
+  flat = square;
+  $('flat').setAttribute('aria-pressed',flat);
+  $('torus').setAttribute('aria-pressed',!flat);
+  document.querySelector('.equation').classList.toggle('square',flat);
+  prepare();
+}
+$('pair').onclick = () => example(true);
+$('pure').onclick = () => example(false);
+$('torus').onclick = () => view(false);
+$('flat').onclick = () => view(true);
+$('cuts').onclick = () => {
+  cuts = !cuts;
+  $('cuts').setAttribute('aria-checked',cuts);
+  draw(true);
+};
+let resume;
+$('explain').onclick = () => {
+  resume = running;
+  play(false);
+  $('math').showModal();
+};
+$('close').onclick = () => $('math').close();
+$('math').onclose = () => play(resume);
+$('math').onclick = event => {
+  const box = $('math').getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) $('math').close();
+};
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+example(true);
+update();
+play(!reduced.matches);
+let resize;
+window.addEventListener('resize',() => {
+  cancelAnimationFrame(resize);
+  resize = requestAnimationFrame(prepare);
+});
+</script>
+</body>
+</html>

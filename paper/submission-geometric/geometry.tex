@@ -119,6 +119,17 @@ $d_a\arg z=\alpha-\beta_a\bmod 2\pi$. Following
 these radii across the surface gives the arcs in a connection. Closed
 components of the level must also be counted to recover the winding.
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/levels.pdf}
+\caption{One level of $w=e^{3\ri\lambda}$ on the unit sphere, where
+$\lambda$ is longitude. The three meridians of $w^{-1}(-\ri)$ leave
+the south pole and enter the north pole. The dashed meridian lies
+on the far side. The discs show the same level in oriented coordinates
+at the two poles.}
+\label{fig:levels}
+\end{figure}
+
 \begin{lemma}[Regular levels]\label{lem:levels}
 Let $w\in\mathcal E_*(u)$. For each regular value $e^{\ri\alpha}$ of
 $w|_{M\setminus A}$, the oriented level set completed at the vortices is
@@ -153,11 +164,18 @@ coarea with weight $\omega(t)$ gives
 where the first equality follows from Lemma~\ref{lem:class}.
 \end{proof}
 
-Thus the constrained class is nonempty. Averaging lengths and applying
+The constrained class is nonempty by Lemma~\ref{lem:levels}.
+Averaging lengths and applying
 Lemma~\ref{lem:density} gives $\Sigma(u)\ge 2\pi\inf_{\cC\sim u} L(\cC)$.
 For every $w$ with $Jw=Ju$, the same argument gives
 $\|\rd w\|_{L^1}\ge 2\pi\inf_{\cC} L(\cC)$ over connections with these
 endpoints. This proves the relaxed lower bound by \eqref{eq:fixed-jacobian}.
+
+Both bounds are sharp for the map in Figure~\ref{fig:levels}.
+Every level consists of three semicircles joining antipodal points.
+Each has length $\pi$, the distance between the poles. Thus
+\eqref{eq:coarea} gives
+$\Sigma(w)=\Sigma'(w)=\int_{\Sph^2}|\rd w|_g\dd\vol=2\pi\cdot3\pi$.
 
 \subsection{The elementary dipole}
 To reverse the construction, we concentrate a full turn of the phase
@@ -170,20 +188,23 @@ v_\eps(x,y)=
 1,&\text{otherwise}.
 \end{cases}
 \]
+
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.70\linewidth]{figures/elementary-dipole.pdf}
-\caption{A dipole with $\eps=0.42$. Along each vertical chord of the
-lozenge, $v_\eps$ makes one clockwise turn from bottom to top.
-Outside the lozenge it equals $1$. The red segment runs from
-the vortex of degree $-1$ to the vortex of degree $+1$.}
+\includegraphics[width=.70\linewidth]{figures/elementary-dipole.pdf}\par
+\medskip
+\includegraphics[width=.96\linewidth]{figures/thin.pdf}
+\caption{Above, the dipole with $\eps=0.42$ makes one clockwise
+turn along each vertical chord from bottom to top. Outside the lozenge
+it equals $1$. Below, several levels of $v_\eps$ straighten as the
+lozenge narrows. The red path tracks the level $e^{2\pi\ri/5}$.}
 \label{fig:dipole}
 \end{figure}
-The traces on both edges are $1$. From bottom to top each vertical
-section makes one clockwise turn (Figure~\ref{fig:dipole}). A small
-positively oriented circle about $N$ crosses the lozenge from bottom to top,
-and one about $P$ crosses it from top to bottom. Thus the degrees are
-$-1$ and $+1$, respectively. Inside the lozenge the absolute values of
+
+The traces on both edges are $1$. A small positive circle about $N$
+crosses the lozenge from bottom to top, making $v_\eps$ turn clockwise.
+At $P$ the crossing is reversed (Figure~\ref{fig:dipole}). Thus the
+degrees are $-1$ and $+1$, respectively. Inside the lozenge the absolute values of
 the two partial derivatives are $\pi/h$ in the vertical direction and
 $\pi\eps|y|/h^2$ in the horizontal direction, whence
 \[
@@ -194,6 +215,12 @@ Excision of small circles at the tips gives no boundary term in the limit
 since $|v_\eps|=1$. Hence $v_\eps\in W^{1,1}_{\rm loc}$, and rescaling to
 a segment of length $\ell$ gives energy between $2\pi\ell$ and
 $(2\pi+\pi\eps)\ell$ (cf.~\cite[Proposition~2.1]{BrezisMironescu2021}).
+
+The lower row of Figure~\ref{fig:dipole} gives another way to see the
+limiting cost. For $0<\alpha<2\pi$ the level $v_\eps=e^{\ri\alpha}$ is
+the broken line $y=(1-\alpha/\pi)h(x)$. After rescaling, its length is
+$\ell\sqrt{1+\eps^2(1-\alpha/\pi)^2}$. All these lengths tend uniformly
+to $\ell$, so their integral over the circle tends to $2\pi\ell$.
 
 \begin{samepage}
 \begin{lemma}[Short geodesic dipoles]\label{lem:dipole}
@@ -246,9 +273,9 @@ For example, on a chain $N\to a\to b\to P$ as in Figure~\ref{fig:gluing},
 =(\delta_a-\delta_N)+(\delta_b-\delta_a)+(\delta_P-\delta_b)
 =\delta_P-\delta_N .
 \]
-At every interior vertex the two charges cancel. The product need not be
-continuous there. On a closed chain all charges cancel, while the line
-integrals still record its winding. Even when the lozenges overlap, we have
+The charges cancel at interior vertices even if the product is discontinuous
+there. On a closed chain only the winding remains. Even for overlapping
+lozenges we have
 \[
 T_w(\omega)=\sum_j\int_{\lambda_j}\omega=\int_{\cC}\omega,\qquad
 \|\rd w\|_{L^1}\le\sum_j\|\rd v_j\|_{L^1}

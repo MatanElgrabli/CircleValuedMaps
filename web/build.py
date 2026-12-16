@@ -634,13 +634,26 @@ def figure_html(n):
         w = ('<div class="ctl" id="kleinctl"><span class="ctl-l">Map</span>%s</div>%s'
              '<p class="readout" id="kleinout" aria-live="polite"></p>'
              % (seg('kp', [('w', 'the winding <i>v</i><sub>1</sub>'), ('v', 'two vortices of degree two')]),
-                canvas('kleincv', 'The Klein bottle on its orientation cover, with a draggable point and its image', 'drag')))
+                canvas('kleincv', 'The Klein bottle on its orientation cover, with a draggable point and its image', 'drag'))
+             + canvas('klein3cv', 'The same cuts on a Klein bottle in space; drag to turn it', 'turn') + '<p class="readout" id="klein3out" aria-live="polite"></p>')
     elif label == 'fig:levels':
         w = picture('levels', 'A level set of a map on the sphere')
     elif label == 'fig:gluing':
         w = picture('gluing', 'Gluing dipoles along curves')
     elif label == 'fig:gap':
-        w = picture('gap', 'The thin Klein bottle')
+        w = (picture('gap', 'The thin Klein bottle on its orientation cover')
+             + '<div class="ctl" id="gapctl"><span class="ctl-l">In space</span>%s</div>%s'
+             '<p class="readout" id="gap3out" aria-live="polite"></p>'
+             % (seg('gp', [('a', '(a) the shortest matching'), ('b', '(b) the paired diagonals')]),
+                canvas('gap3cv', 'The thin Klein bottle in space with the two cuts; drag to turn it', 'turn')))
+    elif label == 'fig:duality':
+        w = ('<div class="ctl"><span class="ctl-l">Energy</span>%s</div>'
+             '<div class="ctl"><span class="ctl-l">Winding</span>%s%s<span class="ctl-l">View</span>%s</div>%s'
+             '<p class="readout" id="calout" aria-live="polite"></p>'
+             % (seg('cb', [('S', '<i>Σ</i>(<i>u</i>): harmonic form <i>h</i>'), ('R', '<i>Σ</i>′(<i>u</i>): Lipschitz function <i>f</i>')]),
+                stepper('D1', '<i>D</i><sub>1</sub>', 1), stepper('D2', '<i>D</i><sub>2</sub>', 0),
+                seg('cv', [('fd', 'the square'), ('space', 'in space')]),
+                canvas('calcv', 'The square torus with two draggable vortices, a minimizing cut and the levels of its calibration', 'drag turn')))
     else:
         die('no figure for ' + label)
     return '<figure class="figure" id="%s">%s%s</figure>' % (lid(label), w, caption)

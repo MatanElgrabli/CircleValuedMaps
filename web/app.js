@@ -388,8 +388,8 @@ const snapAll = vs => vs.map(v => Tor.snap(v, G));
 
 /* ---------- the torus in space: x runs along the long circles, y along the short ones ---------- */
 const RB = 2, RS = 0.82;
-function torusSpace(cv) {
-  const ctx = cv.getContext('2d'), V = { yaw: 0.55, elev: 0.95 }, NX = 72, NY = 30;
+function torusSpace(cv, NX = 72, NY = 30) {
+  const ctx = cv.getContext('2d'), V = { yaw: 0.55, elev: 0.95 };
   const pt = (x, y, lift) => { const r = RS + lift, c = RB + r * Math.cos(y); return [c * Math.cos(x), c * Math.sin(x), r * Math.sin(y)]; };
   const nrm = (x, y) => [Math.cos(y) * Math.cos(x), Math.cos(y) * Math.sin(x), Math.sin(y)];
   const ex = x => [-Math.sin(x), Math.cos(x), 0];
@@ -1359,6 +1359,212 @@ if (g3Cv) {
   segButtons($('#g3ctl'), 'g3', v => { mode = v; draw(); });
   spin(g3Cv, V, () => true, draw);
   whenVisible(g3Cv, draw);
+}
+
+/* ---------- Figure: duality, a calibration of the shortest cut ---------- */
+const calCv = $('#calcv');
+if (calCv) {
+  const fig = calCv.closest('figure'), out = $('#calout');
+  const st = { prob: 'S', view: 'fd', D: [1, 0], N: [0.5 * PI, 0.5 * PI], P: [PI, 0.5 * PI], sel: null };
+  const P = plot(calCv, SQ), S3 = torusSpace(calCv, 360, 140), step = PI / 4, BANDS = 480;
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+  function data() {
+    const K = [-st.D[1], st.D[0]];
+    if (st.prob === 'S') {
+      const b = [st.P[0] - st.N[0] + TAU * K[0], st.P[1] - st.N[1] + TAU * K[1]], L = Math.hypot(b[0], b[1]);
+      const nu = L > 1e-9 ? [b[0] / L, b[1] / L] : [1, 0];
+      return { K, b, L, nu, end: [st.N[0] + b[0], st.N[1] + b[1]], pot: (x, y) => nu[0] * (x - st.N[0]) + nu[1] * (y - st.N[1]) };
+    }
+    const c = sub(st.P, st.N);
+    let L = Infinity, end = null;
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+      const d = Math.hypot(c[0] + TAU * i, c[1] + TAU * j);
+      if (d < L) { L = d; end = [st.P[0] + TAU * i, st.P[1] + TAU * j]; }
+    }
+    const pot = (x, y) => { let m = Infinity; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) m = Math.min(m, Math.hypot(x - st.N[0] - TAU * i, y - st.N[1] - TAU * j)); return m; };
+    return { K, L, end, pot };
+  }
+  /* bands of the calibrating potential: one band for each length pi/4 along the cut */
+  function colours(d) {
+    const n = BANDS, h = TAU / n, v = new Float64Array(n * n);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) v[j * n + i] = d.pot((i + 0.5) * h, (j + 0.5) * h);
+    return k => { const t = v[k] / step, band = Math.floor(t) & 1; return pal.shade[band ? 105 : 40]; };
+  }
+  function draw() {
+    const d = data(), pieces = Tor.wrapAll([[st.N, d.end]]), colour = colours(d);
+    if (st.view === 'space') {
+      S3.draw({ colour, G: BANDS, phase: null, cuts: [{ pieces, colour: pal.acc, width: 3.2 }],
+        vortices: [{ v: st.N, positive: false, label: 'N₁' }, { v: st.P, positive: true, label: 'P₁' }] });
+    } else {
+      P.resize();
+      P.ctx.clearRect(0, 0, P.w, P.h);
+      paintGrid(P, BANDS, colour);
+      drawCut(P, pieces, pal.acc, 3.2);
+      drawVortex(P, st.N, false, 'N₁', st.sel === 'N');
+      drawVortex(P, st.P, true, 'P₁', st.sel === 'P');
+      frame(P, sqLabels);
+    }
+    const f = x => fmt(x, 3);
+    out.innerHTML = st.prob === 'S'
+      ? `<i>K</i> = ${vec(d.K)}, so the cut runs from <i>N</i>₁ to the copy <i>P</i>₁ + 2π<i>K</i>, with displacement <i>b</i> = ${vec(d.b)}. `
+        + `The calibration is the constant harmonic form <i>h</i> = ν₁ d<i>x</i> + ν₂ d<i>y</i> with ν = <i>b</i>/|<i>b</i>| = ${vec(d.nu)}, and <i>f</i> = 0. `
+        + `The bands are its levels, π/4 apart; the cut crosses them at unit rate. <i>T<sub>u</sub></i>(<i>h</i>) = |<i>b</i>| = ${f(d.L)}, so <i>Σ</i>(<i>u</i>) = 2π · ${f(d.L)} = ${fmt(TAU * d.L)}.`
+      : `The calibration is <i>h</i> = 0 and <i>f</i> = dist(<i>N</i>₁, ·), which is 1-Lipschitz. The bands are its levels, π/4 apart, and the shortest connection crosses them at unit rate. `
+        + `<i>f</i>(<i>P</i>₁) − <i>f</i>(<i>N</i>₁) = ${f(d.L)}, so <i>Σ</i>′(<i>u</i>) = 2π · ${f(d.L)} = ${fmt(TAU * d.L)}; the winding (<i>D</i>₁, <i>D</i>₂) plays no role.`;
+    if (st.view === 'space') out.innerHTML += ' Drag to turn the torus.';
+  }
+  segButtons(fig, 'cb', v => { st.prob = v; draw(); });
+  segButtons(fig, 'cv', v => { st.view = v; draw(); });
+  const outs = $$('.stp output', fig);
+  $$('.stp', fig).forEach((sp, k) => $$('button', sp).forEach(btn => btn.addEventListener('click', () => {
+    st.D[k] = Math.max(-2, Math.min(2, st.D[k] + +btn.dataset.s));
+    outs[k].textContent = String(st.D[k]).replace('-', '−');
+    draw();
+  })));
+  spin(calCv, S3, () => st.view === 'space', draw);
+  let drag = null;
+  const at = e => { const r = calCv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const hit = p => ['N', 'P'].find(k => Math.hypot(P.X(st[k][0]) - p[0], P.Y(st[k][1]) - p[1]) < 13);
+  const wrapIn = z => z.map(v => Math.min(TAU - 0.02, Math.max(0.02, v)));
+  calCv.addEventListener('pointerdown', e => {
+    if (st.view !== 'fd') return;
+    const k = hit(at(e)); if (!k) return;
+    drag = st.sel = k; calCv.setPointerCapture(e.pointerId); e.preventDefault(); draw();
+  });
+  calCv.addEventListener('pointermove', e => {
+    if (st.view !== 'fd') return;
+    if (!drag) { calCv.style.cursor = hit(at(e)) ? 'grab' : 'default'; return; }
+    const z = wrapIn(P.inv(...at(e)));
+    if (Math.hypot(z[0] - st[drag === 'N' ? 'P' : 'N'][0], z[1] - st[drag === 'N' ? 'P' : 'N'][1]) > 0.08) { st[drag] = z; draw(); }
+  });
+  const end = () => { drag = null; };
+  calCv.addEventListener('pointerup', end);
+  calCv.addEventListener('pointercancel', end);
+  whenVisible(calCv, draw);
+}
+
+/* ---------- the Klein bottle in space ----------
+   The classical bottle, parametrized by u in [0, pi] along the bottle and v around it; the ends are
+   glued by (0, v) ~ (pi, pi - v). A point (x, y) of the orientation cover R/(2 eps Z) x R/(2 pi Z),
+   with tau(x, y) = (x + eps, -y), goes to u = pi x / eps, v = pi/2 - y after reduction to 0 <= x < eps. */
+function kleinSpace(cv, eps) {
+  const ctx = cv.getContext('2d'), V = { yaw: -0.3, elev: -0.3 };
+  const bottle = (u, v) => {
+    const cu = Math.cos(u), su = Math.sin(u), cv_ = Math.cos(v), sv = Math.sin(v);
+    return [
+      -2 / 15 * cu * (3 * cv_ - 30 * su + 90 * cu ** 4 * su - 60 * cu ** 6 * su + 5 * cu * cv_ * su),
+      -1 / 15 * su * (3 * cv_ - 3 * cu ** 2 * cv_ - 48 * cu ** 4 * cv_ + 48 * cu ** 6 * cv_ - 60 * su + 5 * cu * cv_ * su
+        - 5 * cu ** 3 * cv_ * su - 80 * cu ** 5 * cv_ * su + 80 * cu ** 7 * cv_ * su),
+      2 / 15 * (3 + 5 * cu * su) * sv];
+  };
+  const down = (x, y) => {
+    let k = Math.floor(x / eps), X = x - k * eps, Y = k % 2 ? -y : y;
+    return [PI * X / eps, PI / 2 - Y];
+  };
+  V.at = (x, y) => bottle(...down(x, y));
+  const NU = 120, NV = 44, pts = [], quads = [];
+  for (let i = 0; i <= NU; i++) { pts.push([]); for (let j = 0; j <= NV; j++) pts[i].push(bottle(i * PI / NU, j * TAU / NV)); }
+  for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
+    const cs = [pts[i][j], pts[i + 1][j], pts[i + 1][j + 1], pts[i][j + 1]];
+    const c = [0, 1, 2].map(m => cs.reduce((t, q) => t + q[m], 0) / 4);
+    const a = cs[2].map((v, m) => v - cs[0][m]), b = cs[3].map((v, m) => v - cs[1][m]);
+    const n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], l = Math.hypot(...n) || 1;
+    quads.push({ cs, c, n: n.map(v => v / l) });
+  }
+  const lo = [0, 1, 2].map(m => Math.min(...quads.map(q => q.c[m]))), hi = [0, 1, 2].map(m => Math.max(...quads.map(q => q.c[m])));
+  const mid = lo.map((v, m) => (v + hi[m]) / 2), rad = Math.max(...hi.map((v, m) => v - lo[m])) / 2 * 1.08;
+  V.turn = (dx, dy) => { V.yaw += dx; V.elev = Math.max(-1.2, Math.min(1.4, V.elev + dy)); };
+  /* o: { curves: [{ pts: [[x, y], ...] upstairs, colour, head }], dots: [{ x, y, label }] } */
+  V.draw = o => {
+    const w = cv.clientWidth, h = cv.clientHeight, dpr = devicePixelRatio || 1;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const s = 0.95 * Math.min(w, h) / (2 * rad), cx = w / 2, cy = h / 2;
+    const cw = Math.cos(V.yaw), sw = Math.sin(V.yaw), ce = Math.cos(V.elev), se = Math.sin(V.elev);
+    /* the bottle stands along its y axis: turn about that axis, then tilt */
+    const rot = p => { const q = [p[0] - mid[0], p[1] - mid[1], p[2] - mid[2]]; return [cw * q[0] - sw * q[2], q[1], sw * q[0] + cw * q[2]]; };
+    const toward = q => ce * q[2] + se * q[1], up = q => -ce * q[1] + se * q[2]; // the neck at the top
+    const scr = p => { const q = rot(p); return [cx + s * q[0], cy - s * up(q), toward(q)]; };
+    const items = [];
+    for (const q of quads) {
+      const nr = rot(q.n.map((v, m) => v + mid[m])), f = toward(nr), l = Math.abs(-0.35 * nr[0] + 0.6 * up(nr) + 0.72 * f);
+      items.push({ k: 'q', q, d: toward(rot(q.c)), l: Math.max(Math.abs(f) * 0.5, l) });
+    }
+    /* curve points lifted off the surface on the side facing the viewer, against z-fighting */
+    const lift = (x, y) => {
+      const [u, v] = down(x, y), p = bottle(u, v), e = 1e-4;
+      const a = bottle(u + e, v).map((t, m) => t - p[m]), b = bottle(u, v + e).map((t, m) => t - p[m]);
+      let n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      const l = Math.hypot(...n) || 1; n = n.map(t => t / l);
+      if (toward(rot(n.map((t, m) => t + mid[m]))) < 0) n = n.map(t => -t);
+      return p.map((t, m) => t + 0.03 * n[m]);
+    };
+    const curves = (o.curves || []).map(c => ({ ...c, P: c.pts.map(([x, y]) => lift(x, y)) }));
+    for (const c of curves) for (let k = 0; k + 1 < c.P.length; k++) {
+      const a = c.P[k], b = c.P[k + 1];
+      if (Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) > 0.3) continue;
+      items.push({ k: 's', a, b, c, head: c.head && k === Math.floor(c.P.length * c.head), d: toward(rot(a.map((v, m) => (v + b[m]) / 2))) + 0.012 });
+    }
+    items.sort((a, b) => a.d - b.d);
+    const base = pal.shade[70];
+    for (const it of items) {
+      if (it.k === 'q') {
+        const f = 0.72 + 0.38 * it.l;
+        const col = `rgb(${Math.min(255, base[0] * f) | 0},${Math.min(255, base[1] * f) | 0},${Math.min(255, base[2] * f) | 0})`;
+        ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 0.8;
+        ctx.beginPath(); it.q.cs.forEach((c, m) => { const p = scr(c); m ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else {
+        const a = scr(it.a), b = scr(it.b);
+        ctx.strokeStyle = it.c.colour; ctx.lineWidth = 3; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (it.head && l > 0.2) arrowHead(ctx, b[0] + 4 * (b[0] - a[0]) / l, b[1] + 4 * (b[1] - a[1]) / l, (b[0] - a[0]) / l, (b[1] - a[1]) / l, it.c.colour, 3);
+      }
+    }
+    ctx.save(); ctx.setLineDash([5, 5]); ctx.lineWidth = 1.3; ctx.globalAlpha = 0.8;
+    for (const c of curves) {
+      ctx.strokeStyle = c.colour; ctx.beginPath();
+      c.P.forEach((p, k) => { const q = scr(p); const jump = k && Math.hypot(p[0] - c.P[k - 1][0], p[1] - c.P[k - 1][1], p[2] - c.P[k - 1][2]) > 0.3; (k && !jump) ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
+      ctx.stroke();
+    }
+    ctx.restore();
+    for (const d of o.dots || []) { const q = scr(V.at(d.x, d.y)); dotAt(ctx, q[0], q[1], true, d.label); }
+  };
+  return V;
+}
+const line = (a, b, n) => Array.from({ length: n + 1 }, (_, k) => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+/* the 3D views of the two nonorientable figures */
+const kleinCv3 = $('#klein3cv');
+if (kleinCv3) {
+  const K3 = kleinSpace(kleinCv3, PI), out = $('#klein3out');
+  let mode = 'w';
+  const scenes = {
+    w: { curves: [{ pts: line([0, -PI], [0, PI], 160), colour: pal.acc }], dots: [],
+      text: 'The two upward circles <i>x</i> = 0 and <i>x</i> = π of the cover are exchanged by τ, so on the Klein bottle they form one closed curve, here the circle where the neck meets the body. It carries the winding of <i>v</i><sub>1</sub>.' },
+    v: { curves: [{ pts: line([0, 0], [PI, 0], 160), colour: pal.acc }, { pts: line([0, PI], [PI, PI], 160), colour: pal.acc }],
+      dots: [{ x: 0, y: 0, label: '(0, 0)' }, { x: 0, y: PI, label: '(0, π)' }],
+      text: 'The two vortices of <i>u</i>, and the two red rows of the cover: each row projects to a one-sided closed geodesic through a single vortex.' },
+  };
+  const draw = () => { const sc = scenes[mode]; sc.curves.forEach(c => { c.colour = pal.acc; }); K3.draw(sc); out.innerHTML = sc.text + ' Drag to turn the bottle.'; };
+  segButtons(kleinCv3.closest('figure'), 'kp', v => { mode = v; draw(); });
+  spin(kleinCv3, K3, () => true, draw);
+  whenVisible(kleinCv3, draw);
+}
+const gapCv3 = $('#gap3cv');
+if (gapCv3) {
+  const e = PI / 3, K3 = kleinSpace(gapCv3, e), out = $('#gap3out');
+  let mode = 'a';
+  const scenes = {
+    a: { curves: [{ pts: line([0, 0], [e, 0], 160) }, { pts: line([0, PI], [e, PI], 160) }],
+      text: 'The shortest matching on the cover joins <i>q</i><sub>1</sub> to τ<i>q</i><sub>1</sub> and <i>q</i><sub>2</sub> to τ<i>q</i><sub>2</sub>. On the Klein bottle each arc closes up through one vortex, and pairing an arc with its partner would use that simple vortex twice.' },
+    b: { curves: [{ pts: line([0, 0], [e, PI], 200), head: 0.5 }],
+      text: 'The paired diagonals: the diagonal from <i>q</i><sub>1</sub> to τ<i>q</i><sub>2</sub> and its partner project to one arc joining the two vortices, of length √(π² + ε²) on the flat bottle.' },
+  };
+  const draw = () => { const sc = scenes[mode]; sc.curves.forEach(c => { c.colour = pal.acc; }); K3.draw({ ...sc, dots: [{ x: 0, y: 0, label: 'q₁' }, { x: 0, y: PI, label: 'q₂' }] }); out.innerHTML = sc.text + ' Drag to turn the bottle.'; };
+  segButtons(gapCv3.closest('figure'), 'gp', v => { mode = v; draw(); });
+  spin(gapCv3, K3, () => true, draw);
+  whenVisible(gapCv3, draw);
 }
 
 /* ---------- Figure: the annulus and the disc ---------- */

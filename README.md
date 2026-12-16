@@ -11,7 +11,9 @@ Matan Algrabli and Itai Shafrir.
 - `web/` is the interactive version of the paper. Run `npm install` once there, then
   `python3 build.py`; it reads `paper/main.tex` and writes `web/index.html`. Open that file
   in a browser. `node test-torus.js` and `node test-hyper.js` check the computations
-  behind the live figures.
+  behind the live figures. The 3D Klein bottles in Figures 9 and 10 and the calibrations
+  in Figure 11 are snapshots of the live figures: after building the page, run
+  `node snapshots.js` there (it needs Playwright with Chromium) to refresh them.
 - `temp.py` is the original exploration script for vector fields on the torus.
 
 Figures 7 and 8 compare two maps in one class E(u) on the genus-two surface of

@@ -692,7 +692,7 @@ if (cutCv) {
     Pv.forEach(v => drawVortex(P, v, true));
     Nv.forEach(v => drawVortex(P, v, false));
     frame(P, sqLabels);
-    out.innerHTML = `This cut is ${c.what}. Its length is ${fmt(c.len)}, and the phase jumps by 2π across it, so the total jump is`
+    out.innerHTML = `This cut is ${c.what}. Its length is ${fmt(c.len)}, and the argument jumps by 2π across it, so the total jump is`
       + ` 2π · ${fmt(c.len)} = ${fmt(TAU * c.len)}. The least total jump is <i>Σ</i>(<i>u</i>) = ${fmt(TAU * best.len)}.`;
   }
   segButtons($('#cutctl'), 'cp', v => { cur = +v; draw(); });

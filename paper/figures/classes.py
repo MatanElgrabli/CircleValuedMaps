@@ -4,15 +4,17 @@ Run with Python, NumPy and Matplotlib to build classes.pdf.
 
 Left: the map u of Figure 6, a vortex pair times one turn across a collar of
 the projected axis of s_1. Its cut is the short segment from N_1 to P_1 plus
-the closed geodesic, the minimizer of Example 4.3.
+the closed geodesic, the connection used in Example 5.2. (That example shows
+that every minimizing connection contains a closed geodesic; it does not
+show that this particular connection is the minimizer.)
 
 Right: a map w with the same vortices whose phase turns once across a thin
 lens around a single arc from N_1 to the copy s_1(P_1). The arc
 leaves O through the side labelled 1 and comes back through its partner.
 The cycle (arc) - (segment) - (closed geodesic) is a boundary, so the two
-cut systems have the same class h_u = theta(s_1) and w lies in E(u)
-(Lemma 2.3). Both maps have the same energy Sigma, 2 pi times the length of
-the left cut; the right cut is longer, so w is not optimal for its phase.
+cut systems have the same class h_u = [s_1] and w lies in E(u)
+(Lemma 2.3). Both maps have the same energy Sigma because they lie in one
+class; the right cut is longer than the left one.
 """
 from pathlib import Path
 import numpy as np
@@ -132,7 +134,7 @@ def check():
             z, y = O.side(k+2, uu), O.side(k, -uu)
             assert np.allclose(np.exp(1j*phase_w(z)), np.exp(1j*phase_w(y)), atol=1e-8)
     # Same class: w times the conjugate of u has degree 0 along the four
-    # generators theta(s_k), so it has a real W^{1,1} phase (Lemma 2.3).
+    # generators [s_k], so it has a real W^{1,1} phase (Lemma 2.3).
     for k in (0, 1, 4, 5):
         loop = generator_loop(k)
         # One jump only, where the path crosses side k into the next tile.
@@ -175,16 +177,18 @@ def panel(fig, x, phase, curves, arrows_keepout):
         for f in (.5,):
             i = int(f*(len(c)-1))
             O.head(ax, c[i], c[i+1]-c[i-1], CUT, 2.7)
+    # Labels are set larger than in octagon.py: this figure is printed at
+    # 0.85 of its drawn size, with two panels side by side.
     for pos, sign, name in ((-a, -1, r"$N_1$"), (a, 1, r"$P_1$")):
         vortex(ax, (pos, 0), sign)
-        tag(ax, (pos, 0), name, (0, 9), ha="center")
+        tag(ax, (pos, 0), name, (-3 if sign < 0 else 3, 10.5), size=12, ha="center")
     for k, edge in enumerate(edges):
         color = COLORS[O.pairs[k]]
         ax.plot(edge.real, edge.imag, lw=1.3, color=color, zorder=5, solid_capstyle="round")
         O.head(ax, O.side(k, 0), O.signs[k]*1j*O.rot[k], color, 2.5)
-        label = O.rot[k]*.724
+        label = O.rot[k]*.735
         ax.text(label.real, label.imag, "$%d$" % (O.pairs[k]+1), color=color,
-                fontsize=10.5, ha="center", va="center")
+                fontsize=14, ha="center", va="center")
     return ax
 
 
@@ -201,8 +205,8 @@ def render(lengths):
     def keep_b(z):
         return tree.query(O.xy(z))[0] > .051
     ax = panel(fig, 249, phase_w, [first, second], keep_b)
-    caption(fig, 118.5, 11, r"$u$: segment and closed geodesic, length $%.3f$" % lengths[0], 9)
-    caption(fig, 361.5, 11, r"$w\in\mathcal{E}(u)$: one arc, length $%.3f$" % lengths[1], 9)
+    caption(fig, 118.5, 11, r"$u$: segment and closed geodesic, length $%.3f$" % lengths[0], 11)
+    caption(fig, 361.5, 11, r"$w\in\mathcal{E}(u)$: one arc, length $%.3f$" % lengths[1], 11)
     out = Path(__file__).with_suffix(".pdf")
     fig.savefig(out, metadata={"Title": "Two maps in the same class on the genus-two surface"})
 

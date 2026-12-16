@@ -1,4 +1,4 @@
-# Phases and minimal connections on closed surfaces
+# Minimal connections and phase classes of circle-valued Sobolev maps on closed surfaces
 
 - `paper/` holds the paper: `main.tex` with the sections `geometry.tex`, `explicit.tex`,
   `nonorientable.tex` and `general.tex`, and the compiled `main.pdf`. Build it with
@@ -15,7 +15,9 @@
 - `temp.py` is the original exploration script for vector fields on the torus.
 
 Figures 7 and 8 compare two maps in one class E(u) on the genus-two surface of
-Figure 6: the map u with its minimizing cut (the short segment and a closed geodesic) and
-a map w whose phase jumps across a single arc through the sides labelled 1. `classes.py`
+Figure 6: the map u with the connection used in Example 5.2 (the short segment and a
+closed geodesic) and a map w whose argument jumps across a single arc through the sides
+labelled 1. The paper proves that every minimizing connection contains a closed geodesic;
+it does not prove that this particular connection is the minimizer. `classes.py`
 checks numerically that u and w have the same vortices and the same degrees along loops
 representing a basis of the first homology, so w lies in E(u).

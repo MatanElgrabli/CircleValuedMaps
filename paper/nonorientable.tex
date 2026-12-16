@@ -1,11 +1,41 @@
 \section{Nonorientable surfaces}\label{sec:nonorientable}
 
-On a nonorientable surface the sign of a vortex depends on the local
+On a nonorientable surface $M$ the sign of a vortex depends on the local
 orientation. Pass to the orientation double cover
-$\varpi:\widetilde M\to M$ with the lifted metric and deck involution $\tau$,
-and put $\widetilde u=u\circ\varpi$. The two lifts of a vortex have opposite
-degrees. An oriented curve $\gamma$ on $\widetilde M$ has a partner
-$\gamma^*(t)=\tau(\gamma(1-t))$. We call a connection \emph{paired} if its
+$\varpi:\widetilde M\to M$. A point of $\widetilde M$ is a point of $M$
+together with one of its two local orientations, and the deck involution
+$\tau$ exchanges the two choices, so it has no fixed points. With the lifted
+metric, $\widetilde M$ is a closed connected oriented surface and $\tau$ is
+an orientation-reversing isometry. Put $\widetilde u=u\circ\varpi$. The two
+lifts of a vortex have opposite degrees.
+
+\subsection{Averaging}
+The first energy passes to the cover by convexity. For every
+$u\in W^{1,1}(M;\Sph^1)$,
+\begin{equation}\label{eq:halving}
+\Sigma_M(u)=\tfrac12\Sigma_{\widetilde M}(\widetilde u).
+\end{equation}
+Indeed, pullback doubles the energy, so every real competitor on $M$ in
+\eqref{eq:energies} gives one on $\widetilde M$, and
+$\Sigma_{\widetilde M}(\widetilde u)\le2\Sigma_M(u)$. Conversely, let
+$\varphi$ be a real competitor on $\widetilde M$. Since $\tau$ is an
+isometry and $\tau^*j(\widetilde u)=j(\widetilde u)$, the competitor
+$\varphi\circ\tau$ has the same energy as $\varphi$. Averaging $\varphi$
+with $\varphi\circ\tau$ therefore cannot increase the energy, by convexity
+of the norm. The average is invariant, so it descends to $M$.
+
+This argument fails for $\Sigma'$. Real phases can be averaged with their
+deck transforms, but the average of two circle-valued maps need not be
+circle-valued, so a smooth factor on $\widetilde M$ cannot be made
+invariant in this way. The relaxed problem keeps an additional geometric
+constraint, which we now describe.
+
+\subsection{Paired connections}
+An oriented curve $\gamma$ on $\widetilde M$ has a partner
+$\gamma^*(t)=\tau(\gamma(1-t))$, its deck image with the orientation
+reversed. Since $\tau$ exchanges positive and negative vortices, the
+partner of a path from a negative to a positive vortex is again such a
+path. We call a connection \emph{paired} if its
 curves, counted with multiplicity, can be grouped into pairs
 $\{\gamma,\gamma^*\}$.
 
@@ -65,13 +95,9 @@ Shortening a subarc and its partner together preserves pairing and winding,
 giving geodesic minimizers.
 \end{proof}
 
-In fact, for every $u\in W^{1,1}(M;\Sph^1)$,
-\begin{equation}\label{eq:halving}
-\Sigma_M(u)=\tfrac12\Sigma_{\widetilde M}(\widetilde u).
-\end{equation}
-Indeed, averaging a real competitor $\varphi$ in \eqref{eq:energies} with
-$\varphi\circ\tau$ cannot increase the energy by convexity. The average
-descends, and pullback doubles the energy. For $\Sigma'_M$ the pairing
+By \eqref{eq:halving} and Theorem~\ref{thm:surface} on $\widetilde M$, the
+first minimum in \eqref{eq:paired} equals the minimum over all connections
+$\cC\sim\widetilde u$, paired or not. For $\Sigma'_M$ the pairing
 constraint can change the minimum.
 
 \begin{corollary}[Matching on the cover]\label{cor:pairing}
@@ -94,6 +120,11 @@ a shortest arc from $q_i$ to $\tau q_j$ and take its partner. The two
 lengths agree, and loops can be omitted in the relaxed problem.
 \end{proof}
 
+The two indices of a pair in \eqref{eq:pairing} are distinct, but the
+points $q_i$ and $q_j$ may coincide when a vortex has multiplicity at least
+two. A copy of a vortex in the list is thus not the same as its location.
+This is the difference between the next two examples.
+
 \begin{example}[The flat Klein bottle]\label{ex:klein}
 Let $\widetilde M=\T^2=\R^2/(2\pi\Z)^2$ and $\tau(x,y)=(x+\pi,-y)$.
 If a closed curve has displacement $2\pi(a,b)$, its partner has displacement
@@ -112,8 +143,8 @@ $\Sigma_M(v_k)=4\pi^2|k|=\|\rd v_k\|_{L^1}$ and $\Sigma'_M(v_k)=0$.
 \centering
 \includegraphics[width=.985\linewidth]{figures/klein.pdf}
 \par\smallskip
-\includegraphics[width=.22\linewidth]{figures/klein3d-winding.png}\qquad
-\includegraphics[width=.22\linewidth]{figures/klein3d-vortices.png}
+\includegraphics[width=.34\linewidth]{figures/klein3d-winding.png}\qquad
+\includegraphics[width=.34\linewidth]{figures/klein3d-vortices.png}
 \caption{The orientation cover of the Klein bottle. The dashed line
 separates the two fundamental rectangles. The points $p$ and $\tau(p)$
 project to the same point. Left, the two upward circles carry the
@@ -153,14 +184,18 @@ diagonals in Figure~\ref{fig:gap}. Consequently
 \Sigma'_{M_\eps}(u)=2\pi\sqrt{\pi^2+\eps^2}
 >2\pi\eps=\tfrac12\Sigma'_{\T^2_\eps}(\widetilde u).
 \]
+The ratio of the two sides is $\sqrt{1+\pi^2/\eps^2}$, which tends to
+infinity as $\eps\to0$. Thus no constant bounds $\Sigma'_M(u)$ by
+$\Sigma'_{\widetilde M}(\widetilde u)$ uniformly over nonorientable
+surfaces, in contrast with \eqref{eq:halving}.
 \end{example}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=.61\linewidth]{figures/gap.pdf}
 \par\smallskip
-\includegraphics[width=.2\linewidth]{figures/gap3d-a.png}\qquad
-\includegraphics[width=.2\linewidth]{figures/gap3d-b.png}
+\includegraphics[width=.32\linewidth]{figures/gap3d-a.png}\qquad
+\includegraphics[width=.32\linewidth]{figures/gap3d-b.png}
 \caption{The thin Klein bottle with $\eps=\pi/3$. Both drawings show
 the orientation cover and give the total length upstairs. The shortest
 matching in (a) fails the pairing condition. In (b) the partner of the
@@ -169,3 +204,5 @@ each arc closes up through one vortex; in (b) the two diagonals project
 to one arc joining the vortices.}
 \label{fig:gap}
 \end{figure}
+
+\FloatBarrier

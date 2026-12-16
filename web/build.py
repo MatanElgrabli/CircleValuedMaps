@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAPER = os.path.join(HERE, '..', 'paper')
@@ -105,7 +106,7 @@ tex = expand(SRC)
 pre, rest = tex.split('\\begin{document}', 1)
 body = rest.split('\\end{document}', 1)[0]
 # layout commands of the printed version
-body = re.sub(r'\\(?:begin|end)\{samepage\}|\\(?:smallskip|medskip|bigskip|par|noindent)(?![A-Za-z])', '', body)
+body = re.sub(r'\\(?:begin|end)\{samepage\}|\\(?:smallskip|medskip|bigskip|par|noindent|FloatBarrier)(?![A-Za-z])', '', body)
 
 macros = {}
 for m in re.finditer(r'\\(?:re)?newcommand\{(\\\w+)\}(?:\[\d\])?\{(.*)\}\s*$', pre, re.M):
@@ -255,8 +256,17 @@ def ref_html(key, paren=False):
     return '(' + a + ')' if paren else a
 
 
+ACCENTS = {"'": '\u0301', '`': '\u0300', '"': '\u0308', '^': '\u0302'}
+
+
+def accents(s):
+    """Text accents such as \\'e and \\"a, as single characters."""
+    return re.sub(r"""\\(['`"^])\{?([A-Za-z])\}?""",
+                  lambda m: unicodedata.normalize('NFC', m.group(2) + ACCENTS[m.group(1)]), s)
+
+
 def inline(s):
-    s = html.escape(s, quote=False)
+    s = html.escape(accents(s), quote=False)
     s = s.replace('``', '\u201c').replace("''", '\u201d')
     s = s.replace('---', '\u2014').replace('--', '\u2013')
     s = s.replace('~', '\u00a0').replace('\\,', '\u2009')
@@ -587,10 +597,10 @@ def figure_html(n):
     label, cap = figures[n]
     caption = '<figcaption><span class="fn">Figure %d.</span> %s</figcaption>' % (n + 1, rich(cap))
     if label == 'fig:cut':
-        w = ('<div class="ctl" id="cutctl"><span class="ctl-l">Phase</span>%s</div>%s'
+        w = ('<div class="ctl" id="cutctl"><span class="ctl-l">Argument</span>%s</div>%s'
              '<p class="readout" id="cutout" aria-live="polite"></p>'
              % (seg('cp', [('0', 'shortest cut'), ('1', 'arc and closed curve'), ('2', 'plus the boundary of a disc')]),
-                canvas('cutcv', 'A phase of one map, shaded, with the curve across which it jumps'))
+                canvas('cutcv', 'An argument of one map, shaded, with the curve across which it jumps'))
              + '<details class="still"><summary>The printed figure</summary>%s%s</details>'
              % (picture('torus-cuts', 'Two cuts for the same map on the square torus'),
                 picture('torus3d', 'The two cuts on a torus in space')))
@@ -610,7 +620,7 @@ def figure_html(n):
                 stepper('D1', '<i>D</i><sub>1</sub>', 1), stepper('D2', '<i>D</i><sub>2</sub>', 0),
                 seg('tl', [('sq', 'square'), ('hex', 'hexagonal'), ('skew', 'skew')]),
                 seg('tv', [('fd', 'fundamental domain'), ('plane', 'plane'), ('space', 'in space')]),
-                seg('tb', [('map', 'the map'), ('phase', 'a phase that jumps across the thick cut')]),
+                seg('tb', [('map', 'the map'), ('phase', 'an argument that jumps across the thick cut')]),
                 canvas('toruscv', 'The torus with draggable vortices, a minimizing cut and a minimal connection', 'drag')))
     elif label == 'fig:octagon':
         w = ('<div class="ctl"><span class="ctl-l">View</span>%s</div>'
@@ -622,7 +632,7 @@ def figure_html(n):
              + '<details class="still"><summary>The printed figure</summary>%s</details>'
              % picture('octagon', 'A vortex pair and one turn across a collar on the octagon'))
     elif label == 'fig:classes':
-        w = picture('classes', 'Two maps in the same class on the octagon: the minimizing cut and a single longer arc')
+        w = picture('classes', 'Two maps in the same class on the octagon: a segment with a closed geodesic, and a single longer arc')
     elif label == 'fig:genus2-3d':
         w = ('<div class="ctl" id="g3ctl"><span class="ctl-l">Cut</span>%s</div>%s'
              '<p class="readout" id="g3out" aria-live="polite"></p>'

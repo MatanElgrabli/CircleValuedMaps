@@ -34,7 +34,8 @@ def north_south(fig,center,sign):
             start,end=end,start
         cut(ax,start,end,weight=1.45,heads=(.49,))
     vortex(ax,(0,0),sign)
-    caption(fig,center,9,r"$e^{-3i\theta}$" if sign<0 else r"$e^{3i\theta}$",11)
+    # The standard profile in the oriented coordinate z, as in Section 2.
+    caption(fig,center,9,r"$(z/|z|)^{-3}$" if sign<0 else r"$(z/|z|)^{3}$",11)
 
 def sphere(fig):
     ax=chart(fig,137,8,126,126,(-1.02,-1.02,1.02,1.02))

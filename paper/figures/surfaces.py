@@ -132,14 +132,15 @@ def comparison():
         else:
             cut(ax,N,P)
             cut(ax,(1/3,0),(1/3,2),heads=(.25,.75))
-    caption(fig,38,12,r'phase $\varphi$',9.5)
-    ax=chart(fig,63,8,78,8,(0,0,78,8))
-    ax.imshow(phase_rgb(np.linspace(0,1,600))[None,:,:],extent=(0,78,0,8),aspect="auto",interpolation="none")
+    # theta is an argument of u with jumps across the cuts, not a Sobolev phase.
+    caption(fig,36,12,r'argument $\theta$',9.5)
+    ax=chart(fig,68,8,73,8,(0,0,73,8))
+    ax.imshow(phase_rgb(np.linspace(0,1,600))[None,:,:],extent=(0,73,0,8),aspect="auto",interpolation="none")
     ax.set_axis_off()
     lg=chart(fig,0,0,398,24,(0,0,398,24))
     lg.set_axis_off()
     field_arrows(lg,[169],[12],[.63],11)
-    caption(fig,194,12,r'$u=e^{i\varphi}$',10)
+    caption(fig,194,12,r'$u=e^{i\theta}$',10)
     cut(lg,(232,12),(254,12))
     caption(fig,267,12,"cut",9.5)
     for pos,s in [(302,-1),(356,1)]:

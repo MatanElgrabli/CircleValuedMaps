@@ -1,4 +1,4 @@
-\section{General Sobolev maps and duality}\label{sec:general}
+\section{General Sobolev maps}\label{sec:general}
 
 \subsection{Connections as currents}
 For a general $u\in W^{1,1}(M;\Sph^1)$ the Jacobian may fail to be a
@@ -146,79 +146,3 @@ Sobolev phase $\varphi$ by Lemma~\ref{lem:class}. Hence
 $T_*\in\Aclass(u\overline v)$, proving
 $\Sigma(u\overline v)=\Sigma'(u)$ by \eqref{eq:mass}.
 \end{proof}
-
-\subsection{Duality and calibrations}
-Return to an oriented $M$ with $Ju$ as in \eqref{eq:vortices}.
-The two parts of the winding constraint in \eqref{eq:winding} reappear
-in the dual problem. The function $f$ tests the endpoints, while the
-harmonic form $h$ tests the homology class.
-
-\begin{proposition}\label{prop:duality}
-Maximizing over harmonic $1$-forms $h$ and Lipschitz functions $f$ on $M$,
-we have
-\[
-\begin{aligned}
-\frac{\Sigma(u)}{2\pi}
-&=\max_{\|h+\rd f\|_{L^\infty}\le1}
-\Bigl(T_u(h)+\sum_{a\in A}d_a f(a)\Bigr),\\
-\frac{\Sigma'(u)}{2\pi}
-&=\max_{\|\rd f\|_{L^\infty}\le1}\sum_{a\in A}d_a f(a).
-\end{aligned}
-\]
-Every maximizing pair $(h,f)$ calibrates every minimizing connection
-for $\Sigma(u)$ \textup{(cf.~\cite{HarveyLawson1982})}. More precisely,
-$T(h)+\partial T(f)\le\Mass(T)$ for all $T\in\Ic_1(M)$, with equality
-on each component of such a connection. Here $\partial T(f)$ denotes
-evaluation of the finite signed sum of point masses $\partial T$ on $f$.
-\end{proposition}
-
-\begin{proof}
-Under the wedge pairing the dual of $L^1$ $1$-forms is isometrically
-$L^\infty$ $1$-forms. The annihilator of Sobolev gradients consists of
-weakly closed forms by smooth density. Thus Hahn--Banach in
-\eqref{eq:energies} gives
-\[
-\Sigma(u)=\max_{\rd\beta=0,\,\|\beta\|_{L^\infty}\le1}
-\int_M j(u)\wedge\beta .
-\]
-By $L^2$ Hodge decomposition \cite{deRham1984}, $\beta=h+\rd f$ with
-$h$ harmonic, and $\rd f=\beta-h$ is bounded, so $f$ is Lipschitz.
-Mollify $f$ in charts and combine by a smooth partition of unity to
-obtain smooth $f_n\to f$ uniformly, with $\rd f_n\to\rd f$ almost
-everywhere and $\|h+\rd f_n\|_{L^\infty}\le1+o(1)$. Indeed, the terms
-differentiating the partition sum to $o(1)$ by uniform convergence,
-and on each chart the variation of $h$ and the metric over the
-mollification scale is $o(1)$. Dominated convergence gives
-$\int_M j(u)\wedge\rd f=2\pi\sum_a d_af(a)$, proving the first formula.
-Also $T(h)+\partial T(f)=\lim_n T(h+\rd f_n)\le\Mass(T)$.
-For a maximizing pair and a minimizing connection the total pairing
-equals its length by Theorem~\ref{thm:surface}, forcing equality
-component by component.
-
-Restricting to $h=0$ gives the dual of the unconstrained matching by
-Kantorovich--Rubinstein duality \cite[Particular Case~5.16]{Villani2009}
-and the Birkhoff--von Neumann theorem applied to the two lists of unit
-charges. This proves the second formula, also immediate for empty lists.
-\end{proof}
-
-On the square torus with one pair of vortices the calibrations are explicit
-(Figure~\ref{fig:duality}). With $b=p-n+2\pi K$ as in
-Section~\ref{sec:explicit}, the constant harmonic form
-$h=\nu_1\dd x+\nu_2\dd y$, $\nu=b/|b|$, and $f=0$ give $T_u(h)=|b|$, which is
-the length of the segment from $n$ to $p+2\pi K$. For $\Sigma'(u)$ take $h=0$
-and $f=\dist(N_1,\cdot)$. In both cases the minimizing connection crosses
-the levels of the calibration at unit rate.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.325\linewidth]{figures/duality-sigma.png}\hfill
-\includegraphics[width=.325\linewidth]{figures/duality-relaxed.png}\hfill
-\includegraphics[width=.325\linewidth]{figures/duality-space.png}
-\caption{Calibrations on the square torus for $N_1=(\pi/2,\pi/2)$,
-$P_1=(\pi,\pi/2)$ and $(D_1,D_2)=(1,0)$. Bands mark levels of the
-calibration, $\pi/4$ apart. Left: $h=\nu_1\dd x+\nu_2\dd y$ calibrates the
-cut for $\Sigma(u)$, of length $\pi\sqrt{17}/2$. Middle: $f=\dist(N_1,\cdot)$
-calibrates the minimal connection for $\Sigma'(u)$, of length $\pi/2$.
-Right: the left panel on a torus in space.}
-\label{fig:duality}
-\end{figure}

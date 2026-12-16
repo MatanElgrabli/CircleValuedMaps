@@ -55,13 +55,11 @@
 \begin{document}
 
 \begin{abstract}
-An arc joining two vortices on a torus can also wind around a handle.
-On a surface of genus two, a separate closed geodesic can be unavoidable.
 For a circle-valued $W^{1,1}$ map $u$ on a closed oriented surface $M$,
 we compute the infimum of $\int_M|\rd(ue^{\ri\varphi})|$ over
 $\varphi\in W^{1,1}(M;\R)$. If the distributional Jacobian of $u$
 is a measure, the infimum is $2\pi$ times
-the least length of a connection joining the vortices and carrying the
+the minimal length of a connection joining the vortices and carrying the
 winding of $u$. Allowing smooth circle-valued factors removes the winding
 constraint. We obtain connections from regular level sets and construct
 maps by gluing dipoles along curves. On nonorientable surfaces the curves
@@ -98,18 +96,17 @@ Let $(M,g)$ be a smooth, closed, connected Riemannian surface, oriented
 until Section~\ref{sec:nonorientable}. Write $\vol$ for its area measure
 (and, when $M$ is oriented, its area form), $|\cdot|_g$ for the induced
 pointwise norm, and $\|\alpha\|_{L^1}=\int_M|\alpha|_g\dd\vol$.
-For $u=u_1+\ri u_2\in W^{1,1}(M;\Sph^1)$ set $j(u)=u_1\rd u_2-u_2\rd u_1$.
+
+For $u=u_1+\ri u_2\in W^{1,1}(M;\Sph^1)$ set $j(u)=u_1\rd u_2-u_2\rd u_1\in L^1(M;T^*M)$.
 Differentiating $|u|^2=1$ gives $\rd u=\ri u\,j(u)$ almost everywhere, so
 $|\rd u|_g=|j(u)|_g$ and $j(ue^{\ri\varphi})=j(u)+\rd\varphi$ for every
 $\varphi\in W^{1,1}(M;\R)$.
 
 Following \cite{BrezisMironescu2021,BMS2018}, put
 $\mathcal{E}(u)=\{ue^{\ri\varphi}:\varphi\in W^{1,1}(M;\R)\}$ and
-$\Sigma(u)=\inf_{w\in\mathcal{E}(u)}\|\rd w\|_{L^1}$. Replacing $\varphi$ by
-$-\varphi$, we obtain the two energies
 \begin{equation}\label{eq:energies}
 \begin{aligned}
-\Sigma(u)&=\inf_{\varphi\in W^{1,1}(M;\R)}\|j(u)-\rd\varphi\|_{L^1},\\
+\Sigma(u)&=\inf_{w\in\mathcal{E}(u)}\|\rd w\|_{L^1}=\inf_{\varphi\in W^{1,1}(M;\R)}\|j(u)-\rd\varphi\|_{L^1},\\
 \Sigma'(u)&=\inf_{v\in C^\infty(M;\Sph^1)}\Sigma(u\overline v).
 \end{aligned}
 \end{equation}
@@ -164,19 +161,22 @@ For $m=0$ connections consist of closed curves alone and may be empty.
 \end{theorem}
 
 On the sphere $H^1_{\mathrm{dR}}(\Sph^2)=0$, so $\Sigma(u)=\Sigma'(u)$.
-On the flat torus $\T^2=\R^2/(2\pi\Z)^2$, suppose $u$ has a single pair $N,P$
-with $P=N+(a,0)$ for $0<a<\pi$ and satisfies
-$\frac1{2\pi}\int_{\T^2}(-j_2,j_1)\dd x\dd y=(a,2\pi)$, where
-$j(u)=j_1\rd x+j_2\rd y$. Testing \eqref{eq:winding} with $\rd x$ and $\rd y$
-prescribes the total displacement $(a,2\pi)$ of any lifted
-connection $\cC\sim u$. Hence $L(\cC)\ge\sqrt{a^2+4\pi^2}$, attained by a
-single straight arc wrapping once vertically, and Theorem~\ref{thm:surface} gives
+On a torus the two can differ.
+
+\begin{example}\label{ex:torus}
+On the flat torus $\T^2=\R^2/(2\pi\Z)^2$, let $u$ have a single pair $N,P$
+with $P=N+(a,0)$, $0<a<\pi$, and $(T_u(\rd x),T_u(\rd y))=(a,2\pi)$.
+If $\cC\sim u$, then by \eqref{eq:winding} the displacements of the lifts to
+$\R^2$ of the curves of $\cC$ sum to $(a,2\pi)$, so
+$L(\cC)\ge\sqrt{a^2+4\pi^2}$ by the triangle inequality, with equality for
+the straight arc wrapping once vertically. Theorem~\ref{thm:surface} gives
 \[
 \Sigma'(u)=2\pi a,\qquad
-\Sigma(u)=2\pi\sqrt{a^2+4\pi^2}<2\pi a+4\pi^2.
+\Sigma(u)=2\pi\sqrt{a^2+4\pi^2}<2\pi a+4\pi^2:
 \]
-One winding arc is strictly shorter than the direct arc supplemented by a
-vertical loop (Figure~\ref{fig:cut}).
+one winding arc is strictly shorter than the direct arc plus a vertical
+loop (Figure~\ref{fig:cut}).
+\end{example}
 
 \begin{figure}[htbp]
 \centering
@@ -194,7 +194,7 @@ in these views, and lengths are measured in the flat square.}
 
 \begin{samepage}
 We reduce to maps of the form $e^{id\theta}$ near each vortex
-(Section~\ref{sec:standard}). Their regular levels give connections.
+(Section~\ref{sec:standard}). Their regular level sets give connections.
 Conversely, gluing dipoles along a connection recovers the prescribed
 winding (Section~\ref{sec:proof}). We then compare flat tori with a
 surface of genus two, treat the orientation cover and pass to general
@@ -236,21 +236,15 @@ a second-year undergraduate research project.
 
 \bibitem{CanevariLe2026} G.~Canevari and V.~P.~C.~Le, \emph{Energy-minimizing torus-valued maps with prescribed singularities, Plateau's problem, and BV-lifting}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) 27 (2026), 255--304.
 
-\bibitem{deRham1984} G.~de Rham, \emph{Differentiable Manifolds: Forms, Currents, Harmonic Forms}, translated by F.~R.~Smith, Grundlehren Math. Wiss. 266, Springer, 1984.
-
 \bibitem{doCarmo1992} M.~P.~do Carmo, \emph{Riemannian Geometry}, Birkh\"auser, 1992.
 
 \bibitem{Federer1969} H.~Federer, \emph{Geometric Measure Theory}, Grundlehren Math. Wiss. 153, Springer, 1969.
-
-\bibitem{HarveyLawson1982} R.~Harvey and H.~B.~Lawson,~Jr., \emph{Calibrated geometries}, Acta Math. 148 (1982), 47--157.
 
 \bibitem{Hatcher2002} A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002.
 
 \bibitem{Ignat2005} R.~Ignat, \emph{The space $\BV(\Sph^2,\Sph^1)$: minimal connection and optimal lifting}, Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire 22 (2005), 283--302.
 
 \bibitem{Nash1956} J.~Nash, \emph{The imbedding problem for Riemannian manifolds}, Ann. of Math. (2) 63 (1956), 20--63.
-
-\bibitem{Villani2009} C.~Villani, \emph{Optimal Transport: Old and New}, Grundlehren Math. Wiss. 338, Springer, 2009.
 
 \end{thebibliography}
 

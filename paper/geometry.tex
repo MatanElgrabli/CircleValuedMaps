@@ -1,31 +1,49 @@
 \section{Standard vortices and phase classes}\label{sec:standard}
 
 We first reduce the study of $\Sigma$ to maps that are smooth away from the
-vortices and have a prescribed angular profile near each of them.
+vortices and have a prescribed shape near each of them.
 
 \begin{lemma}[Quantization]\label{lem:quantization}
 If $Ju$ is a Radon measure, then it has the form \eqref{eq:vortices}.
 \end{lemma}
 
 \begin{proof}
-Fix a centre $a$ in an oriented chart and use Euclidean coordinate balls.
-For almost every $r$ with $\overline{B_r(a)}$ in the chart, the restriction
-of $u$ to $\partial B_r(a)$ belongs to $W^{1,1}$ by slicing, and
+Write $\mu=Ju$. We claim that $\mu(B_R(b))\in\pi\Z$ for every Euclidean
+ball $B_R(b)$ whose closure lies in an oriented chart. Let $\eta$ be smooth
+with compact support in $(0,R)$. The function
+$f=\int_0^R\eta(t)\mathbf 1_{B_t(b)}\dd t$ is radial about $b$ with radial
+derivative $-\eta$, hence smooth on $M$. Fubini's theorem and polar
+coordinates about $b$ give
 \[
-\frac{Ju(B_r(a))}{\pi}=\frac1{2\pi}\int_{\partial B_r(a)}j(u)
-=\Deg(u|_{\partial B_r(a)})\in\Z .
+\int_0^R\eta(t)\,\mu(B_t(b))\dd t=\int_M f\dd\mu
+=\frac12\int_M j(u)\wedge\rd f
+=\frac12\int_0^R\eta(t)\Bigl(\int_{\partial B_t(b)}j(u)\Bigr)\dd t .
 \]
-Indeed, test $Ju$ against $f(x)=\int_{|x-a|}^\infty\eta(t)\dd t$, with
-$\eta$ smooth and compactly supported in the interval of admissible radii.
-Fubini and polar coordinates give the first equality after integration
-against $\eta(r)\dd r$. The second follows by absolute continuity on the circle.
+Since $\eta$ is arbitrary, $\mu(B_r(b))=\frac12\int_{\partial B_r(b)}j(u)$
+for almost every $r<R$. Slicing shows that $u$ is absolutely continuous on
+$\partial B_r(b)$ for almost every $r$. It then equals $e^{\ri\varphi}$ with
+$\varphi$ absolutely continuous on $[0,2\pi]$ and $\rd\varphi=j(u)$ along the
+circle, so $\int_{\partial B_r(b)}j(u)=\varphi(2\pi)-\varphi(0)$ is $2\pi$
+times the degree of $u$ on the circle. Thus $\mu(B_r(b))\in\pi\Z$ for almost
+every $r<R$, and letting $r\uparrow R$ proves the claim.
 
-Letting $r\downarrow0$ shows that every atom is an integer multiple of
-$\pi$, so there are finitely many. Each other point has a neighbourhood $U$
-with $|Ju|(U)<\pi$. For every centre in $U$, almost every ball about it
-contained in $U$ has signed measure zero. Integrating in the radius gives
-zero convolution with every smooth radial mollifier supported in a sufficiently
-small ball, locally uniformly in the centre. Thus $Ju$ vanishes on $U$.
+\emph{Atoms.} Letting $R\downarrow0$ in the claim gives
+$\mu(\{b\})\in\pi\Z$ for every $b$. Since $|\mu|(M)<\infty$, the set $A$ of
+atoms is finite, and the numbers $d_a=\mu(\{a\})/\pi$ are nonzero integers.
+
+\emph{No other mass.} A point outside $A$ is not an atom, so it is the
+centre of a ball $U$ as above with $|\mu|(U)<\pi$. Every ball
+$B_r(b)\subset U$ then has $|\mu(B_r(b))|<\pi$, so $\mu(B_r(b))=0$ by the
+claim. Let $\psi$ be continuous with compact support in $U$. If $r$ is less
+than the distance from the support of $\psi$ to $\partial U$, Fubini's
+theorem gives
+\[
+\int_U\Bigl(\frac1{\pi r^2}\int_{B_r(x)}\psi(b)\dd b\Bigr)\dd\mu(x)
+=\frac1{\pi r^2}\int_U\psi(b)\,\mu(B_r(b))\dd b=0 .
+\]
+As $r\to0$ the inner averages converge to $\psi(x)$ uniformly in $x$,
+so $\int_U\psi\dd\mu=0$. Thus $\mu$ vanishes on $U$, hence on $M\setminus A$,
+which is \eqref{eq:vortices}.
 \end{proof}
 
 \begin{lemma}[Local phases]\label{lem:local}
@@ -39,12 +57,15 @@ u(z)=(z/|z|)^d e^{\ri\psi(z)},\qquad \psi\in W^{1,1}.
 \begin{proof}
 The standard vortex $p_d(z)=(z/|z|)^d$ has $j(p_d)=d\,\rd\arg z$
 and $Jp_d=\pi d\delta_a$, by integration around small circles. Hence
-$j(u\overline{p_d})$ is a weakly closed $L^1$ form on the full disc.
-On a smaller disc, mollify the form and take the mean-zero primitive
-of each smooth closed approximation. The primitives are Cauchy in
+$j(u\overline{p_d})=j(u)-j(p_d)$ is a weakly closed $L^1$ form on the
+full disc. On a smaller disc, mollifying this form gives smooth closed
+forms that converge to it in $L^1$. Each of them is the differential of
+a smooth function with mean zero, and these functions converge in
 $W^{1,1}$ by Poincar\'e's inequality. Their limit $\psi$ satisfies
-$\rd\psi=j(u\overline{p_d})$, so $u\overline{p_d}e^{-\ri\psi}$ has
-zero differential. Absorb its constant value into the phase.
+$\rd\psi=j(u\overline{p_d})$. Therefore
+$j(u\overline{p_d}e^{-\ri\psi})=0$, so $u\overline{p_d}e^{-\ri\psi}$ has
+zero differential and is constant. Adding a constant to $\psi$ gives
+$u=p_de^{\ri\psi}$.
 \end{proof}
 
 \begin{lemma}[Phase classes]\label{lem:class}
@@ -141,19 +162,20 @@ a connection $\cC_\alpha\sim u$. Moreover,
 
 \begin{proof}
 Orient the level by the unit tangent $t$ for which $(\nabla\theta,t)$
-is positive, where $w=e^{\ri\theta}$ locally. For the standard profile,
-$t$ points towards $a$ if $d_a>0$ and away from $a$ if $d_a<0$.
-After excising small coordinate discs, the level is a compact smooth
-one-manifold meeting the boundary transversely. Reattaching the radii
-gives finitely many arcs from negative to positive vortices and finitely
-many loops. Sard's theorem and coarea applied to local phases on
+is a positively oriented frame, where $w=e^{\ri\theta}$ locally. For the
+standard profile, $t$ points towards $a$ if $d_a>0$ and away from $a$ if
+$d_a<0$. After excising small coordinate discs, the level is a compact
+smooth one-manifold meeting the boundary transversely. Reattaching the
+radii gives finitely many arcs from negative to positive vortices and
+finitely many loops. With $|d_a|$ radii at each $a$, this is a connection
+for $u$. Sard's theorem and coarea applied to local phases on
 $M\setminus A$ give \eqref{eq:coarea} \cite[3.2.12]{Federer1969}.
 
 For a closed form $\omega$ and two distinct regular values, apply Stokes'
 theorem to the preimage of the circular arc between them, outside the discs
-of radius $r$. The two levels occur with opposite boundary signs and the
-integrals on the small circles are $O(r)$. Thus $\int_{\cC_\alpha}\omega$
-is independent of the regular value. Since
+of radius $r$. The two levels occur with opposite boundary signs, and the
+integrals on the small circles and on the radii inside them are $O(r)$.
+Thus $\int_{\cC_\alpha}\omega$ is independent of the regular value. Since
 $j(w)\wedge\omega=|\rd w|_g\,\omega(t)\vol$ off the critical set,
 coarea with weight $\omega(t)$ gives
 \[
@@ -161,15 +183,18 @@ coarea with weight $\omega(t)$ gives
 =\int_0^{2\pi}\left(\int_{\cC_\beta}\omega\right)\dd\beta
 =2\pi\int_{\cC_\alpha}\omega ,
 \]
-where the first equality follows from Lemma~\ref{lem:class}.
+where the first equality follows from Lemma~\ref{lem:class}(i).
 \end{proof}
 
-The constrained class is nonempty by Lemma~\ref{lem:levels}.
-Averaging lengths and applying
-Lemma~\ref{lem:density} gives $\Sigma(u)\ge 2\pi\inf_{\cC\sim u} L(\cC)$.
+By Lemma~\ref{lem:levels}, connections $\cC\sim u$ exist, and by
+\eqref{eq:coarea} the energy of every $w\in\mathcal E_*(u)$ is $2\pi$ times
+an average of their lengths. Lemma~\ref{lem:density} therefore gives
+\begin{equation}\label{eq:lower-bound}
+\Sigma(u)\ge 2\pi\inf_{\cC\sim u} L(\cC) .
+\end{equation}
 For every $w$ with $Jw=Ju$, the same argument gives
-$\|\rd w\|_{L^1}\ge 2\pi\inf_{\cC} L(\cC)$ over connections with these
-endpoints. This proves the relaxed lower bound by \eqref{eq:fixed-jacobian}.
+$\|\rd w\|_{L^1}\ge 2\pi\inf_{\cC} L(\cC)$ over all connections for $u$.
+This proves the relaxed lower bound by \eqref{eq:fixed-jacobian}.
 
 Both bounds are sharp for the map in Figure~\ref{fig:levels}.
 Every level consists of three semicircles joining antipodal points.
@@ -201,17 +226,18 @@ lozenge narrows. The red path tracks the level $e^{2\pi\ri/5}$.}
 \label{fig:dipole}
 \end{figure}
 
-The traces on both edges are $1$. A small positive circle about $N$
-crosses the lozenge from bottom to top, making $v_\eps$ turn clockwise.
-At $P$ the crossing is reversed (Figure~\ref{fig:dipole}). Thus the
-degrees are $-1$ and $+1$, respectively. Inside the lozenge the absolute values of
-the two partial derivatives are $\pi/h$ in the vertical direction and
+The traces on the edges of the lozenge $|y|<h(x)$ are $1$. A small
+positive circle about $N$ crosses the lozenge from bottom to top, making
+$v_\eps$ turn clockwise. At $P$ the crossing is reversed
+(Figure~\ref{fig:dipole}). Thus the degrees are $-1$ and $+1$,
+respectively. Inside the lozenge the absolute values of the two partial
+derivatives are $\pi/h$ in the vertical direction and
 $\pi\eps|y|/h^2$ in the horizontal direction, whence
 \[
 \int_{\R^2}|\partial_y v_\eps|=4\pi,\qquad
 \int_{\R^2}|\partial_x v_\eps|=2\pi\eps .
 \]
-Excision of small circles at the tips gives no boundary term in the limit
+Excising small discs at the tips gives no boundary term in the limit
 since $|v_\eps|=1$. Hence $v_\eps\in W^{1,1}_{\rm loc}$, and rescaling to
 a segment of length $\ell$ gives energy between $2\pi\ell$ and
 $(2\pi+\pi\eps)\ell$ (cf.~\cite[Proposition~2.1]{BrezisMironescu2021}).
@@ -237,13 +263,15 @@ for every smooth closed form $\omega$.
 \end{samepage}
 
 \begin{proof}
-Take $2r_0$ below a uniform convexity radius. In oriented normal coordinates
+Take $2r_0$ below a uniform convexity radius, meaning a radius below
+which every geodesic ball of $M$ is strongly convex. In oriented normal coordinates
 at $N$, $\lambda$ is a straight segment. Implant the rescaled dipole along
 it and extend by $1$ outside $B_{2r}(N)$, taking $v=1$ if $\ell=0$.
-The metric satisfies $g_{ij}=\delta_{ij}+O(r^2)$ uniformly by compactness
-\cite{doCarmo1992}, giving the estimate. The degrees give the Jacobian.
-Write $\omega=\rd f$ on the ball and extend $f$ smoothly to $M$ after
-cutting it off outside a neighbourhood of the lozenge. Then
+On this ball the metric differs from the Euclidean one by $O(r^2)$,
+uniformly by compactness \cite{doCarmo1992}, giving the estimate. The
+degrees give the Jacobian. Closed forms are exact on the ball, so there
+is $f\in C^\infty(M)$ with $\rd f=\omega$ near the lozenge. As $j(v)$
+vanishes outside the lozenge,
 $T_v(\omega)=\langle Jv,f\rangle/\pi=f(P)-f(N)=\int_\lambda\omega$.
 \end{proof}
 
@@ -262,20 +290,9 @@ Subdivide the curves into pieces of length less than $r<r_0$. Replace
 each piece by the minimizing geodesic $\lambda_j$ with the same endpoints.
 The two paths lie in a common coordinate ball where closed forms are exact,
 so the replacement preserves their integrals and cannot increase length.
-Omit constant segments, take the dipoles $v_j$ of Lemma~\ref{lem:dipole}
-on the remaining segments, and put
-\[
-w=\prod_j v_j,\qquad j(w)=\sum_j j(v_j).
-\]
-For example, on a chain $N\to a\to b\to P$ as in Figure~\ref{fig:gluing},
-\[
-\frac{J(v_1v_2v_3)}{\pi}
-=(\delta_a-\delta_N)+(\delta_b-\delta_a)+(\delta_P-\delta_b)
-=\delta_P-\delta_N .
-\]
-The charges cancel at interior vertices even if the product is discontinuous
-there. On a closed chain only the winding remains. Even for overlapping
-lozenges we have
+Take the dipoles $v_j$ of Lemma~\ref{lem:dipole} along the $\lambda_j$,
+as in Figure~\ref{fig:gluing}, and put $w=\prod_j v_j$. Then
+$j(w)=\sum_j j(v_j)$, even for overlapping lozenges, so
 \[
 T_w(\omega)=\sum_j\int_{\lambda_j}\omega=\int_{\cC}\omega,\qquad
 \|\rd w\|_{L^1}\le\sum_j\|\rd v_j\|_{L^1}
@@ -295,26 +312,56 @@ charge cancels.}
 \end{figure}
 
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:surface}]
-For a connection $\cC$ of $u$, testing the gluing identity with
-$\omega=\rd f$ gives $Jw=Ju$. If $\cC\sim u$, then
-$w\in\mathcal E(u)$ by Lemma~\ref{lem:class}. Letting $\eta\downarrow0$
-gives both upper bounds in \eqref{eq:main}. For the relaxed problem we
-may discard all loops and join each pair by a minimizing geodesic,
-leaving only a minimum over permutations.
+Let $\cC$ be a connection for $u$ and let $w$ be given by
+Lemma~\ref{lem:glue}. Taking $\omega=\rd f$ there gives $Jw=Ju$, so
+$\Sigma'(u)\le\|\rd w\|_{L^1}$ by \eqref{eq:fixed-jacobian}. If
+$\cC\sim u$, then $w\in\mathcal E(u)$ by Lemma~\ref{lem:class}, so
+$\Sigma(u)\le\|\rd w\|_{L^1}$. Letting $\eta\downarrow0$ gives both upper
+bounds. With the lower bounds above, this proves \eqref{eq:main} with
+infima. For the relaxed problem we may discard all loops and join each
+pair by a minimizing geodesic, leaving only a minimum over permutations.
 
-For the constrained problem, discard null-homologous loops from a
-minimizing sequence. Every remaining loop has length at least $2r_0$,
-since a shorter one lies in a ball of radius $r_0$ about any of its
-points. Thus, passing to a subsequence, we can fix both the permutation
-and the number of loops. Constant-speed parametrizations on $[0,1]$
-have uniformly bounded Lipschitz constants. By Arzel\`a--Ascoli they
-converge along a subsequence to Lipschitz curves. Joining corresponding
-points of uniformly close curves by short geodesics gives a homotopy,
-relative to the endpoints for arcs, preserving integrals of closed forms.
-The limit is therefore admissible and minimizes length by lower
-semicontinuity. Any short subarc, including one across the base point of
-a loop, can be replaced within a convex ball by its minimizing geodesic.
-Minimality forces every component to be geodesic up to reparametrization.
+It remains to show that the constrained infimum $\inf_{\cC\sim u}L(\cC)$
+is attained by geodesic arcs and closed geodesics. Let $(\cC_n)$ be a
+minimizing sequence with $\cC_n\sim u$.
+
+\emph{Bounding the number of loops.} Discard from each $\cC_n$ every loop
+$\gamma$ satisfying $\int_\gamma\omega=0$ for all $\omega\in\Zforms(M)$;
+this preserves $\cC_n\sim u$ and cannot increase length. Every remaining
+loop $\gamma$ has $L(\gamma)\ge 2r_0$: otherwise, picking any $p\in\gamma$,
+every point of $\gamma$ is joined to $p$ along $\gamma$ by a subarc of
+length $<r_0$, so $\gamma\subset B_{r_0}(p)$, where closed $1$-forms are
+exact and hence $\int_\gamma\omega=0$. Since $L(\cC_n)$ is bounded, the
+number of loops in $\cC_n$ is uniformly bounded. As $\Sn$ is finite,
+passing to a subsequence fixes both the permutation and the number $k$ of
+loops.
+
+\emph{Compactness and winding.} Parametrize each of the $m+k$ curves
+$\gamma_{n,j}$ of $\cC_n$ at constant speed on $[0,1]$. Their Lipschitz
+constants equal $L(\gamma_{n,j})\le L(\cC_n)$, so they are uniformly
+bounded. Since $M$ is compact, Arzel\`a--Ascoli yields a subsequence along
+which each $\gamma_{n,j}$ converges uniformly to a Lipschitz curve
+$\gamma_j$, with the same endpoints for arcs and with
+$\gamma_j(0)=\gamma_j(1)$ for loops. Once
+$\sup_{t\in[0,1]}\dist_g(\gamma_{n,j}(t),\gamma_j(t))<r_0$, joining
+$\gamma_{n,j}(t)$ to $\gamma_j(t)$ by the unique minimizing geodesic gives
+a Lipschitz homotopy (relative to the endpoints for arcs) between
+$\gamma_{n,j}$ and $\gamma_j$, preserving integrals of closed $1$-forms.
+Summing over $j$ shows that the limit connection $\cC=\{\gamma_j\}$
+satisfies $\cC\sim u$.
+
+\emph{Minimality and geodesics.} By lower semicontinuity of length under
+uniform convergence,
+$L(\cC)\le\liminf_{n\to\infty}L(\cC_n)=\inf_{\cC'\sim u}L(\cC')$, so $\cC$
+attains the minimum. Moreover, every loop in $\cC$ still has length at
+least $2r_0$, and every arc joins distinct vortices. Any subarc of $\cC$ of
+length $<r_0$ (including one across the base point of a loop) lies in a
+strongly convex ball $B_{r_0}(p)$ where closed $1$-forms are exact.
+Replacing the subarc by the minimizing geodesic between its endpoints
+therefore preserves $\cC\sim u$ and strictly decreases length unless the
+subarc is already that geodesic up to reparametrization. Minimality forces
+every component of $\cC$ to be a geodesic arc or a closed geodesic up to
+reparametrization.
 \end{proof}
 
 \begin{remark}[Homology and realization]\label{rem:dipole}

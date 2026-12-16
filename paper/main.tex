@@ -1,0 +1,259 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage[textwidth=5.68in,textheight=9in,centering]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Phases and minimal connections on closed surfaces},
+  pdfauthor={Matan Algrabli and Itai Shafrir},
+  pdfkeywords={Sobolev maps, dipoles, integral currents, minimal connections, homology}
+}
+
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\Sn}{\mathfrak{S}_m}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[proposition]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\BV}{\mathrm{BV}}
+\newcommand{\rd}{\mathrm{d}}
+\newcommand{\ri}{\mathrm{i}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mass}{\mathbf{M}}
+\newcommand{\Ic}{\mathbf{I}}
+\newcommand{\vol}{\mathrm{vol}_g}
+\newcommand{\Rc}{\mathcal R}
+\newcommand{\Zforms}{\mathcal{Z}^1}
+\newcommand{\Aclass}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\Hone}{\mathcal{H}^1}
+\newcommand{\bbr}[1]{[\![#1]\!]}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Deg}{deg}
+
+\title[Phases and minimal connections on closed surfaces]{Phases and minimal connections\\ on closed surfaces}
+
+\author{Matan Algrabli}
+\address{Research Institute for Mathematical Sciences, Kyoto University, Kyoto 606-8502, Japan}
+\email{matana@kurims.kyoto-u.ac.jp}
+
+\author{Itai Shafrir}
+\address{Department of Mathematics, Technion -- Israel Institute of Technology, Haifa 3200003, Israel}
+\email{shafrir@technion.ac.il}
+
+\subjclass[2020]{Primary 49Q15, 46E35}
+\keywords{Circle-valued Sobolev maps, dipoles, minimal connections, integral currents, homology}
+
+\begin{document}
+
+\begin{abstract}
+An arc joining two vortices on a torus can also wind around a handle.
+On a surface of genus two, a separate closed geodesic can be unavoidable.
+For a circle-valued $W^{1,1}$ map $u$ on a closed oriented surface $M$,
+we compute the infimum of $\int_M|\rd(ue^{\ri\varphi})|$ over
+$\varphi\in W^{1,1}(M;\R)$. If the distributional Jacobian of $u$
+is a measure, the infimum is $2\pi$ times
+the least length of a connection joining the vortices and carrying the
+winding of $u$. Allowing smooth circle-valued factors removes the winding
+constraint. We obtain connections from regular level sets and construct
+maps by gluing dipoles along curves. On nonorientable surfaces the curves
+occur in pairs on the orientation cover. This answers Open Problem~31
+of Brezis and Mironescu. By approximation we obtain current formulas
+for arbitrary $W^{1,1}$ maps.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main result}\label{sec:intro}
+
+A circle-valued map on a closed surface may fail to admit a real phase
+for two reasons. It may have vortices, or it may wind around a handle.
+When both obstructions occur, how do their energy costs combine?
+
+Brezis and Mironescu \cite[Open Problem~31, p.~429]{BrezisMironescu2021}
+ask for geometric formulas for two energies, $\Sigma(u)$ and $\Sigma'(u)$,
+for Sobolev maps on a closed surface that are continuous away from finitely
+many points. We give both formulas in terms of the same family of
+curves. The difference is a constraint on their integrals against closed
+$1$-forms.
+
+Minimal connections go back to Brezis, Coron and Lieb \cite{BCL1986}.
+For circle-valued maps on a simply connected smooth boundary in $\R^3$,
+Brezis, Mironescu and Ponce \cite[Theorem~1]{BMP2005} related the excess
+variation of an optimal $\BV$ lifting to the length of a minimal connection.
+See also Ignat \cite{Ignat2005} for liftings on the sphere,
+\cite{ABL1988,BBM2004} for coarea and minimal connections, and
+Canevari and Le \cite{CanevariLe2026} for torus-valued maps on Euclidean space.
+
+\subsection*{The two energies}
+Let $(M,g)$ be a smooth, closed, connected Riemannian surface, oriented
+until Section~\ref{sec:nonorientable}. Write $\vol$ for its area measure
+(and, when $M$ is oriented, its area form), $|\cdot|_g$ for the induced
+pointwise norm, and $\|\alpha\|_{L^1}=\int_M|\alpha|_g\dd\vol$.
+For $u=u_1+\ri u_2\in W^{1,1}(M;\Sph^1)$ set $j(u)=u_1\rd u_2-u_2\rd u_1$.
+Differentiating $|u|^2=1$ gives $\rd u=\ri u\,j(u)$ almost everywhere, so
+$|\rd u|_g=|j(u)|_g$ and $j(ue^{\ri\varphi})=j(u)+\rd\varphi$ for every
+$\varphi\in W^{1,1}(M;\R)$.
+
+Following \cite{BrezisMironescu2021,BMS2018}, put
+$\mathcal{E}(u)=\{ue^{\ri\varphi}:\varphi\in W^{1,1}(M;\R)\}$ and
+$\Sigma(u)=\inf_{w\in\mathcal{E}(u)}\|\rd w\|_{L^1}$. Replacing $\varphi$ by
+$-\varphi$, we obtain the two energies
+\begin{equation}\label{eq:energies}
+\begin{aligned}
+\Sigma(u)&=\inf_{\varphi\in W^{1,1}(M;\R)}\|j(u)-\rd\varphi\|_{L^1},\\
+\Sigma'(u)&=\inf_{v\in C^\infty(M;\Sph^1)}\Sigma(u\overline v).
+\end{aligned}
+\end{equation}
+The first infimum measures the distance of $j(u)$ from exact forms.
+Smooth circle-valued factors in the second infimum can also change
+the winding around the handles. Equivalently, $\Sigma'(u)$ is the infimum
+of the energy over maps with the same distributional Jacobian as $u$ (Lemma~\ref{lem:class}).
+
+\subsection*{Connections}
+Define the distributional Jacobian $Ju=\tfrac12\rd j(u)$ on test functions $f\in C^\infty(M)$ by
+$\langle Ju,f\rangle=\frac12\int_M j(u)\wedge\rd f$.
+When $u$ is continuous off a finite set $A\subset M$, let $d_a\in\Z$ be the
+degree of $u$ on small positively oriented circles about $a\in A$. Then
+$Ju=\pi\sum_{a\in A}d_a\delta_a$ \cite[Theorem~2.1]{BrezisMironescu2021}.
+More generally, whenever $Ju$ is a Radon measure, we show in
+Lemma~\ref{lem:quantization} that there exist a finite set $A\subset M$ and
+nonzero integers $d_a$ such that
+\begin{equation}\label{eq:vortices}
+\frac{Ju}{\pi}=\sum_{a\in A}d_a\delta_a
+=\sum_{i=1}^m(\delta_{P_i}-\delta_{N_i}).
+\end{equation}
+Testing with $f=1$ gives $\sum_{a\in A} d_a=0$, so the positive and negative
+vortex lists $P_1,\dots,P_m$ and $N_1,\dots,N_m$ (repeating each $a$ with
+multiplicity $|d_a|$) have equal length $m\ge0$.
+
+A \emph{connection} $\cC$ for $u$ consists of $m$ oriented Lipschitz paths
+from $N_{\sigma(i)}$ to $P_i$ ($1\le i\le m$) for some permutation
+$\sigma\in\Sn$, together with finitely many oriented closed Lipschitz curves.
+Write $L(\gamma)$ for the length of a curve, and $L(\cC)=\sum_{\gamma\in\cC}L(\gamma)$
+and $\int_{\cC}\omega=\sum_{\gamma\in\cC}\int_\gamma\omega$ with multiplicity.
+We say that $\cC$ \emph{carries the winding of $u$}, written $\cC\sim u$, if
+\begin{equation}\label{eq:winding}
+\int_{\cC}\omega=T_u(\omega),\qquad T_u(\omega):=\frac1{2\pi}\int_M j(u)\wedge\omega
+\quad(\omega\in\Zforms(M)),
+\end{equation}
+where $\Zforms(M)$ denotes the smooth closed $1$-forms. For $\omega=\rd f$ both sides equal $\sum_{a\in A} d_af(a)$ by
+\eqref{eq:vortices}, so it suffices to check \eqref{eq:winding} on the
+representatives of a basis of $H^1_{\mathrm{dR}}(M)$. This gives two
+scalar constraints per handle.
+
+\begin{theorem}[Minimal connections]\label{thm:surface}
+Suppose $Ju$ is a measure. Then
+\begin{equation}\label{eq:main}
+\begin{aligned}
+\frac{\Sigma(u)}{2\pi}&=\min_{\cC\sim u} L(\cC),\\
+\frac{\Sigma'(u)}{2\pi}&=\min_{\cC} L(\cC)
+=\min_{\sigma\in\Sn}\sum_{i=1}^m\dist_g(N_{\sigma(i)},P_i).
+\end{aligned}
+\end{equation}
+Both minima over connections are attained by geodesic arcs and closed geodesics.
+For $m=0$ connections consist of closed curves alone and may be empty.
+\end{theorem}
+
+On the sphere $H^1_{\mathrm{dR}}(\Sph^2)=0$, so $\Sigma(u)=\Sigma'(u)$.
+On the flat torus $\T^2=\R^2/(2\pi\Z)^2$, suppose $u$ has a single pair $N,P$
+with $P=N+(a,0)$ for $0<a<\pi$ and satisfies
+$\frac1{2\pi}\int_{\T^2}(-j_2,j_1)\dd x\dd y=(a,2\pi)$, where
+$j(u)=j_1\rd x+j_2\rd y$. Testing \eqref{eq:winding} with $\rd x$ and $\rd y$
+prescribes the total displacement $(a,2\pi)$ of any lifted
+connection $\cC\sim u$. Hence $L(\cC)\ge\sqrt{a^2+4\pi^2}$, attained by a
+single straight arc wrapping once vertically, and Theorem~\ref{thm:surface} gives
+\[
+\Sigma'(u)=2\pi a,\qquad
+\Sigma(u)=2\pi\sqrt{a^2+4\pi^2}<2\pi a+4\pi^2.
+\]
+One winding arc is strictly shorter than the direct arc supplemented by a
+vertical loop (Figure~\ref{fig:cut}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/torus-cuts.pdf}\par
+\smallskip
+\includegraphics[width=.96\linewidth]{figures/torus3d.pdf}
+\caption{Two cuts for the same map, with $a=\pi/2$. Above, the black
+arrows give the values of $u$ and darker blue indicates a larger phase.
+Crossing a red cut from right to left adds $2\pi$ to the phase.
+Below, identifying opposite edges joins the two pieces on the left
+into one arc. Dashes mark hidden portions. Shading indicates depth
+in these views, and lengths are measured in the flat square.}
+\label{fig:cut}
+\end{figure}
+
+\begin{samepage}
+We reduce to maps of the form $e^{id\theta}$ near each vortex
+(Section~\ref{sec:standard}). Their regular levels give connections.
+Conversely, gluing dipoles along a connection recovers the prescribed
+winding (Section~\ref{sec:proof}). We then compare flat tori with a
+surface of genus two, treat the orientation cover and pass to general
+Sobolev maps (Sections~\ref{sec:explicit}--\ref{sec:general}).
+\par\end{samepage}
+
+\input{geometry}
+\input{explicit}
+\input{nonorientable}
+\input{general}
+
+\begin{thebibliography}{99}
+
+\bibitem{ABL1988} F.~J.~Almgren, W.~Browder and E.~H.~Lieb, \emph{Co-area, liquid crystals, and minimal surfaces}, in Partial Differential Equations (Tianjin, 1986), Lecture Notes in Mathematics 1306, Springer, 1988, pp.~1--22.
+
+
+\bibitem{Beardon1983} A.~F.~Beardon, \emph{The Geometry of Discrete Groups}, Graduate Texts in Mathematics 91, Springer, 1983.
+
+\bibitem{BonicattoDelNinPasqualetto2022} P.~Bonicatto, G.~Del Nin and E.~Pasqualetto, \emph{Decomposition of integral metric currents}, J. Funct. Anal. 282 (2022), 109378.
+
+\bibitem{BottTu1982} R.~Bott and L.~W.~Tu, \emph{Differential Forms in Algebraic Topology}, Graduate Texts in Mathematics 82, Springer, 1982.
+
+\bibitem{BBM2004} J.~Bourgain, H.~Brezis and P.~Mironescu, \emph{$H^{1/2}$ maps with values into the circle: minimal connections, lifting, and the Ginzburg--Landau equation}, Publ. Math. Inst. Hautes \'Etudes Sci. 99 (2004), 1--115.
+
+\bibitem{BCL1986} H.~Brezis, J.-M.~Coron and E.~H.~Lieb, \emph{Harmonic maps with defects}, Comm. Math. Phys. 107 (1986), 649--705.
+
+\bibitem{BrezisMironescu2021} H.~Brezis and P.~Mironescu, \emph{Sobolev Maps to the Circle: From the Perspective of Analysis, Geometry, and Topology}, Progress in Nonlinear Differential Equations and their Applications 96, Birkh\"auser, 2021.
+
+\bibitem{BMP2005} H.~Brezis, P.~Mironescu and A.~C.~Ponce, \emph{$W^{1,1}$-maps with values into $\Sph^1$}, in Geometric Analysis of PDE and Several Complex Variables, Contemporary Mathematics 368, American Mathematical Society, 2005, pp.~69--100.
+
+\bibitem{BMS2018} H.~Brezis, P.~Mironescu and I.~Shafrir, \emph{Distances between classes in $W^{1,1}(\Omega;\Sph^1)$}, Calc. Var. Partial Differential Equations 57 (2018), Art.~14.
+
+\bibitem{CanevariLe2026} G.~Canevari and V.~P.~C.~Le, \emph{Energy-minimizing torus-valued maps with prescribed singularities, Plateau's problem, and BV-lifting}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) 27 (2026), 255--304.
+
+\bibitem{deRham1984} G.~de Rham, \emph{Differentiable Manifolds: Forms, Currents, Harmonic Forms}, translated by F.~R.~Smith, Grundlehren Math. Wiss. 266, Springer, 1984.
+
+\bibitem{doCarmo1992} M.~P.~do Carmo, \emph{Riemannian Geometry}, Birkh\"auser, 1992.
+
+\bibitem{Federer1969} H.~Federer, \emph{Geometric Measure Theory}, Grundlehren Math. Wiss. 153, Springer, 1969.
+
+\bibitem{HarveyLawson1982} R.~Harvey and H.~B.~Lawson,~Jr., \emph{Calibrated geometries}, Acta Math. 148 (1982), 47--157.
+
+\bibitem{Hatcher2002} A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002.
+
+\bibitem{Ignat2005} R.~Ignat, \emph{The space $\BV(\Sph^2,\Sph^1)$: minimal connection and optimal lifting}, Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire 22 (2005), 283--302.
+
+\bibitem{Nash1956} J.~Nash, \emph{The imbedding problem for Riemannian manifolds}, Ann. of Math. (2) 63 (1956), 20--63.
+
+\bibitem{Villani2009} C.~Villani, \emph{Optimal Transport: Old and New}, Grundlehren Math. Wiss. 338, Springer, 2009.
+
+\end{thebibliography}
+
+\end{document}

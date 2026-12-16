@@ -1,0 +1,202 @@
+\section{General Sobolev maps and duality}\label{sec:general}
+
+\subsection{Connections as currents}
+For a general $u\in W^{1,1}(M;\Sph^1)$ the Jacobian may fail to be a
+measure. We approximate $u$ by maps $u_n$ with finitely many vortices and
+connect the vortices of $u_{n+1}\overline{u_n}$. Currents allow us to add
+these connections when their lengths are summable, even if the number of
+endpoints is unbounded.
+
+Let $p:\widehat M\to M$ be the identity in the oriented case and the
+orientation cover otherwise. Put $\widehat u=u\circ p$ and let $s=1$ or $2$
+be the number of sheets. On $\widehat M$ the formula for $T_{\widehat u}$
+extends to all smooth $1$-forms, giving a $1$-current
+\[
+T_{\widehat u}(\omega)=\frac1{2\pi}\int_{\widehat M}j(\widehat u)\wedge\omega,
+\qquad \partial T_{\widehat u}(f)=T_{\widehat u}(\rd f)
+=\langle J\widehat u,f\rangle/\pi .
+\]
+For $s=2$ this current is \emph{anti-invariant}, i.e.,
+$\tau_\#T_{\widehat u}=-T_{\widehat u}$, since $\tau$ reverses orientation
+and $\tau^*j(\widehat u)=j(\widehat u)$. Here $\tau_\#T(\omega)=T(\tau^*\omega)$.
+
+Write $\Rc_1(\widehat M)$ for integer rectifiable $1$-currents of finite
+mass. Such a current integrates forms along a countably rectifiable set
+with a unit tangent and integer multiplicity $\theta$. Its mass is
+$\Mass(T)=\sup_{|\omega|_g\le1} T(\omega)=\int|\theta|\dd\Hone$.
+Those with boundary of finite mass are the integral currents
+$\Ic_1(\widehat M)$. We use the standard theory in a smooth isometric
+embedding \cite{Nash1956,Federer1969}. Set
+\begin{equation}\label{eq:classes}
+\begin{aligned}
+\Aclass'(u)&=\{T\in\Rc_1(\widehat M):\partial T=J\widehat u/\pi,\
+                    \tau_\#T=-T\text{ if }s=2\},\\
+\Aclass(u)&=\{T\in\Aclass'(u):T=T_{\widehat u}\text{ on }\Zforms(\widehat M)\}.
+\end{aligned}
+\end{equation}
+Each connection $\cC$ on $\widehat M$ defines a current
+$T_{\cC}(\omega)=\int_{\cC}\omega$ with $\Mass(T_{\cC})\le L(\cC)$.
+Paired connections give anti-invariant currents.
+
+\begin{lemma}\label{lem:decomposition}
+Let $T\in\Ic_1(\widehat M)$ be anti-invariant if $s=2$. There is a finite
+connection $\cC$ for the charges $\partial T$, paired if $s=2$, with
+$L(\cC)\le\Mass(T)$ and $T_{\cC}=T$ on $\Zforms(\widehat M)$.
+\end{lemma}
+
+\begin{proof}
+An integral $1$-current decomposes into Lipschitz arcs and loops with
+additivity of mass and boundary mass
+\cite[4.2.25]{Federer1969}, \cite[Theorem~5.3]{BonicattoDelNinPasqualetto2022}.
+There are only finitely many arcs, since each contributes two units of
+boundary mass. This gives the desired endpoints when $s=1$.
+
+For $s=2$, first cut $T$ into two parts exchanged up to sign by $\tau$.
+Cover $\widehat M$ by finitely many pairs of balls $B_i,\tau B_i$,
+disjoint within each pair. Allow the radii to vary in small intervals
+preserving these properties. At step $i$, restrict the current remaining
+after the previous pairs to $B_i$ and $\tau B_i$, then subtract both
+restrictions. By slicing \cite[4.3.2]{Federer1969} we can choose each
+radius so the restrictions are integral and the spheres carry no mass
+of the remaining current. Summing the restrictions on the $B_i$ side
+gives $S\in\Ic_1(\widehat M)$ with
+\[
+T=S-\tau_\#S,\qquad \Mass(T)=2\Mass(S).
+\]
+Decompose $S$ as above and adjoin the reversed deck images of all pieces.
+At one point of each orbit of endpoints, match incoming to outgoing arc
+ends as far as possible, and use the reversed matching at its mate.
+Concatenating leaves precisely the endpoints of $\partial T$ with their
+multiplicities. The resulting paths and loops occur in pairs. Indeed, a
+component carried to itself would induce an orientation-reversing
+isometry of its parameter interval or circle in arclength, hence a fixed
+point of $\tau$.
+
+In either case discard all loops shorter than a fixed convexity radius,
+in pairs when $s=2$. They lie in contractible balls, so their integrals
+of closed forms vanish. The remaining family is finite by summability
+of the lengths.
+\end{proof}
+
+In particular, every anti-invariant integral cycle $Z$ in
+Example~\ref{ex:klein} satisfies $Z(\rd x)=0$ and $Z(\rd y)\in4\pi\Z$,
+since it agrees on closed forms with a paired family of loops.
+
+\subsection{Approximation by finite connections}
+\begin{proposition}\label{prop:mass}
+For every $u\in W^{1,1}(M;\Sph^1)$,
+\begin{equation}\label{eq:mass}
+\Sigma(u)=\frac{2\pi}{s}\min_{T\in\Aclass(u)}\Mass(T),\qquad
+\Sigma'(u)=\frac{2\pi}{s}\min_{T\in\Aclass'(u)}\Mass(T).
+\end{equation}
+The infimum over smooth factors in \eqref{eq:energies} is attained.
+\end{proposition}
+
+\begin{proof}
+When $J\widehat u$ is a measure, Lemma~\ref{lem:decomposition} and
+$\Mass(T_{\cC})\le L(\cC)$ identify the two mass minima with the length
+minima in Theorem~\ref{thm:surface} or~\ref{thm:nonorientable}.
+For a minimizing current no positive length can be discarded in the
+lemma, so the resulting geodesic connection represents the current itself.
+
+In general choose $u_n\to u$ strongly in $W^{1,1}$ and almost everywhere
+on $M$, with each $u_n$ smooth off a finite set
+\cite[Theorem~10.3$'$, p.~422, and Section~14.6.2]{BrezisMironescu2021}.
+Then $j(u_n)\to j(u)$ in $L^1$, since
+$|j(u_n)-j(u)|\le|\rd u_n-\rd u|+|u_n-u|\,|\rd u|$.
+Pass to a subsequence with
+$\sum_n\|j(u_{n+1})-j(u_n)\|_{L^1}<\infty$.
+For $w_n=u_{n+1}\overline{u_n}$ the finite case gives a minimizing
+connection current $C_n\in\Aclass(w_n)$ with
+\[
+\Mass(C_n)=\frac{s}{2\pi}\Sigma(w_n)
+\le\frac{s}{2\pi}\|j(u_{n+1})-j(u_n)\|_{L^1}.
+\]
+Thus $R_n=\sum_{k\ge n}C_k$ has mass tending to zero and is integer
+rectifiable. Indeed, orient the countable union of the curves measurably,
+using the common tangent line almost everywhere on overlaps. The sum of
+absolute multiplicities is integrable, so the signed multiplicities
+add to an integer almost everywhere. Telescoping gives
+\[
+R_n=T_{\widehat u}-T_{\widehat u_n}\quad\text{on }\Zforms(\widehat M).
+\]
+Testing on exact forms gives the boundary identity as well. Since the
+symmetry for $s=2$ passes to the sum, we obtain
+\[
+\Aclass(u)=\Aclass(u_n)+R_n,\qquad
+\Aclass'(u)=\Aclass'(u_n)+R_n .
+\]
+The corresponding mass infima differ by at most $\Mass(R_n)$.
+Both energies change by at most $\|j(u)-j(u_n)\|_{L^1}$ by
+\eqref{eq:energies}. Passing to the limit proves \eqref{eq:mass} with infima.
+
+Fix $T_0\in\Aclass(u)$. For a minimizing sequence $T_i$ in either class,
+$T_i-T_0$ are integral cycles of bounded mass. Federer--Fleming compactness
+\cite[4.2.17]{Federer1969} gives a subsequence converging weakly to an
+integral cycle $Z$. All the defining constraints pass to the limit, and
+lower semicontinuity of mass makes $T_0+Z$ a minimizer.
+
+Finally let $T_*$ minimize in $\Aclass'(u)$. Apply
+Lemma~\ref{lem:decomposition} to $T_0-T_*$ to obtain closed curves.
+Gluing dipoles along them by Lemma~\ref{lem:glue}, in pairs as in
+Section~\ref{sec:nonorientable} when $s=2$, gives a map $q$ on $M$ with
+$T_{\widehat q}=T_0-T_*$ on closed forms. Its local Jacobians vanish,
+so $q=v e^{\ri\varphi}$ for a smooth circle-valued $v$ and a real
+Sobolev phase $\varphi$ by Lemma~\ref{lem:class}. Hence
+$T_*\in\Aclass(u\overline v)$, proving
+$\Sigma(u\overline v)=\Sigma'(u)$ by \eqref{eq:mass}.
+\end{proof}
+
+\subsection{Duality and calibrations}
+Return to an oriented $M$ with $Ju$ as in \eqref{eq:vortices}.
+The two parts of the winding constraint in \eqref{eq:winding} reappear
+in the dual problem. The function $f$ tests the endpoints, while the
+harmonic form $h$ tests the homology class.
+
+\begin{proposition}\label{prop:duality}
+Maximizing over harmonic $1$-forms $h$ and Lipschitz functions $f$ on $M$,
+we have
+\[
+\begin{aligned}
+\frac{\Sigma(u)}{2\pi}
+&=\max_{\|h+\rd f\|_{L^\infty}\le1}
+\Bigl(T_u(h)+\sum_{a\in A}d_a f(a)\Bigr),\\
+\frac{\Sigma'(u)}{2\pi}
+&=\max_{\|\rd f\|_{L^\infty}\le1}\sum_{a\in A}d_a f(a).
+\end{aligned}
+\]
+Every maximizing pair $(h,f)$ calibrates every minimizing connection
+for $\Sigma(u)$ \textup{(cf.~\cite{HarveyLawson1982})}. More precisely,
+$T(h)+\partial T(f)\le\Mass(T)$ for all $T\in\Ic_1(M)$, with equality
+on each component of such a connection. Here $\partial T(f)$ denotes
+evaluation of the finite signed sum of point masses $\partial T$ on $f$.
+\end{proposition}
+
+\begin{proof}
+Under the wedge pairing the dual of $L^1$ $1$-forms is isometrically
+$L^\infty$ $1$-forms. The annihilator of Sobolev gradients consists of
+weakly closed forms by smooth density. Thus Hahn--Banach in
+\eqref{eq:energies} gives
+\[
+\Sigma(u)=\max_{\rd\beta=0,\,\|\beta\|_{L^\infty}\le1}
+\int_M j(u)\wedge\beta .
+\]
+By $L^2$ Hodge decomposition \cite{deRham1984}, $\beta=h+\rd f$ with
+$h$ harmonic, and $\rd f=\beta-h$ is bounded, so $f$ is Lipschitz.
+Mollify $f$ in charts and combine by a smooth partition of unity to
+obtain smooth $f_n\to f$ uniformly, with $\rd f_n\to\rd f$ almost
+everywhere and $\|h+\rd f_n\|_{L^\infty}\le1+o(1)$. Indeed, the terms
+differentiating the partition sum to $o(1)$ by uniform convergence,
+and on each chart the variation of $h$ and the metric over the
+mollification scale is $o(1)$. Dominated convergence gives
+$\int_M j(u)\wedge\rd f=2\pi\sum_a d_af(a)$, proving the first formula.
+Also $T(h)+\partial T(f)=\lim_n T(h+\rd f_n)\le\Mass(T)$.
+For a maximizing pair and a minimizing connection the total pairing
+equals its length by Theorem~\ref{thm:surface}, forcing equality
+component by component.
+
+Restricting to $h=0$ gives the dual of the unconstrained matching by
+Kantorovich--Rubinstein duality \cite[Particular Case~5.16]{Villani2009}
+and the Birkhoff--von Neumann theorem applied to the two lists of unit
+charges. This proves the second formula, also immediate for empty lists.
+\end{proof}

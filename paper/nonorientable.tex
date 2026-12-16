@@ -1,0 +1,161 @@
+\section{Nonorientable surfaces}\label{sec:nonorientable}
+
+On a nonorientable surface the sign of a vortex depends on the local
+orientation. Pass to the orientation double cover
+$\varpi:\widetilde M\to M$ with the lifted metric and deck involution $\tau$,
+and put $\widetilde u=u\circ\varpi$. The two lifts of a vortex have opposite
+degrees. An oriented curve $\gamma$ on $\widetilde M$ has a partner
+$\gamma^*(t)=\tau(\gamma(1-t))$. We call a connection \emph{paired} if its
+curves, counted with multiplicity, can be grouped into pairs
+$\{\gamma,\gamma^*\}$.
+
+\begin{theorem}[Nonorientable surfaces]\label{thm:nonorientable}
+Let $M$ be a closed connected nonorientable Riemannian surface and let
+$u\in W^{1,1}(M;\Sph^1)$. If $J\widetilde u$ is a measure, then
+\begin{equation}\label{eq:paired}
+\Sigma_M(u)=\pi\min_{\substack{\cC\ \mathrm{paired}\\\cC\sim\widetilde u}}
+L(\cC),\qquad
+\Sigma'_M(u)=\pi\min_{\cC\ \mathrm{paired}}L(\cC),
+\end{equation}
+where both minima run over connections for $\widetilde u$ on $\widetilde M$
+and are attained by geodesic connections.
+\end{theorem}
+
+\begin{proof}
+The construction in Lemma~\ref{lem:density} works on $M$ by choosing an
+orientation separately in each vortex disc. On lifting a standard
+representative to $\widetilde M$, the degrees in the two sheets differ by
+sign. Every regular level upstairs is paired. Indeed, $\tau$ preserves the
+level and reverses its induced orientation. If it preserved a component,
+it would induce an orientation-reversing self-map of an interval or a circle
+without a fixed point, which is impossible. Here we separate the radial ends
+at a multiple vortex before taking components.
+
+The coarea argument of Section~\ref{sec:proof} now gives the first lower
+bound, since the lifted energy is twice the energy on $M$. Applying the same
+argument to $u\overline v$ for each smooth $v:M\to\Sph^1$ gives the second
+lower bound, as the lifted vortex data are unchanged.
+
+Conversely, select one curve from each pair and glue dipoles along these
+curves by Lemma~\ref{lem:glue}, obtaining a map $w$ on $\widetilde M$.
+Set
+\[
+W=w(w\circ\tau).
+\]
+This product is invariant and descends to a map $q$ on $M$. For every smooth
+closed form $\omega$, orientation reversal gives
+\[
+T_W(\omega)=T_w(\omega)-T_w(\tau^*\omega)=\int_{\cC}\omega.
+\]
+In particular $JW=J\widetilde u$ by testing with exact forms. The energy of
+$q$ is at most that of $w$, which can be made at most $\pi L(\cC)+\eps$
+for any $\eps>0$. If $\cC\sim\widetilde u$, Lemma~\ref{lem:class} gives
+$W=\widetilde u e^{\ri\psi}$ with $\psi\in W^{1,1}(\widetilde M;\R)$.
+Since $\rd\psi=j(W)-j(\widetilde u)$ is invariant, $\psi\circ\tau-\psi$
+is constant, hence zero by $\tau^2=\mathrm{id}$. Thus $\psi$ descends and
+$q\in\mathcal E(u)$. For the relaxed problem, $q\overline u$ has zero
+Jacobian in every chart on $M$, so the local factorization argument of
+Lemma~\ref{lem:class} writes it as a smooth circle-valued factor times a
+Sobolev exponential. This proves both upper bounds.
+
+Finally, discard pairs of null-homologous loops. The length bound then
+bounds the number of remaining pairs as in Section~\ref{sec:proof}.
+Apply compactness to one curve per pair, taking the partner of each limit.
+Shortening a subarc and its partner together preserves pairing and winding,
+giving geodesic minimizers.
+\end{proof}
+
+In fact, for every $u\in W^{1,1}(M;\Sph^1)$,
+\begin{equation}\label{eq:halving}
+\Sigma_M(u)=\tfrac12\Sigma_{\widetilde M}(\widetilde u).
+\end{equation}
+Indeed, averaging a real competitor $\varphi$ in \eqref{eq:energies} with
+$\varphi\circ\tau$ cannot increase the energy by convexity. The average
+descends, and pullback doubles the energy. For $\Sigma'_M$ the pairing
+constraint can change the minimum.
+
+\begin{corollary}[Matching on the cover]\label{cor:pairing}
+Under the hypotheses of Theorem~\ref{thm:nonorientable}, the number of
+negative vortex copies on $\widetilde M$ is even. List them as
+$q_1,\dots,q_{2k}$, repeating each point according to its multiplicity.
+Then
+\begin{equation}\label{eq:pairing}
+\Sigma'_M(u)=2\pi\min_{\mathcal P}
+\sum_{\{i,j\}\in\mathcal P}d_{\widetilde M}(q_i,\tau q_j),
+\end{equation}
+where $\mathcal P$ ranges over partitions of the indices into pairs.
+\end{corollary}
+
+\begin{proof}
+A paired regular level exists by the proof above. Each pair of arcs uses
+two negative copies. If one arc runs from $q_i$ to $\tau q_j$, its partner
+runs from $q_j$ to $\tau q_i$. Conversely, for each pair of indices choose
+a shortest arc from $q_i$ to $\tau q_j$ and take its partner. The two
+lengths agree, and loops can be omitted in the relaxed problem.
+\end{proof}
+
+\begin{example}[The flat Klein bottle]\label{ex:klein}
+Let $\widetilde M=\T^2=\R^2/(2\pi\Z)^2$ and $\tau(x,y)=(x+\pi,-y)$.
+If a closed curve has displacement $2\pi(a,b)$, its partner has displacement
+$2\pi(-a,b)$. Thus paired loops have total displacement in
+$\{0\}\times4\pi\Z$. A single upward circle represents a homology class
+sent to its negative by $\tau$, yet no paired family represents that class.
+
+The maps $e^{2\ri kx}$ descend to maps $v_k$ on $M$, while $e^{\ri x}$
+changes sign under $\tau$. The displacement of $\widetilde v_k$ is
+$(0,4\pi k)$, so every admissible connection has length at least $4\pi|k|$.
+The upward circles at $x=0,\pi$, taken with signed multiplicity $k$,
+attain this bound. Hence
+$\Sigma_M(v_k)=4\pi^2|k|=\|\rd v_k\|_{L^1}$ and $\Sigma'_M(v_k)=0$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.985\linewidth]{figures/klein.pdf}
+\caption{The orientation cover of the Klein bottle. The dashed line
+separates the two fundamental rectangles. The points $p$ and $\tau(p)$
+project to the same point. Left, the two upward circles carry the
+winding of $v_1$. Right, each red row projects to a one-sided geodesic
+joining a vortex to itself.}
+\label{fig:klein}
+\end{figure}
+
+For the right panel of Figure~\ref{fig:klein}, put
+$f=\sin x+\ri\sin y$ and $\widetilde u=f^2/|f|^2$. Since $f\circ\tau=-f$
+and $f$ has simple zeros, $\widetilde u$ descends to a $W^{1,1}$ map.
+Its degrees are $+2$ at $(0,0),(\pi,\pi)$ and $-2$ at $(\pi,0),(0,\pi)$,
+by the sign of $\cos x\cos y$. Every opposite-sign pair lies at distance
+$\pi$. Orient both semicircles in each row from the negative to the positive
+vortex. They give a paired connection of length $4\pi$ and zero displacement.
+The displacement of $\widetilde u$ also vanishes, since the two components of
+$j(\widetilde u)=2(-\sin y\cos x\dd x+\sin x\cos y\dd y)/|f|^2$ are odd in
+$y$ and $x$, respectively. Thus $\Sigma_M(u)=\Sigma'_M(u)=4\pi^2$.
+Here \eqref{eq:pairing} pairs two copies of the same point in each row.
+Downstairs each row gives a closed geodesic of length $\pi$ through a
+single vortex.
+\end{example}
+
+\begin{example}[A strict gap for the relaxed energy]\label{ex:gap}
+On $\T^2_\eps=(\R/2\eps\Z)\times(\R/2\pi\Z)$ with $0<\eps<\pi/2$, let
+$\tau(x,y)=(x+\eps,-y)$ and $M_\eps=\T^2_\eps/\tau$. Glue dipoles along
+the segment from $(0,0)$ to $(\eps,\pi)$ to obtain $w$, and set
+$\widetilde u=w(w\circ\tau)$. The negative vortices are $q_1=(0,0)$ and
+$q_2=(0,\pi)$, and the positive ones are $\tau q_1,\tau q_2$, all simple.
+On the torus the two horizontal arcs of length $\eps$ give the shortest
+matching. Pairing either arc with its reversed deck image would use
+the same simple vortex twice. Thus \eqref{eq:pairing} forces the
+diagonals in Figure~\ref{fig:gap}. Consequently
+\[
+\Sigma'_{M_\eps}(u)=2\pi\sqrt{\pi^2+\eps^2}
+>2\pi\eps=\tfrac12\Sigma'_{\T^2_\eps}(\widetilde u).
+\]
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.61\linewidth]{figures/gap.pdf}
+\caption{The thin Klein bottle with $\eps=\pi/3$. Both drawings show
+the orientation cover and give the total length upstairs. The shortest
+matching in (a) fails the pairing condition. In (b) the partner of the
+central diagonal exits at the upper left and re-enters at the lower right.}
+\label{fig:gap}
+\end{figure}

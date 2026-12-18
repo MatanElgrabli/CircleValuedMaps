@@ -1,5 +1,7 @@
 # Minimal connections and phase classes of circle-valued Sobolev maps on closed surfaces
 
+Matan Algrabli.
+
 - `paper/` holds the paper: `main.tex` with the sections `geometry.tex`, `explicit.tex`,
   `nonorientable.tex` and `general.tex`, and the compiled `main.pdf`. Build it with
   `latexmk -pdf main.tex` in that folder.

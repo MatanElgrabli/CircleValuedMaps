@@ -1,0 +1,480 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage[textwidth=5.68in,textheight=9in,centering]{geometry}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Minimal connections and phase classes of circle-valued Sobolev maps on closed surfaces},
+  pdfkeywords={Sobolev maps, phase classes, dipoles, minimal connections, rectifiable currents, homology}
+}
+
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\Sn}{\mathfrak{S}_m}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[proposition]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\BV}{\mathrm{BV}}
+\newcommand{\rd}{\mathrm{d}}
+\newcommand{\ri}{\mathrm{i}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mass}{\mathbf{M}}
+\newcommand{\Ic}{\mathbf{I}}
+\newcommand{\vol}{\mathrm{vol}_g}
+\newcommand{\Rc}{\mathcal R}
+\newcommand{\Zforms}{\mathcal{Z}^1}
+\newcommand{\Aclass}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\Hone}{\mathcal{H}^1}
+\newcommand{\bbr}[1]{[\![#1]\!]}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Deg}{deg}
+
+\title[Minimal connections and phase classes on closed surfaces]{Minimal connections and phase classes\\ of circle-valued Sobolev maps on closed surfaces}
+
+\subjclass[2020]{Primary 49Q15, 46E35}
+\keywords{Circle-valued Sobolev maps, phase classes, dipoles, minimal connections, rectifiable currents, homology}
+
+\begin{document}
+
+\begin{abstract}
+Let $M$ be a closed Riemannian surface and $u\in W^{1,1}(M;\Sph^1)$. We
+study the least energy $\int_M|\rd w|$ among the maps $w=ue^{\ri\varphi}$
+obtained from $u$ by a real Sobolev phase $\varphi$. On an oriented
+surface, when the Jacobian of $u$ is a measure, this energy is $2\pi$
+times the minimal length of a connection joining the vortices and
+carrying the winding of $u$ around the handles. Allowing smooth
+circle-valued factors as well leaves an optimal matching of the vortices.
+We derive a lattice formula on flat tori, show that minimizing connections
+may need closed geodesics, give the analogous formulas on nonorientable
+surfaces, where the relaxed energy can exceed half its value on the
+orientation cover by an arbitrarily large factor, and extend both formulas
+to all $W^{1,1}$ maps by integer rectifiable currents. This answers Open
+Problem~31 of Brezis and Mironescu. This note is a condensed version of a
+longer paper with complete proofs and further examples.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+A map $u\in W^{1,1}(M;\Sph^1)$ on a closed surface need not have a real
+Sobolev phase $\varphi\in W^{1,1}(M;\R)$ with $u=e^{\ri\varphi}$. The map
+may have vortices, or it may wind around a handle. Brezis and Mironescu
+\cite[Open Problem~31, p.~429]{BrezisMironescu2021} ask for geometric
+formulas for two energies, $\Sigma(u)$ and $\Sigma'(u)$, that measure this
+obstruction. We give both in terms of the same family of curves; they
+differ by a constraint on the integrals of closed $1$-forms.
+
+\subsection*{The two energies}
+Let $(M,g)$ be a smooth, closed, connected Riemannian surface, oriented
+until Section~\ref{sec:nonorientable}, and write
+$\|\alpha\|_{L^1}=\int_M|\alpha|_g\dd\vol$. For $u=u_1+\ri u_2$ set
+$j(u)=u_1\rd u_2-u_2\rd u_1\in L^1(M;T^*M)$. Then $|\rd u|_g=|j(u)|_g$ and
+$j(uv)=j(u)+j(v)$, in particular $j(ue^{\ri\varphi})=j(u)+\rd\varphi$.
+Following \cite{BrezisMironescu2021,BMS2018}, put
+$\mathcal{E}(u)=\{ue^{\ri\varphi}:\varphi\in W^{1,1}(M;\R)\}$ and
+\begin{equation}\label{eq:energies}
+\Sigma(u)=\inf_{w\in\mathcal{E}(u)}\|\rd w\|_{L^1}
+=\dist_{L^1}\bigl(j(u),\{\rd\varphi\}\bigr),\qquad
+\Sigma'(u)=\inf_{v\in C^\infty(M;\Sph^1)}\Sigma(u\overline v).
+\end{equation}
+Let $\Zforms(M)$ be the smooth closed $1$-forms and
+$T_u(\omega)=\frac1{2\pi}\int_Mj(u)\wedge\omega$. Integration by parts
+gives $\int_M\rd\varphi\wedge\omega=0$ for $\omega\in\Zforms(M)$, so $T_u$ is
+constant on $\mathcal E(u)$ and
+\begin{equation}\label{eq:closed-bound}
+2\pi|T_u(\omega)|\le\Sigma(u)\,\|\omega\|_{L^\infty}
+\qquad(\omega\in\Zforms(M)).
+\end{equation}
+On $\T^2=\R^2/(2\pi\Z)^2$ the map $u=e^{\ri x}$ has no vortices, yet
+$\omega=\rd y$ gives $\Sigma(u)=4\pi^2=\|\rd u\|_{L^1}$, while
+$\Sigma'(u)=0$ by taking $v=u$. The vortices alone do not determine
+$\Sigma$; the winding recorded by $T_u$ is also needed.
+
+\subsection*{Vortices, connections and winding}
+The Jacobian $Ju=\frac12\rd j(u)$ acts on $f\in C^\infty(M)$ by
+$\langle Ju,f\rangle=\frac12\int_Mj(u)\wedge\rd f$. If $Ju$ is a Radon
+measure, a slicing argument shows that it is quantized: there are a finite
+set $A$ and nonzero integers $d_a$ (the degrees of $u$ on small circles)
+with
+\begin{equation}\label{eq:vortices}
+\frac{Ju}{\pi}=\sum_{a\in A}d_a\delta_a=\sum_{i=1}^m(\delta_{P_i}-\delta_{N_i}),
+\end{equation}
+where the positive and negative vortices are listed with multiplicity
+(compare \cite[Theorem~2.1]{BrezisMironescu2021} for maps continuous off a
+finite set). A \emph{connection} $\cC$ for $u$ consists of $m$ oriented
+Lipschitz paths from $N_{\sigma(i)}$ to $P_i$, $\sigma\in\Sn$, and finitely
+many oriented closed Lipschitz curves; $L(\cC)$ is its total length. It
+\emph{carries the winding of $u$}, written $\cC\sim u$, if
+\begin{equation}\label{eq:winding}
+\int_{\cC}\omega=T_u(\omega)\qquad(\omega\in\Zforms(M)).
+\end{equation}
+For exact $\omega=\rd f$ both sides equal $\sum_ad_af(a)$, so
+\eqref{eq:winding} amounts to $2g$ scalar conditions on a surface of genus
+$g$: it prescribes the homology class of $\cC-\cC_0$ for any fixed
+reference connection $\cC_0$.
+
+\begin{theorem}[Minimal connections]\label{thm:surface}
+If $Ju$ is a measure, then
+\begin{equation}\label{eq:main}
+\frac{\Sigma(u)}{2\pi}=\min_{\cC\sim u} L(\cC),\qquad
+\frac{\Sigma'(u)}{2\pi}=\min_{\cC} L(\cC)
+=\min_{\sigma\in\Sn}\sum_{i=1}^m\dist_g(N_{\sigma(i)},P_i).
+\end{equation}
+Both minima are attained by geodesic arcs and closed geodesics.
+\end{theorem}
+
+The factor $2\pi$ is the length of the target circle. By the coarea
+formula the energy of a map is the integral of the lengths of its level
+sets, each of which is a connection carrying the winding; conversely, a
+full turn of the phase can be concentrated near any curve at a cost close
+to $2\pi$ per unit length. Under the winding constraint an arc of a
+minimizer need not be a shortest path.
+
+\begin{example}\label{ex:torus}
+On $\T^2=\R^2/(2\pi\Z)^2$ let $u$ have one pair with $P=N+(a,0)$,
+$0<a<\pi$, and $(T_u(\rd x),T_u(\rd y))=(a,2\pi)$. The displacements of the
+lifts of the curves of any $\cC\sim u$ sum to $(a,2\pi)$, so
+$\Sigma(u)=2\pi\sqrt{a^2+4\pi^2}<2\pi a+4\pi^2$, attained by a single
+winding arc, while $\Sigma'(u)=2\pi a$ (Figure~\ref{fig:cut}).
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{figures/torus-cuts.pdf}
+\caption{Two arguments $\theta$ of the map of Example~\ref{ex:torus},
+with $a=\pi/2$; arrows give the values of $u$ and shading gives $\theta$.
+Crossing a red cut from right to left adds $2\pi$ to $\theta$. Both cuts
+carry the winding of $u$; the left one is minimal.}
+\label{fig:cut}
+\end{figure}
+
+\subsection*{Further results}
+On flat tori $\Sigma$ becomes a matching problem with lattice
+translations (Theorem~\ref{thm:torus}), and closed curves are never needed
+when $m\ge1$. In negative curvature they are: on a hyperbolic surface of
+genus two there is a map with one vortex pair whose minimizing connections
+all contain a closed geodesic (Example~\ref{ex:genus2}). On nonorientable
+surfaces both energies are given by paired connections on the orientation
+cover (Theorem~\ref{thm:nonorientable}); the first is half the energy of
+the lift, the second can be much larger (Example~\ref{ex:gap}). For
+general $u$ the Jacobian need not be a measure, and both energies are
+minimal masses of integer rectifiable currents (Theorem~\ref{thm:mass}).
+
+\subsection*{Related work}
+Minimal connections and dipoles go back to Brezis, Coron and Lieb
+\cite{BCL1986}; see also \cite{ABL1988,BBM2004,Ignat2005}. For a simply
+connected boundary in $\R^3$, Brezis, Mironescu and Ponce
+\cite[Theorem~2]{BMP2005} showed that $\Sigma$ is $2\pi$ times the length
+of a minimal connection. The classes $\mathcal E(u)$ were introduced in
+\cite{BMS2018}; attainment in planar domains is studied in \cite{BM2018},
+and torus-valued maps in \cite{CanevariLe2026}. On simply connected
+domains the Jacobian determines $\mathcal E(u)$ and $\Sigma=\Sigma'$. Here
+the topology of the domain enters: the winding prescribes the homology
+class of the connection, which can change the optimal pairing, produce
+arcs that are not shortest paths, and force closed geodesics.
+
+\section{Proof of Theorem~\ref{thm:surface}}\label{sec:proof}
+
+\subsection{Phase classes}
+\begin{lemma}\label{lem:class}
+For $u,w\in W^{1,1}(M;\Sph^1)$: (i) $w\in\mathcal E(u)$ if and only if
+$T_w=T_u$ on $\Zforms(M)$; (ii) $Jw=Ju$ if and only if
+$w\in\mathcal E(u\overline v)$ for some $v\in C^\infty(M;\Sph^1)$. Hence
+$\Sigma'(u)=\inf\{\|\rd w\|_{L^1}:Jw=Ju\}$.
+\end{lemma}
+
+\begin{proof}[Sketch]
+If $Jw=Ju$, then $q=w\overline u$ has $j(q)$ weakly closed. On small discs
+mollification gives $q=e^{\ri\psi}$ with $\psi\in W^{1,1}$, and removing
+these local phases with cutoffs over a finite cover writes
+$q=\overline ve^{\ri\varphi}$ with $v$ smooth. If moreover $T_w=T_u$, then
+the smooth closed form $j(v)$ pairs to zero with every closed form, so it is
+exact by Poincar\'e duality \cite{BottTu1982}, and $v$ has a smooth phase.
+The converse implications follow from integration by parts.
+\end{proof}
+
+Similar local arguments show that near each vortex
+$u=(z/|z|)^{d_a}e^{\ri\psi}$ with $\psi\in W^{1,1}$, and that the maps in
+$\mathcal E(u)$ that are smooth off $A$ and equal to $c_a(z/|z|)^{d_a}$ near
+each $a$ are dense in $\mathcal E(u)$.
+
+\subsection{Lower bound: levels}
+Let $w$ be such a standard map. For a regular value $e^{\ri\alpha}$ of $w$
+on $M\setminus A$, the level set, oriented so that $(\nabla\theta,t)$ is
+positive where $w=e^{\ri\theta}$, and completed by the $|d_a|$ radii at each
+vortex, is a connection $\cC_\alpha$. Stokes' theorem on the preimage of an
+arc of the circle shows that $\int_{\cC_\alpha}\omega$ does not depend on
+$\alpha$, and since $j(w)\wedge\omega=|\rd w|_g\,\omega(t)\vol$, the coarea
+formula \cite[3.2.12]{Federer1969} gives
+\[
+2\pi T_u(\omega)=\int_Mj(w)\wedge\omega=\int_0^{2\pi}\!\int_{\cC_\beta}\omega\dd\beta,
+\qquad
+\int_M|\rd w|_g\dd\vol=\int_0^{2\pi}L(\cC_\alpha)\dd\alpha .
+\]
+Thus every $\cC_\alpha\sim u$, and $\|\rd w\|_{L^1}\ge2\pi\inf_{\cC\sim u}L(\cC)$.
+By density, $\Sigma(u)\ge2\pi\inf_{\cC\sim u}L(\cC)$; by
+Lemma~\ref{lem:class}(ii) the same argument gives the relaxed lower bound.
+
+\subsection{Upper bound: dipoles}
+In the plane, let $h(x)=\eps(1-|x|)$ and let
+$v_\eps=\exp\bigl(\ri\pi(1-y/h(x))\bigr)$ in the lozenge $|x|<1$,
+$|y|<h(x)$, and $v_\eps=1$ outside. It has degrees $-1$ at $(-1,0)$ and
+$+1$ at $(1,0)$, and $\int|\partial_yv_\eps|=4\pi$,
+$\int|\partial_xv_\eps|=2\pi\eps$, so after rescaling to a segment of
+length $\ell$ its energy is at most $(2\pi+\pi\eps)\ell$
+(cf.~\cite[Proposition~2.1]{BrezisMironescu2021}). Placed in normal
+coordinates along a short minimizing geodesic $\lambda$ from $N$ to $P$,
+it gives $v$ with $Jv=\pi(\delta_P-\delta_N)$,
+$T_v(\omega)=\int_\lambda\omega$ for closed $\omega$ (which are exact near
+$\lambda$), and $\|\rd v\|_{L^1}\le(1+Cr^2)(2\pi+\pi\eps)\ell$ for
+$\ell<r<r_0$.
+
+Given any finite family $\cC$ of oriented Lipschitz curves, subdivide it
+into pieces shorter than $r$, replace each piece by the minimizing geodesic
+with the same endpoints (this preserves integrals of closed forms), and
+multiply the corresponding dipoles $v_j$. Since $j(\prod v_j)=\sum j(v_j)$,
+even for overlapping lozenges, the product $w$ satisfies
+$T_w(\omega)=\int_{\cC}\omega$ and $\|\rd w\|_{L^1}\le2\pi L(\cC)+\eta$ for
+any prescribed $\eta>0$. If $\cC$ is a connection, $Jw=Ju$; if
+$\cC\sim u$, then $w\in\mathcal E(u)$ by Lemma~\ref{lem:class}. This gives
+both upper bounds, and \eqref{eq:main} holds with infima. In the relaxed
+problem loops can be discarded and arcs replaced by minimizing geodesics.
+
+\subsection{Existence}
+Take a minimizing sequence $\cC_n\sim u$. Loops on which every closed form
+integrates to zero can be discarded; every other loop has length at least
+$2r_0$, since a shorter loop lies in a ball where closed forms are exact.
+So the number of loops is bounded, and after passing to a subsequence the
+permutation and the number of loops are fixed. By Arzel\`a--Ascoli the
+curves converge uniformly; nearby curves are joined by short geodesic
+homotopies, so the limit still carries the winding of $u$, and length is
+lower semicontinuous. Replacing short subarcs by geodesics shows that a
+minimizer consists of geodesic arcs and closed geodesics. \qed
+
+\section{Flat tori and a surface of genus two}\label{sec:explicit}
+
+Let $\T^2=\R^2/\Lambda$ be a flat torus. The integrals of $\rd x,\rd y$
+along a curve form its displacement, so $\cC\sim u$ if and only if the
+displacements of the curves of $\cC$ sum to
+$b=(T_u(\rd x),T_u(\rd y))$. Fix lifts $p_i,n_i\in\R^2$ of $P_i,N_i$ and put
+$\mu_u=b-\sum_i(p_i-n_i)\in\Lambda$. Averaging $j(u)$ gives the flux bound
+$\Sigma(u)\ge2\pi|b|$.
+
+\begin{theorem}[Flat tori]\label{thm:torus}
+If $Ju$ is a measure and $m\ge1$, then
+\[
+\frac{\Sigma(u)}{2\pi}
+=\min_{\substack{\sigma\in\Sn,\ \mu_i\in\Lambda\\ \sum_{i}\mu_i=\mu_u}}
+\sum_{i=1}^m|p_i-n_{\sigma(i)}+\mu_i|,
+\]
+and omitting the constraint gives $\Sigma'(u)/(2\pi)$. If $m=0$, then
+$\Sigma(u)=2\pi|b|$ and $\Sigma'(u)=0$.
+\end{theorem}
+
+\begin{proof}
+The arc of $\cC$ from $N_{\sigma(i)}$ lifts to a path from $n_{\sigma(i)}$ to
+$p_i+\mu_i$ with $\mu_i\in\Lambda$, and its loops have total displacement
+$\nu\in\Lambda$; then $\cC\sim u$ if and only if $\sum_i\mu_i+\nu=\mu_u$.
+Since a curve is at least as long as its displacement,
+$L(\cC)\ge\sum_i|p_i-n_{\sigma(i)}+\mu_i|+|\nu|$, and the triangle inequality
+absorbs $\nu$ into $\mu_1$. Straight segments attain the bound. Apply
+Theorem~\ref{thm:surface}.
+\end{proof}
+
+The winding can change the optimal pairing. With vortices at the corners
+of a $\frac{4\pi}5\times\pi$ rectangle on $\R^2/(2\pi\Z)^2$, equal signs at
+opposite corners, one has $\Sigma'(u)=16\pi^2/5$ by the horizontal
+matching; if $\mu_u=(0,2\pi)$, the two vertical arcs attain the flux bound,
+and $\Sigma(u)=4\pi^2$. For $m=1$ the infimum defining $\Sigma(u)$ is not
+attained by any map, although the minimal connection exists.
+
+On a general surface the universal cover $X$ and deck group $G$ replace
+$\R^2$ and $\Lambda$, and $\Sigma(u)/(2\pi)$ is the minimum of
+$\sum_id_X(\tilde n_{\sigma(i)},g_i\tilde p_i)+\sum_r\ell(h_r)$ over
+$g_i,h_r\in G$ whose homology classes sum to the class prescribed by $u$,
+where $\ell$ is the translation length. On a flat torus one arc can always
+absorb the loops; in negative curvature it cannot.
+
+\begin{example}[A closed component is necessary]\label{ex:genus2}
+Let $M$ be the genus-two surface obtained from the regular hyperbolic
+octagon $O$ with angles $\pi/4$, centred at $0$ in the Poincar\'e disc, by
+the side pairings $s_1,\dots,s_4$, and let $u$ have one vortex pair with
+lifts $\mp1/12$ and the class $h_u=[s_1]$ relative to the segment joining
+them, of length $\delta=2\log(13/11)\approx0.334$. The inradius $\rho$ of
+$O$ satisfies $\cosh\rho=1+\sqrt2$, and $s_1$ has trace $\sqrt2\cosh\rho$,
+so $\cosh(\ell(s_1)/2)=\cosh\rho/\sqrt2$ and $\ell(s_1)\approx2.257$. An arc
+whose lift ends in a different copy of $O$ has length at least
+$2\rho-\delta\approx2.723$, whereas the segment plus one period of the axis
+of $s_1$ has length $\delta+\ell(s_1)\approx2.591$. Hence every minimizing
+connection for $\Sigma(u)$ contains a closed geodesic.
+\end{example}
+
+\section{Nonorientable surfaces}\label{sec:nonorientable}
+
+Let $M$ be nonorientable, $\varpi:\widetilde M\to M$ its orientation
+cover with deck involution $\tau$, an orientation-reversing isometry, and
+$\widetilde u=u\circ\varpi$. Averaging a real phase with its deck
+transform and using convexity gives
+$\Sigma_M(u)=\frac12\Sigma_{\widetilde M}(\widetilde u)$. This fails for
+$\Sigma'$: the average of two circle-valued maps is not circle-valued. The
+\emph{partner} of a curve $\gamma$ is $\gamma^*(t)=\tau(\gamma(1-t))$, and a
+connection on $\widetilde M$ is \emph{paired} if its curves can be grouped
+into pairs $\{\gamma,\gamma^*\}$.
+
+\begin{theorem}[Nonorientable surfaces]\label{thm:nonorientable}
+If $J\widetilde u$ is a measure, then
+\[
+\Sigma_M(u)=\pi\min_{\substack{\cC\ \mathrm{paired}\\\cC\sim\widetilde u}}
+L(\cC),\qquad
+\Sigma'_M(u)=\pi\min_{\cC\ \mathrm{paired}}L(\cC),
+\]
+over connections for $\widetilde u$ on $\widetilde M$. Equivalently, if
+$q_1,\dots,q_{2k}$ are the negative vortex copies on $\widetilde M$, then
+$\Sigma'_M(u)=2\pi\min_{\mathcal P}\sum_{\{i,j\}\in\mathcal P}
+d_{\widetilde M}(q_i,\tau q_j)$ over partitions $\mathcal P$ into pairs.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Regular levels of a lifted standard map are paired: $\tau$ preserves each
+level and reverses its orientation, so it cannot preserve a component,
+which would give a fixed point. This gives the lower bounds, since lifting
+doubles the energy. Conversely, glue dipoles along one curve of each pair
+to get $w$, and set $W=w\,(w\circ\tau)$; it is $\tau$-invariant, descends
+to $M$ with energy at most $\pi L(\cC)+\eps$, and $T_W=\int_{\cC}$ on closed
+forms. Lemma~\ref{lem:class} places it in the right class. Existence
+follows as in Section~\ref{sec:proof}, shortening a subarc and its partner
+together.
+\end{proof}
+
+\begin{example}[A strict gap]\label{ex:gap}
+Let $\T^2_\eps=(\R/2\eps\Z)\times(\R/2\pi\Z)$, $\tau(x,y)=(x+\eps,-y)$ and
+$M_\eps=\T^2_\eps/\tau$, $0<\eps<\pi/2$. Take $\widetilde u$ with simple
+negative vortices $(0,0)$, $(0,\pi)$ and positive vortices at their images
+under $\tau$. The shortest matching on the cover uses the two horizontal
+arcs of length $\eps$, but each of them would have to be paired with its own
+reversed image, using a simple vortex twice. The pairing condition forces
+the diagonals of Figure~\ref{fig:gap}, and
+\[
+\Sigma'_{M_\eps}(u)=2\pi\sqrt{\pi^2+\eps^2}
+>2\pi\eps=\tfrac12\Sigma'_{\T^2_\eps}(\widetilde u).
+\]
+The ratio $\sqrt{1+\pi^2/\eps^2}$ is unbounded as $\eps\to0$.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.5\linewidth]{figures/gap.pdf}
+\caption{The orientation cover of the thin Klein bottle, $\eps=\pi/3$.
+The shortest matching (a) fails the pairing condition; (b) shows the
+paired minimizer, with total length upstairs.}
+\label{fig:gap}
+\end{figure}
+
+\section{General Sobolev maps}\label{sec:general}
+
+The Jacobian of a $W^{1,1}$ map need not be a measure: an infinite product
+of dipoles in shrinking discs, with summable lengths $\ell_k$, converges in
+$W^{1,1}$ and has infinitely many vortices. Currents allow such
+connections. Let $\widehat M$ be $M$ if $M$ is oriented ($s=1$) and the
+orientation cover otherwise ($s=2$), with $\widehat u$ the lift. Then
+$T_{\widehat u}(\omega)=\frac1{2\pi}\int j(\widehat u)\wedge\omega$ is a
+$1$-current with $\partial T_{\widehat u}=J\widehat u/\pi$, anti-invariant
+under $\tau$ if $s=2$. Let $\Rc_1(\widehat M)$ be the integer rectifiable
+$1$-currents of finite mass $\Mass$, and set
+\[
+\begin{aligned}
+\Aclass'(u)&=\{T\in\Rc_1(\widehat M):\partial T=J\widehat u/\pi,\
+\tau_\#T=-T\text{ if }s=2\},\\
+\Aclass(u)&=\{T\in\Aclass'(u):T=T_{\widehat u}\text{ on }\Zforms(\widehat M)\}.
+\end{aligned}
+\]
+
+\begin{theorem}[General Sobolev maps]\label{thm:mass}
+For every $u\in W^{1,1}(M;\Sph^1)$,
+\[
+\Sigma(u)=\frac{2\pi}{s}\min_{T\in\Aclass(u)}\Mass(T),\qquad
+\Sigma'(u)=\frac{2\pi}{s}\min_{T\in\Aclass'(u)}\Mass(T),
+\]
+and there is $v\in C^\infty(M;\Sph^1)$ with $\Sigma(u\overline v)=\Sigma'(u)$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+When $J\widehat u$ is a measure the competitors are integral currents. They
+decompose into finitely many Lipschitz arcs and loops
+\cite[4.2.25]{Federer1969}, \cite{BonicattoDelNinPasqualetto2022}; for
+$s=2$ one first cuts $T=S-\tau_\#S$ with $S$ integral by slicing. This
+reduces to Theorems~\ref{thm:surface} and~\ref{thm:nonorientable}. In
+general, approximate $u$ by maps $u_n$ with finitely many vortices
+\cite[Theorem~10.3$'$]{BrezisMironescu2021} and
+$\sum_n\|j(u_{n+1})-j(u_n)\|_{L^1}<\infty$. Minimal connection currents
+$C_n$ for $u_{n+1}\overline{u_n}$ have summable masses, and
+$R_n=\sum_{k\ge n}C_k$ translates the classes of $u_n$ onto those of $u$
+with $\Mass(R_n)\to0$. Minimizers exist by Federer--Fleming compactness
+applied to the differences $T_i-T_0$, which are integral cycles. Finally,
+gluing dipoles along a decomposition of $T_0-T_*$, where $T_*$ minimizes
+in $\Aclass'(u)$, produces the smooth factor $v$.
+\end{proof}
+
+\section*{Acknowledgments}
+The original proof, for oriented surfaces, comes from a second-year
+undergraduate research project.
+
+\section*{Use of AI tools}
+AI tools were used to edit and revise the manuscript, including this
+condensed version. They were also used to generalize the proof to
+nonorientable surfaces (Section~\ref{sec:nonorientable}) and to find the
+proof for general Sobolev maps (Section~\ref{sec:general}).
+
+\begin{thebibliography}{99}
+\small
+\bibitem{ABL1988} F.~J.~Almgren, W.~Browder and E.~H.~Lieb, \emph{Co-area, liquid crystals, and minimal surfaces}, in Partial Differential Equations (Tianjin, 1986), Lecture Notes in Mathematics 1306, Springer, 1988, pp.~1--22.
+
+
+
+\bibitem{BonicattoDelNinPasqualetto2022} P.~Bonicatto, G.~Del Nin and E.~Pasqualetto, \emph{Decomposition of integral metric currents}, J. Funct. Anal. 282 (2022), 109378.
+
+\bibitem{BottTu1982} R.~Bott and L.~W.~Tu, \emph{Differential Forms in Algebraic Topology}, Graduate Texts in Mathematics 82, Springer, 1982.
+
+\bibitem{BBM2004} J.~Bourgain, H.~Brezis and P.~Mironescu, \emph{$H^{1/2}$ maps with values into the circle: minimal connections, lifting, and the Ginzburg--Landau equation}, Publ. Math. Inst. Hautes \'Etudes Sci. 99 (2004), 1--115.
+
+\bibitem{BCL1986} H.~Brezis, J.-M.~Coron and E.~H.~Lieb, \emph{Harmonic maps with defects}, Comm. Math. Phys. 107 (1986), 649--705.
+
+\bibitem{BM2018} H.~Brezis and P.~Mironescu, \emph{Minimizers of the $W^{1,1}$-energy of $\Sph^1$-valued maps with prescribed singularities. Do they exist?}, Nonlinear Anal. 177 (2018), 105--134.
+
+\bibitem{BrezisMironescu2021} H.~Brezis and P.~Mironescu, \emph{Sobolev Maps to the Circle: From the Perspective of Analysis, Geometry, and Topology}, Progress in Nonlinear Differential Equations and their Applications 96, Birkh\"auser, 2021.
+
+\bibitem{BMP2005} H.~Brezis, P.~Mironescu and A.~C.~Ponce, \emph{$W^{1,1}$-maps with values into $\Sph^1$}, in Geometric Analysis of PDE and Several Complex Variables, Contemporary Mathematics 368, American Mathematical Society, 2005, pp.~69--100.
+
+\bibitem{BMS2018} H.~Brezis, P.~Mironescu and I.~Shafrir, \emph{Distances between classes in $W^{1,1}(\Omega;\Sph^1)$}, Calc. Var. Partial Differential Equations 57 (2018), Art.~14.
+
+\bibitem{CanevariLe2026} G.~Canevari and V.~P.~C.~Le, \emph{Energy-minimizing torus-valued maps with prescribed singularities, Plateau's problem, and BV-lifting}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) 27 (2026), 255--304.
+
+
+\bibitem{Federer1969} H.~Federer, \emph{Geometric Measure Theory}, Grundlehren Math. Wiss. 153, Springer, 1969.
+
+
+\bibitem{Ignat2005} R.~Ignat, \emph{The space $\BV(\Sph^2,\Sph^1)$: minimal connection and optimal lifting}, Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire 22 (2005), 283--302.
+
+
+\end{thebibliography}
+\end{document}

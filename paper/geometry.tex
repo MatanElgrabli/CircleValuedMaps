@@ -1,0 +1,443 @@
+\section{Jacobians, Sobolev phases and standard vortices}\label{sec:standard}
+
+We first reduce the study of $\Sigma$ to maps that are smooth away from the
+vortices and have a prescribed shape near each of them.
+
+\begin{lemma}[Quantization]\label{lem:quantization}
+If $Ju$ is a Radon measure, then it has the form \eqref{eq:vortices}.
+\end{lemma}
+
+\begin{proof}
+Write $\mu=Ju$. We claim that $\mu(B_R(b))\in\pi\Z$ for every Euclidean
+ball $B_R(b)$ whose closure lies in an oriented chart. Let $\eta$ be smooth
+with compact support in $(0,R)$. The function
+$f=\int_0^R\eta(t)\mathbf 1_{B_t(b)}\dd t$ is radial about $b$ with radial
+derivative $-\eta$, hence smooth on $M$. Fubini's theorem and polar
+coordinates about $b$ give
+\[
+\int_0^R\eta(t)\,\mu(B_t(b))\dd t=\int_M f\dd\mu
+=\frac12\int_M j(u)\wedge\rd f
+=\frac12\int_0^R\eta(t)\Bigl(\int_{\partial B_t(b)}j(u)\Bigr)\dd t .
+\]
+Since $\eta$ is arbitrary, $\mu(B_r(b))=\frac12\int_{\partial B_r(b)}j(u)$
+for almost every $r<R$. Slicing shows that $u$ is absolutely continuous on
+$\partial B_r(b)$ for almost every $r$. It then equals $e^{\ri\varphi}$ with
+$\varphi$ absolutely continuous on $[0,2\pi]$ and $\rd\varphi=j(u)$ along the
+circle, so $\int_{\partial B_r(b)}j(u)=\varphi(2\pi)-\varphi(0)$ is $2\pi$
+times the degree of $u$ on the circle. Thus $\mu(B_r(b))\in\pi\Z$ for almost
+every $r<R$. Letting $r\uparrow R$ proves the claim, because a finite signed
+measure is continuous along increasing unions.
+
+\emph{Atoms.} Letting $R\downarrow0$ in the claim gives
+$\mu(\{b\})\in\pi\Z$ for every $b$. Since $|\mu|(M)<\infty$, the set $A$ of
+atoms is finite, and the numbers $d_a=\mu(\{a\})/\pi$ are nonzero integers.
+
+\emph{No other mass.} A point outside $A$ is not an atom, so it is the
+centre of a ball $U$ as above with $|\mu|(U)<\pi$. Every ball
+$B_r(b)\subset U$ then has $|\mu(B_r(b))|<\pi$, so $\mu(B_r(b))=0$ by the
+claim. Let $\psi$ be continuous with compact support in $U$, extended by
+zero. If $r$ is less
+than the distance from the support of $\psi$ to $\partial U$, Fubini's
+theorem gives
+\[
+\int_U\Bigl(\frac1{\pi r^2}\int_{B_r(x)}\psi(b)\dd b\Bigr)\dd\mu(x)
+=\frac1{\pi r^2}\int_U\psi(b)\,\mu(B_r(b))\dd b=0 .
+\]
+As $r\to0$ the inner averages converge to $\psi(x)$ uniformly in $x$,
+so $\int_U\psi\dd\mu=0$. Thus $\mu$ vanishes on $U$, hence on $M\setminus A$,
+which is \eqref{eq:vortices}.
+\end{proof}
+
+Thus the assumption that $Ju$ is a measure already implies that $u$ has
+finitely many vortices, counted with integer multiplicity. Compare
+\cite[Theorem~5]{BMP2005} on simply connected surfaces.
+
+\begin{lemma}[Local phases]\label{lem:local}
+If $Ju=\pi d\delta_a$ in a coordinate disc centred at $a$, with $d\in\Z$,
+then in a smaller disc with oriented coordinate $z$ one has
+\[
+u(z)=(z/|z|)^d e^{\ri\psi(z)},\qquad \psi\in W^{1,1}.
+\]
+\end{lemma}
+
+\begin{proof}
+The standard vortex $p_d(z)=(z/|z|)^d$ has $j(p_d)=d\,\rd\arg z$
+and $Jp_d=\pi d\delta_a$, by integration around small circles. Hence
+$j(u\overline{p_d})=j(u)-j(p_d)$ is a weakly closed $L^1$ form on the
+full disc. On a smaller disc, mollifying this form gives smooth closed
+forms that converge to it in $L^1$. Each of them is the differential of
+a smooth function with mean zero, and these functions converge in
+$W^{1,1}$ by Poincar\'e's inequality. Their limit $\psi$ satisfies
+$\rd\psi=j(u\overline{p_d})$. Therefore
+$j(u\overline{p_d}e^{-\ri\psi})=0$, so $u\overline{p_d}e^{-\ri\psi}$ has
+zero differential and is constant. Adding a constant to $\psi$ gives
+$u=p_de^{\ri\psi}$.
+\end{proof}
+
+Thus the singular part of $u$ near a vortex is the standard vortex alone,
+and the remaining factor has a real Sobolev phase.
+
+The next lemma is the analytic basis of the geometric formulas. A class
+$\mathcal E(u)$ is determined by the functional $T_u$ on closed forms, and
+two maps with the same Jacobian differ by a smooth factor and a Sobolev
+phase.
+
+\begin{lemma}[Phase classes]\label{lem:class}
+For arbitrary $u,w\in W^{1,1}(M;\Sph^1)$, we have
+\begin{enumerate}
+\item[(i)] $w\in\mathcal E(u)$ if and only if $T_w=T_u$ on closed forms,
+\item[(ii)] $Jw=Ju$ if and only if $w\in\mathcal E(u\overline v)$ for
+some $v\in C^\infty(M;\Sph^1)$.
+\end{enumerate}
+In particular,
+\begin{equation}\label{eq:fixed-jacobian}
+\Sigma'(u)=\inf\{\|\rd w\|_{L^1}:w\in W^{1,1}(M;\Sph^1),\ Jw=Ju\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Real Sobolev phases add exact forms to $j(u)$, which leaves its pairings
+with closed forms unchanged by integration by parts. Smooth circle-valued
+factors add closed forms, preserving $Ju$.
+
+Conversely, if $Jw=Ju$, then $q=w\overline u$ has zero Jacobian.
+On a disc where $q=e^{\ri\psi}$ by Lemma~\ref{lem:local}, replace $q$ by
+$qe^{-\ri\chi\psi}$, with $\chi$ smooth, supported in the disc and equal
+to one on a smaller disc. This makes the map constant on the smaller disc.
+It also preserves smoothness wherever it already held: on an open set
+where $q$ is smooth, $\rd\psi=j(q)$ is smooth, so $\psi$ is smooth there.
+Repeat with the resulting map over a finite cover by such smaller
+discs. We obtain $q=\overline v e^{\ri\varphi}$ with $v$ smooth and
+$\varphi\in W^{1,1}(M;\R)$, proving (ii) and \eqref{eq:fixed-jacobian}
+(cf.~\cite[Proposition~14.2 and Section~14.6.2]{BrezisMironescu2021}).
+This argument also works on a nonorientable surface, with equality of
+Jacobians understood in local charts.
+
+If $T_w=T_u$ on closed forms, testing exact forms gives $Jw=Ju$.
+In the preceding factorization, the smooth closed form $j(v)$ then pairs
+to zero with every closed form. On a closed oriented surface the pairing
+$([\alpha],[\omega])\mapsto\int_M\alpha\wedge\omega$ on
+$H^1_{\mathrm{dR}}(M)$ is nondegenerate by Poincar\'e duality
+\cite[Section~5]{BottTu1982}, so $j(v)=\rd f$ for some smooth $f$. Hence
+$ve^{-\ri f}$ is constant, proving (i).
+\end{proof}
+
+For the rest of this section and Sections~\ref{sec:proof}--\ref{sec:cover},
+assume $Ju$ is a measure. Fix oriented coordinates $z$
+centred at each $a\in A$. Let $\mathcal E_*(u)$ consist of maps
+$w\in\mathcal E(u)$ smooth on $M\setminus A$ and equal near each $a$ to
+$c_a(z/|z|)^{d_a}$ for some $c_a\in\Sph^1$.
+
+\begin{lemma}[Reduction to standard vortices]\label{lem:density}
+$\mathcal E_*(u)$ is dense in $\mathcal E(u)$ in $W^{1,1}$.
+\end{lemma}
+
+\begin{proof}
+In disjoint discs around the vortices take the phases $\psi_a$ from
+Lemma~\ref{lem:local} and cutoffs $\chi_a$ equal to one near $a$.
+Then $u\exp(-\ri\sum_a\chi_a\psi_a)$ has the standard profile at each
+vortex. Smooth the map on the remaining compact region by the successive
+local phase removals in Lemma~\ref{lem:class}, using discs disjoint from
+$A$. This gives $u_*\in\mathcal E_*(u)$.
+
+Write any $w\in\mathcal E(u)$ as $u_*e^{\ri\varphi}$. Choose smooth
+$\varphi_n$ vanishing near $A$ and converging to $\varphi$ in $W^{1,1}$
+and almost everywhere. Indeed, by density we may first take $\varphi$
+smooth. Let $\chi_r$ be a cutoff supported in the coordinate discs of
+radius $2r$ about the points of $A$ and equal to one on the discs of
+radius $r$, with $|\rd\chi_r|\le C/r$. Since these discs have area
+$O(r^2)$,
+\[
+\|\chi_r\varphi\|_{W^{1,1}}\le C_\varphi\,(r^2+r),
+\]
+so $(1-\chi_r)\varphi\to\varphi$ in $W^{1,1}$ as $r\to0$.
+Then $u_*e^{\ri\varphi_n}\to w$ in $W^{1,1}$ by the product rule and
+dominated convergence.
+\end{proof}
+
+\section{Minimal connections by coarea and dipoles}\label{sec:proof}
+
+The proof of Theorem~\ref{thm:surface} has three steps. First, the coarea
+formula converts a map into a family of connections carrying its winding
+and gives the lower bound. Second, dipoles concentrate the phase variation
+along any prescribed connection and give the upper bound. Finally,
+compactness of curves yields a minimizing geodesic connection.
+
+\subsection{From maps to connections}
+A regular level of a standard vortex consists of $|d_a|$ radii. Indeed,
+writing $c_a=e^{\ri\beta_a}$, the level $e^{\ri\alpha}$ is given by
+$d_a\arg z=\alpha-\beta_a\bmod 2\pi$. Following
+these radii across the surface gives the arcs in a connection. Closed
+components of the level must also be counted to recover the winding.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/levels.pdf}
+\caption{One level of $w=e^{3\ri\lambda}$ on the unit sphere, where
+$\lambda$ is longitude. The three meridians of $w^{-1}(-\ri)$ leave
+the south pole and enter the north pole. The dashed meridian lies
+on the far side. The discs show the same level in oriented coordinates
+at the two poles. The sphere is oriented by its outward normal. Seen from
+outside, longitude increases counterclockwise at the north pole and
+clockwise at the south pole, so $w$ has degree $3$ at the north pole and
+$-3$ at the south pole.}
+\label{fig:levels}
+\end{figure}
+
+\begin{lemma}[Regular levels]\label{lem:levels}
+Let $w\in\mathcal E_*(u)$. For each regular value $e^{\ri\alpha}$ of
+$w|_{M\setminus A}$, the oriented level set completed at the vortices is
+a connection $\cC_\alpha$ for $u$, and it carries the winding of $u$:
+\begin{equation}\label{eq:level-winding}
+\int_{\cC_\alpha}\omega=T_u(\omega)
+\qquad(\omega\in\Zforms(M)).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:coarea}
+\int_M|\rd w|_g\dd\vol=\int_0^{2\pi} L(\cC_\alpha)\dd\alpha .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Orient the level by the unit tangent $t$ for which $(\nabla\theta,t)$
+is a positively oriented frame, where $w=e^{\ri\theta}$ locally. For the
+standard profile, $t$ points towards $a$ if $d_a>0$ and away from $a$ if
+$d_a<0$. After excising small coordinate discs, the level is a compact
+smooth one-manifold meeting the boundary transversely. Reattaching the
+radii gives finitely many arcs from negative to positive vortices and
+finitely many loops. A vortex with $|d_a|>1$ is an endpoint of $|d_a|$
+arcs, one for each radius, so this is a connection for $u$.
+
+The coarea formula is used twice. Applied to local phases on
+$M\setminus A$, together with Sard's theorem, it expresses the energy as
+the integral of the lengths of the levels, which is \eqref{eq:coarea}
+\cite[3.2.12]{Federer1969}. Applied with a weight, it also computes the
+winding of the levels, as follows.
+
+For a closed form $\omega$ and two distinct regular values, apply Stokes'
+theorem to the preimage of the circular arc between them, outside the discs
+of radius $r$. The two levels occur with opposite boundary signs, and the
+integrals on the small circles and on the radii inside them are $O(r)$.
+Thus $\int_{\cC_\alpha}\omega$ is independent of the regular value. Since
+$j(w)\wedge\omega=|\rd w|_g\,\omega(t)\vol$ off the critical set,
+coarea with weight $\omega(t)$ gives
+\[
+2\pi T_u(\omega)=\int_M j(w)\wedge\omega
+=\int_0^{2\pi}\left(\int_{\cC_\beta}\omega\right)\dd\beta
+=2\pi\int_{\cC_\alpha}\omega ,
+\]
+where the first equality follows from Lemma~\ref{lem:class}(i). This is
+\eqref{eq:level-winding}.
+\end{proof}
+
+By Lemma~\ref{lem:levels}, connections $\cC\sim u$ exist, and by
+\eqref{eq:coarea} the energy of every $w\in\mathcal E_*(u)$ is $2\pi$ times
+an average of their lengths. Lemma~\ref{lem:density} therefore gives
+\begin{equation}\label{eq:lower-bound}
+\Sigma(u)\ge 2\pi\inf_{\cC\sim u} L(\cC) .
+\end{equation}
+For every $w$ with $Jw=Ju$, the same argument gives
+$\|\rd w\|_{L^1}\ge 2\pi\inf_{\cC} L(\cC)$ over all connections for $u$.
+This proves the relaxed lower bound by \eqref{eq:fixed-jacobian}.
+
+Both bounds are sharp for the map in Figure~\ref{fig:levels}.
+Every level consists of three semicircles joining antipodal points.
+Each has length $\pi$, the distance between the poles. Thus
+\eqref{eq:coarea} gives
+$\Sigma(w)=\Sigma'(w)=\int_{\Sph^2}|\rd w|_g\dd\vol=2\pi\cdot3\pi$.
+Here the map $w$ itself attains both infima.
+
+\subsection{The elementary dipole}
+To reverse the construction, we concentrate a full turn of the phase
+in a thin strip along each segment. First take $N=(-1,0)$ and $P=(1,0)$ in
+the plane. Set $h(x)=\eps(1-|x|)$ for $|x|<1$, with $0<\eps<1$, and put
+\[
+v_\eps(x,y)=
+\begin{cases}
+\exp\bigl(\ri\pi(1-y/h(x))\bigr),& |x|<1,\ |y|<h(x),\\
+1,&\text{otherwise}.
+\end{cases}
+\]
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.70\linewidth]{figures/elementary-dipole.pdf}\par
+\medskip
+\includegraphics[width=.96\linewidth]{figures/thin.pdf}
+\caption{Above, the dipole with $\eps=0.42$ makes one clockwise
+turn along each vertical chord from bottom to top. Outside the lozenge
+it equals $1$. The turn along a chord costs $2\pi$ whatever the length of
+the chord, so the energy concentrates on the segment as $\eps\to0$.
+Below, several levels of $v_\eps$ straighten as the
+lozenge narrows. The red path tracks the level $e^{2\pi\ri/5}$.}
+\label{fig:dipole}
+\end{figure}
+
+The traces on the edges of the lozenge $|y|<h(x)$ are $1$. A small
+positive circle about $N$ crosses the lozenge from bottom to top, making
+$v_\eps$ turn clockwise. At $P$ the crossing is reversed
+(Figure~\ref{fig:dipole}). Thus the degrees are $-1$ and $+1$,
+respectively. Inside the lozenge the absolute values of the two partial
+derivatives are $\pi/h$ in the vertical direction and
+$\pi\eps|y|/h^2$ in the horizontal direction, whence
+\[
+\int_{\R^2}|\partial_y v_\eps|=4\pi,\qquad
+\int_{\R^2}|\partial_x v_\eps|=2\pi\eps .
+\]
+Excising small discs at the tips gives no boundary term in the limit
+since $|v_\eps|=1$. Hence $v_\eps\in W^{1,1}_{\rm loc}$, and rescaling to
+a segment of length $\ell$ gives energy between $2\pi\ell$ and
+$(2\pi+\pi\eps)\ell$ (cf.~\cite[Proposition~2.1]{BrezisMironescu2021}).
+The derivative across the segment accounts for the leading cost
+$2\pi\ell$, while the derivative along it contributes an error that tends
+to zero as the strip narrows.
+
+The lower row of Figure~\ref{fig:dipole} gives another way to see the
+limiting cost. For $0<\alpha<2\pi$ the level $v_\eps=e^{\ri\alpha}$ is
+the broken line $y=(1-\alpha/\pi)h(x)$. After rescaling, its length is
+$\ell\sqrt{1+\eps^2(1-\alpha/\pi)^2}$. All these lengths tend uniformly
+to $\ell$, so their integral over the circle tends to $2\pi\ell$.
+
+\begin{samepage}
+\begin{lemma}[Short geodesic dipoles]\label{lem:dipole}
+There exist $C,r_0>0$ such that for every minimizing geodesic $\lambda$
+from $N$ to $P$ of length $\ell<r<r_0$ and $0<\eps<1$, there is
+$v\in W^{1,1}(M;\Sph^1)$ satisfying
+\[
+Jv=\pi(\delta_P-\delta_N),\qquad
+T_v(\omega)=\int_\lambda\omega,\qquad
+\|\rd v\|_{L^1}\le(1+Cr^2)(2\pi+\pi\eps)\ell
+\]
+for every smooth closed form $\omega$.
+\end{lemma}
+\end{samepage}
+
+\begin{proof}
+Take $2r_0$ below a uniform convexity radius, meaning a radius below
+which every geodesic ball of $M$ is strongly convex. In oriented normal coordinates
+at $N$, $\lambda$ is a straight segment. Place the rescaled dipole along
+it in these coordinates and extend by $1$ outside $B_{2r}(N)$, taking $v=1$ if $\ell=0$.
+On this ball the metric differs from the Euclidean one by $O(r^2)$,
+uniformly by compactness \cite{doCarmo1992}, giving the estimate. The
+degrees give the Jacobian. Closed forms are exact on the ball, so there
+is $f\in C^\infty(M)$ with $\rd f=\omega$ near the lozenge. As $j(v)$
+vanishes outside the lozenge,
+$T_v(\omega)=\langle Jv,f\rangle/\pi=f(P)-f(N)=\int_\lambda\omega$.
+\end{proof}
+
+\subsection{Gluing dipoles}
+Dipoles along the pieces of a curve are combined by multiplication. Since
+$j(v_1\cdots v_k)=\sum_{i=1}^kj(v_i)$, multiplication in the target
+becomes addition of the forms $j(v_i)$, and the supporting lozenges need
+not be disjoint.
+
+\begin{lemma}\label{lem:glue}
+For any finite family $\cC$ of oriented Lipschitz curves and any $\eta>0$,
+there exists $w\in W^{1,1}(M;\Sph^1)$ with
+\[
+T_w(\omega)=\int_{\cC}\omega\quad(\rd\omega=0),\qquad
+\|\rd w\|_{L^1}\le 2\pi L(\cC)+\eta .
+\]
+\end{lemma}
+
+\begin{proof}
+Subdivide the curves into pieces of length less than $r<r_0$. Replace
+each piece by the minimizing geodesic $\lambda_j$ with the same endpoints.
+The two paths lie in a common coordinate ball where closed forms are exact,
+so the replacement preserves their integrals and cannot increase length.
+Take the dipoles $v_j$ of Lemma~\ref{lem:dipole} along the $\lambda_j$,
+as in Figure~\ref{fig:gluing}, and put $w=\prod_j v_j$. Then
+$j(w)=\sum_j j(v_j)$, even for overlapping lozenges, so
+\[
+T_w(\omega)=\sum_j\int_{\lambda_j}\omega=\int_{\cC}\omega,\qquad
+\|\rd w\|_{L^1}\le\sum_j\|\rd v_j\|_{L^1}
+\le(1+Cr^2)(2\pi+\pi\eps)L(\cC).
+\]
+Choose $r$ and $\eps$ sufficiently small.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/gluing.pdf}
+\caption{Replace the subarcs by short geodesics and multiply the
+three dipoles supported in the dashed lozenges. At $a$ and $b$ the
+incoming and outgoing charges cancel. On a closed chain every
+charge cancels. The white disc stands for a handle of the surface that
+the chain encircles, so that the chain is not a boundary.}
+\label{fig:gluing}
+\end{figure}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:surface}]
+Let $\cC$ be a connection for $u$ and let $w$ be given by
+Lemma~\ref{lem:glue}. Taking $\omega=\rd f$ there gives $Jw=Ju$, so
+$\Sigma'(u)\le\|\rd w\|_{L^1}$ by \eqref{eq:fixed-jacobian}. If
+$\cC\sim u$, then $w\in\mathcal E(u)$ by Lemma~\ref{lem:class}, so
+$\Sigma(u)\le\|\rd w\|_{L^1}$. Letting $\eta\downarrow0$ gives both upper
+bounds. With the lower bounds above, this proves \eqref{eq:main} with
+infima. For the relaxed problem we may discard all loops and join each
+pair by a minimizing geodesic, leaving only a minimum over permutations.
+
+It remains to show that the constrained infimum $\inf_{\cC\sim u}L(\cC)$
+is attained by geodesic arcs and closed geodesics. Let $(\cC_n)$ be a
+minimizing sequence with $\cC_n\sim u$.
+
+\emph{Bounding the number of loops.} Discard from each $\cC_n$ every loop
+$\gamma$ satisfying $\int_\gamma\omega=0$ for all $\omega\in\Zforms(M)$;
+this preserves $\cC_n\sim u$ and cannot increase length. Every remaining
+loop $\gamma$ has $L(\gamma)\ge 2r_0$: otherwise, picking any $p\in\gamma$,
+every point of $\gamma$ is joined to $p$ along $\gamma$ by a subarc of
+length $<r_0$, so $\gamma\subset B_{r_0}(p)$, where closed $1$-forms are
+exact and hence $\int_\gamma\omega=0$. Since $L(\cC_n)$ is bounded, the
+number of loops in $\cC_n$ is uniformly bounded. As $\Sn$ is finite,
+passing to a subsequence fixes both the permutation and the number $k$ of
+loops.
+
+\emph{Compactness and winding.} Parametrize each of the $m+k$ curves
+$\gamma_{n,j}$ of $\cC_n$ at constant speed on $[0,1]$. Their Lipschitz
+constants equal $L(\gamma_{n,j})\le L(\cC_n)$, so they are uniformly
+bounded. Since $M$ is compact, Arzel\`a--Ascoli yields a subsequence along
+which each $\gamma_{n,j}$ converges uniformly to a Lipschitz curve
+$\gamma_j$, with the same endpoints for arcs and with
+$\gamma_j(0)=\gamma_j(1)$ for loops. Once
+$\sup_{t\in[0,1]}\dist_g(\gamma_{n,j}(t),\gamma_j(t))<r_0$, joining
+$\gamma_{n,j}(t)$ to $\gamma_j(t)$ by the unique minimizing geodesic gives
+a Lipschitz homotopy (relative to the endpoints for arcs) between
+$\gamma_{n,j}$ and $\gamma_j$, preserving integrals of closed $1$-forms.
+Summing over $j$ shows that the limit connection $\cC=\{\gamma_j\}$
+satisfies $\cC\sim u$.
+
+\emph{Minimality and geodesics.} By lower semicontinuity of length under
+uniform convergence,
+$L(\cC)\le\liminf_{n\to\infty}L(\cC_n)=\inf_{\cC'\sim u}L(\cC')$, so $\cC$
+attains the minimum. Moreover, every loop in $\cC$ still has length at
+least $2r_0$. This does not follow from semicontinuity, which bounds the
+lengths of the limits only from above. Rather, by the homotopies of the
+previous step each limit loop has the same integrals of closed forms as
+the loops converging to it. These integrals are not all zero, whereas a
+loop shorter than $2r_0$ lies in a ball $B_{r_0}(p)$, as in the first
+step, and all its integrals of closed forms vanish. Every arc joins distinct
+vortices. Any subarc of $\cC$ of
+length $<r_0$ (including one across the base point of a loop) lies in a
+strongly convex ball $B_{r_0}(p)$ where closed $1$-forms are exact.
+Replacing the subarc by the minimizing geodesic between its endpoints
+therefore preserves $\cC\sim u$ and strictly decreases length unless the
+subarc is already that geodesic up to reparametrization. Minimality forces
+every component of $\cC$ to be a geodesic arc or a closed geodesic up to
+reparametrization.
+\end{proof}
+
+\begin{remark}[Homology and realization]\label{rem:dipole}
+The relative winding of Section~\ref{sec:intro} is a homology class.
+Fix a reference connection $\cC_0$ with the prescribed endpoints and
+let $\cC_*$ be any regular connection from Lemma~\ref{lem:levels}.
+Since $H_1(M;\Z)$ is torsion-free, closed forms distinguish its elements.
+Thus
+\begin{equation}\label{eq:homology}
+h_u=[\cC_*-\cC_0]\in H_1(M;\Z),\qquad
+\cC\sim u\ \Longleftrightarrow\ [\cC-\cC_0]=h_u .
+\end{equation}
+Conversely, any balanced vortex data and any such class can be realized.
+Add oriented loops representing the class to $\cC_0$, apply
+Lemma~\ref{lem:glue}, and take a standard representative by
+Lemma~\ref{lem:density}.
+\end{remark}

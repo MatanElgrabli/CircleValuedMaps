@@ -1,0 +1,238 @@
+\section{General Sobolev maps and rectifiable currents}\label{sec:general}
+
+\subsection{A Jacobian that is not a measure}
+For a general $u\in W^{1,1}(M;\Sph^1)$ the Jacobian may fail to be a
+measure. Here is an example on an oriented surface. Choose disjoint discs
+$D_k$ converging to a point and, in each $D_k$, a dipole $v_k$ as in
+Lemma~\ref{lem:dipole}, equal to $1$ outside $D_k$, with distinct vortices
+$N_k,P_k$ at distance $\ell_k$. For small discs the lemma gives
+$\|\rd v_k\|_{L^1}\le4\pi\ell_k$. If
+$\sum_k\ell_k<\infty$, the partial products $v_1\cdots v_K$ converge in
+$W^{1,1}$ to a map $u$ with
+\[
+\frac{Ju}{\pi}=\sum_{k=1}^\infty(\delta_{P_k}-\delta_{N_k})
+\]
+in the sense of distributions. The series converges on smooth functions
+because $|f(P_k)-f(N_k)|\le\|\rd f\|_{L^\infty}\ell_k$. By
+Lemma~\ref{lem:quantization} a Jacobian that is a measure has finitely
+many atoms, whereas $Ju$ equals $\pi\delta_{P_k}$ near each of the
+infinitely many points $P_k$. Hence $Ju$ is not a measure. The segments
+from $N_k$ to $P_k$ have finite total length, yet no finite family of
+curves has these endpoints. On a simply connected surface every Jacobian
+has this form \cite[Theorem~3]{BMP2005}.
+
+Currents allow us to add connections when their lengths are summable, even
+if the number of endpoints is unbounded. We approximate $u$ by maps $u_n$
+with finitely many vortices and connect the vortices of
+$u_{n+1}\overline{u_n}$.
+
+\subsection{Connections as currents}
+A $1$-current $T$ is a continuous linear functional on smooth $1$-forms,
+with boundary $\partial T(f)=T(\rd f)$ and mass
+$\Mass(T)=\sup_{|\omega|_g\le1}T(\omega)$. An oriented Lipschitz curve
+$\gamma$ from $N$ to $P$ defines the current
+\[
+T_\gamma(\omega)=\int_\gamma\omega,\qquad
+\partial T_\gamma(f)=T_\gamma(\rd f)=f(P)-f(N).
+\]
+Thus $\partial T_\gamma=\delta_P-\delta_N$ records the endpoints and
+vanishes for a closed curve. Moreover $\Mass(T_\gamma)\le L(\gamma)$, with
+equality for a simple arc, while a portion traversed back and forth
+cancels.
+
+To treat oriented and nonorientable surfaces together, let
+$p:\widehat M\to M$ be the identity in the oriented case and the
+orientation cover $\varpi:\widetilde M\to M$ otherwise. Put
+$\widehat u=u\circ p$ and let $s=1$ or $2$
+be the number of sheets. On $\widehat M$ the formula for $T_{\widehat u}$
+extends to all smooth $1$-forms, giving a $1$-current
+\[
+T_{\widehat u}(\omega)=\frac1{2\pi}\int_{\widehat M}j(\widehat u)\wedge\omega,
+\qquad \partial T_{\widehat u}(f)=T_{\widehat u}(\rd f)
+=\langle J\widehat u,f\rangle/\pi .
+\]
+For $s=2$ this current is \emph{anti-invariant}, i.e.,
+$\tau_\#T_{\widehat u}=-T_{\widehat u}$, since $\tau$ reverses orientation
+and $\tau^*j(\widehat u)=j(\widehat u)$. Here $\tau_\#T(\omega)=T(\tau^*\omega)$
+is the image of $T$ under $\tau$. In words, the deck involution takes an
+anti-invariant current to itself with the opposite orientation, just as it
+takes a curve to its partner reversed. The notions used so far translate
+as follows.
+\[
+\begin{array}{lll}
+\text{curves}&\quad&\text{currents}\\[2pt]
+\hline
+\rule{0pt}{2.7ex}\text{an oriented curve}&&\text{a $1$-current }T\\
+\text{its endpoints}&&\text{the boundary }\partial T\\
+\text{length, with multiplicity and cancellation}&&\text{the mass }\Mass(T)\\
+\text{a closed curve}&&\text{a cycle, }\partial T=0\\
+\text{a family of curves}&&\text{a sum of currents}\\
+\text{a paired connection}&&\text{an anti-invariant current}\\
+\text{prescribed winding}&&\text{prescribed values on closed forms}
+\end{array}
+\]
+
+The current $T_{\widehat u}$ records the analytic data of the map. It is
+diffuse, with density $j(\widehat u)\in L^1$, whereas a connection is
+carried by curves. We look for a current of least mass that is carried by
+a rectifiable set and has the same boundary as $T_{\widehat u}$ and, for
+$\Sigma$, the same values on closed forms.
+
+Write $\Rc_1(\widehat M)$ for integer rectifiable $1$-currents of finite
+mass. Such a current integrates forms along a countably rectifiable set
+with a unit tangent and an integer multiplicity, and its mass is the
+integral of the absolute value of the multiplicity with respect to
+$\Hone$. Those with boundary of finite mass are the integral currents
+$\Ic_1(\widehat M)$. We use the standard theory in a smooth isometric
+embedding \cite{Nash1956,Federer1969}. Set
+\begin{equation}\label{eq:classes}
+\begin{aligned}
+\Aclass'(u)&=\{T\in\Rc_1(\widehat M):\partial T=J\widehat u/\pi,\
+                    \tau_\#T=-T\text{ if }s=2\},\\
+\Aclass(u)&=\{T\in\Aclass'(u):T=T_{\widehat u}\text{ on }\Zforms(\widehat M)\}.
+\end{aligned}
+\end{equation}
+Each connection $\cC$ on $\widehat M$ defines a current
+$T_{\cC}(\omega)=\int_{\cC}\omega$ with $\Mass(T_{\cC})\le L(\cC)$.
+Paired connections give anti-invariant currents. In the example above, the
+sum of the currents of the segments from $N_k$ to $P_k$ is integer
+rectifiable but not integral, since its boundary $Ju/\pi$ has infinite
+mass.
+
+\begin{lemma}\label{lem:decomposition}
+Let $T\in\Ic_1(\widehat M)$ be anti-invariant if $s=2$. There is a finite
+connection $\cC$ for the charges $\partial T$, paired if $s=2$, with
+$L(\cC)\le\Mass(T)$ and $T_{\cC}=T$ on $\Zforms(\widehat M)$.
+\end{lemma}
+
+\begin{proof}
+An integral $1$-current decomposes into Lipschitz arcs and loops with
+additivity of the normal mass $\Mass(T)+\Mass(\partial T)$, hence of mass
+and of boundary mass
+\cite[4.2.25]{Federer1969}, \cite[Theorem~5.3]{BonicattoDelNinPasqualetto2022}.
+There are only finitely many arcs, since each contributes two units of
+boundary mass. This gives the desired endpoints when $s=1$.
+
+For $s=2$ we cannot simply divide $T$ by two, which would destroy the
+integer multiplicities. Instead we first cut $T$ into two integral parts
+exchanged up to sign by $\tau$.
+Cover $\widehat M$ by finitely many pairs of balls $B_i,\tau B_i$,
+disjoint within each pair. Allow the radii to vary in small intervals
+preserving these properties. At step $i$, restrict the current remaining
+after the previous pairs to $B_i$ and $\tau B_i$, then subtract both
+restrictions. By slicing \cite[4.3.2]{Federer1969} we can choose each
+radius so the restrictions are integral and the spheres carry no mass
+of the remaining current. Summing the restrictions on the $B_i$ side
+gives $S\in\Ic_1(\widehat M)$ with
+\[
+T=S-\tau_\#S,\qquad \Mass(T)=2\Mass(S).
+\]
+Thus $S$ is an integral half of $T$, and its reversed deck image
+$-\tau_\#S$ is the other half.
+Decompose $S$ as above and adjoin the reversed deck images of all pieces.
+The arcs of $S$ may have endpoints on the spheres, which cancel against
+endpoints of their deck images, so the pieces have to be joined.
+At one point of each orbit of endpoints, match incoming to outgoing arc
+ends as far as possible, and use the reversed matching at its mate. The
+matching is made between individual arc ends, counted with multiplicity,
+so it is unambiguous even where several arcs meet.
+Concatenating leaves precisely the endpoints of $\partial T$ with their
+multiplicities. The resulting paths and loops occur in pairs. Indeed, a
+component carried to itself would induce an orientation-reversing
+isometry of its parameter interval or circle in arclength, hence a fixed
+point of $\tau$.
+
+In either case discard all loops shorter than a fixed convexity radius,
+in pairs when $s=2$. They lie in contractible balls, so their integrals
+of closed forms vanish. The remaining family is finite by summability
+of the lengths.
+\end{proof}
+
+In particular, every anti-invariant integral cycle $Z$ in
+Example~\ref{ex:klein} satisfies $Z(\rd x)=0$ and $Z(\rd y)\in4\pi\Z$,
+since it agrees on closed forms with a paired family of loops.
+
+\subsection{Approximation by finite connections}
+\begin{theorem}[General Sobolev maps]\label{thm:mass}
+For every $u\in W^{1,1}(M;\Sph^1)$,
+\begin{equation}\label{eq:mass}
+\Sigma(u)=\frac{2\pi}{s}\min_{T\in\Aclass(u)}\Mass(T),\qquad
+\Sigma'(u)=\frac{2\pi}{s}\min_{T\in\Aclass'(u)}\Mass(T).
+\end{equation}
+Moreover, the infimum over smooth factors in \eqref{eq:energies} is
+attained: there is $v\in C^\infty(M;\Sph^1)$ with
+$\Sigma(u\overline v)=\Sigma'(u)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. Finitely many vortices.}
+When $J\widehat u$ is a measure, the currents in $\Aclass'(u)$ have
+boundary of finite mass, so they are integral.
+Lemma~\ref{lem:decomposition} and
+$\Mass(T_{\cC})\le L(\cC)$ identify the two mass minima with the length
+minima in Theorem~\ref{thm:surface} or~\ref{thm:nonorientable}.
+For a minimizing current no positive length can be discarded in the
+lemma, so the resulting geodesic connection represents the current itself.
+
+\emph{Step 2. Approximation and summable corrections.}
+In general choose $u_n\to u$ strongly in $W^{1,1}$ and almost everywhere
+on $M$, with each $u_n$ smooth off a finite set
+\cite[Theorem~10.3$'$, p.~422, and Section~14.6.2]{BrezisMironescu2021}.
+Then $j(u_n)\to j(u)$ in $L^1$, since
+$|j(u_n)-j(u)|\le|\rd u_n-\rd u|+|u_n-u|\,|\rd u|$.
+Pass to a subsequence with
+$\sum_n\|j(u_{n+1})-j(u_n)\|_{L^1}<\infty$.
+For $w_n=u_{n+1}\overline{u_n}$ the finite case gives a minimizing
+connection current $C_n\in\Aclass(w_n)$ with
+\[
+\Mass(C_n)=\frac{s}{2\pi}\Sigma(w_n)
+\le\frac{s}{2\pi}\|j(u_{n+1})-j(u_n)\|_{L^1}.
+\]
+Thus $R_n=\sum_{k\ge n}C_k$ has mass tending to zero and is integer
+rectifiable. Indeed, orient the countable union of the curves measurably,
+using the common tangent line almost everywhere on overlaps. The sum of
+absolute multiplicities is integrable, so the signed multiplicities
+add to an integer almost everywhere. Telescoping gives
+\[
+R_n=T_{\widehat u}-T_{\widehat u_n}\quad\text{on }\Zforms(\widehat M).
+\]
+Testing on exact forms gives the boundary identity as well. Since the
+symmetry for $s=2$ passes to the sum, we obtain
+\[
+\Aclass(u)=\Aclass(u_n)+R_n,\qquad
+\Aclass'(u)=\Aclass'(u_n)+R_n .
+\]
+Both inclusions hold because the conditions defining the classes are
+affine: adding $R_n$ takes the classes of $u_n$ into those of $u$, and
+subtracting it takes them back.
+The corresponding mass infima differ by at most $\Mass(R_n)$.
+Both energies change by at most $\|j(u)-j(u_n)\|_{L^1}$ by
+\eqref{eq:energies}. Passing to the limit proves \eqref{eq:mass} with infima.
+
+\emph{Step 3. Existence of a mass minimizer.}
+Fix $T_0\in\Aclass(u)$ and let $T_i$ be a minimizing sequence in either
+class. Compactness cannot be applied to the $T_i$ themselves, because
+their boundary $J\widehat u/\pi$ may have infinite mass. The differences
+$T_i-T_0$, however, have no boundary. They are integral cycles of bounded
+mass, and
+Federer--Fleming compactness
+\cite[4.2.17]{Federer1969} gives a subsequence converging weakly to an
+integral cycle $Z$. The constraints on the differences pass to the weak
+limit: $Z$ is anti-invariant if $s=2$, and it vanishes on closed forms when
+the sequence lies in $\Aclass(u)$. Hence $T_0+Z$ lies in the same class,
+and lower semicontinuity of mass makes it a minimizer.
+
+\emph{Step 4. Attainment by a smooth factor.}
+Finally let $T_*$ minimize in $\Aclass'(u)$. Apply
+Lemma~\ref{lem:decomposition} to $T_0-T_*$ to obtain closed curves.
+Gluing dipoles along them by Lemma~\ref{lem:glue}, in pairs as in
+Section~\ref{sec:nonorientable} when $s=2$, gives a map $q$ on $M$ with
+$T_{\widehat q}=T_0-T_*$ on closed forms. Its local Jacobians vanish,
+so $q=v e^{\ri\varphi}$ for a smooth circle-valued $v$ and a real
+Sobolev phase $\varphi$ by Lemma~\ref{lem:class}. The phase does not
+contribute on closed forms, so there $T_{\widehat v}=T_0-T_*$, and
+$T_0=T_{\widehat u}$ by the choice of $T_0$. Thus $T_*$ agrees on closed
+forms with the current of $u\overline v$, whose Jacobian is that of $u$.
+Hence $T_*\in\Aclass(u\overline v)$, and \eqref{eq:mass} gives
+$\Sigma(u\overline v)\le\frac{2\pi}s\Mass(T_*)=\Sigma'(u)\le\Sigma(u\overline v)$.
+\end{proof}

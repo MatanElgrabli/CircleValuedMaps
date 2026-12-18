@@ -1,0 +1,424 @@
+\section{Flat tori and lattice matchings}\label{sec:explicit}
+
+On a flat torus the winding of a connection is a vector, the sum of the
+displacements of its curves, and Theorem~\ref{thm:surface} becomes a
+matching problem with lattice translations.
+
+\subsection{Displacements and the flux bound}\label{sec:torus}
+Let $\Lambda\subset\R^2$ be a lattice and $\T^2=\R^2/\Lambda$ be the
+corresponding flat torus, with $j(u)=j_1\rd x+j_2\rd y$ in Euclidean
+coordinates. The forms $\rd x,\rd y$ represent a basis of
+$H^1_{\mathrm{dR}}(\T^2)$, and their integrals along a curve are the
+components of its displacement, the endpoint minus the starting point of any
+lift to $\R^2$. By \eqref{eq:winding}, a connection $\cC$ for $u$ therefore
+satisfies $\cC\sim u$ if and only if the displacements of its curves sum to
+\begin{equation}\label{eq:b}
+b=\bigl(T_u(\rd x),T_u(\rd y)\bigr)
+=\frac1{2\pi}\int_{\T^2}(-j_2,j_1)\dd x\dd y.
+\end{equation}
+This integral does not change when $j(u)$ is replaced by $j(u)-\rd\varphi$
+with $\varphi\in W^{1,1}(\T^2;\R)$, because the partial derivatives of a
+periodic function have zero mean. Since the norm of an integral is at most
+the integral of the norm, $\|j(u)-\rd\varphi\|_{L^1}\ge2\pi|b|$, and
+\eqref{eq:energies} gives the flux bound $\Sigma(u)\ge 2\pi|b|$. For
+$b\ne0$ this is \eqref{eq:closed-bound} with the constant form
+$\omega=(b_1\rd x+b_2\rd y)/|b|$, where $b=(b_1,b_2)$.
+
+For the charges in \eqref{eq:vortices}, choose arbitrary lifts
+$p_i,n_i\in\R^2$ of $P_i,N_i$ and set
+\begin{equation}\label{eq:K}
+s=\sum_{i=1}^m(p_i-n_i),\qquad \mu_u=b-s.
+\end{equation}
+Let $\cC$ be a connection for $u$. Its path from $N_{\sigma(i)}$ to $P_i$
+lifts to a path from $n_{\sigma(i)}$ to $p_i+\mu_i$ for some
+$\mu_i\in\Lambda$, and its closed curves have displacements in $\Lambda$,
+with sum $\nu$. Since $\sum_i(p_i-n_{\sigma(i)})=s$, the displacements of the
+curves of $\cC$ sum to $s+\sum_i\mu_i+\nu$, and therefore
+\begin{equation}\label{eq:displacement}
+\cC\sim u\quad\Longleftrightarrow\quad\sum_{i=1}^m\mu_i+\nu=\mu_u .
+\end{equation}
+Connections $\cC\sim u$ exist by Theorem~\ref{thm:surface}, so
+$\mu_u\in\Lambda$. The vector $\mu_u$ depends on the lifts, but the
+criterion \eqref{eq:displacement} does not. If $p_i$ and $n_i$ are
+replaced by $p_i+\kappa_i$ and $n_i+\kappa_i'$ with
+$\kappa_i,\kappa_i'\in\Lambda$, then the same path of $\cC$ has
+$\mu_i-\kappa_i+\kappa'_{\sigma(i)}$ in place of $\mu_i$, so both
+$\sum_i\mu_i$ and $\mu_u$ decrease by $\sum_i(\kappa_i-\kappa_i')$, and the
+vectors $p_i-n_{\sigma(i)}+\mu_i$ are unchanged. For fixed lifts $\mu_u$ is
+constant on $\mathcal{E}(u)$, whose maps have the vortices of $u$ and the
+same $b$ by Lemma~\ref{lem:class}.
+
+\subsection{The lattice formula}
+\begin{theorem}[Flat tori]\label{thm:torus}
+On $\T^2=\R^2/\Lambda$, suppose $Ju$ is a measure. If $m\ge1$, then
+\begin{equation}\label{eq:lattice}
+\frac{\Sigma(u)}{2\pi}
+=\min_{\substack{\sigma\in\Sn,\ \mu_i\in\Lambda\\ \sum_{i=1}^m\mu_i=\mu_u}}
+\sum_{i=1}^m|p_i-n_{\sigma(i)}+\mu_i|,
+\end{equation}
+and omitting $\sum_i\mu_i=\mu_u$ gives $\Sigma'(u)/(2\pi)$.
+If $m=0$, then $\Sigma(u)=2\pi|b|$ and $\Sigma'(u)=0$.
+\end{theorem}
+
+\begin{proof}
+Let $\cC\sim u$, with $\sigma$, $\mu_i$ and $\nu$ as in
+\eqref{eq:displacement}. The length of a curve is at least the norm of its
+displacement. Applying this to each path of $\cC$ and, together with the
+triangle inequality, to its closed curves gives
+\[
+L(\cC)\ge\sum_{i=1}^m|p_i-n_{\sigma(i)}+\mu_i|+|\nu| .
+\]
+If $m\ge1$, the triangle inequality bounds the right-hand side from below by
+the sum in \eqref{eq:lattice} with $\mu_1+\nu$ in place of $\mu_1$, and
+these lattice vectors sum to $\mu_u$ by \eqref{eq:displacement}. Conversely,
+for any $\sigma$ and $\mu_i$ as in \eqref{eq:lattice}, the projected segments
+from $n_{\sigma(i)}$ to $p_i+\mu_i$ form a connection without closed curves.
+It carries the winding of $u$ by \eqref{eq:displacement}, and its length is
+the sum in \eqref{eq:lattice}. By Theorem~\ref{thm:surface},
+$\Sigma(u)/(2\pi)$ is therefore the infimum of these sums. The infimum is
+attained because only finitely many choices of $\sigma$ and $\mu_i$ give a
+sum below a given bound.
+
+Without the constraint each $\mu_i$ can be chosen separately, and the
+minimum of $|p_i-n_{\sigma(i)}+\mu_i|$ over $\mu_i\in\Lambda$ is
+$\dist_g(N_{\sigma(i)},P_i)$, the least distance between lifts of the two
+points. The unconstrained minimum is therefore $\Sigma'(u)/(2\pi)$ by
+\eqref{eq:main}.
+
+If $m=0$, then $s=0$ and $\nu=b$ by \eqref{eq:displacement}, so the
+displayed inequality reads $L(\cC)\ge|b|$. Equality holds for the projected
+segment from $0$ to $b\in\Lambda$, which is a closed curve, so
+$\Sigma(u)=2\pi|b|$ by Theorem~\ref{thm:surface}. The empty connection gives
+$\Sigma'(u)=0$.
+\end{proof}
+
+In two cases the flux bound is an equality. For $m=1$ the constraint
+forces $\mu_1=\mu_u$, so
+$\Sigma(u)=2\pi|p_1-n_1+\mu_u|=2\pi|b|$, as in Figure~\ref{fig:cut}. For
+$m=0$ take the square torus $\R^2/(2\pi\Z)^2$ and $u=e^{\ri(D_1x+D_2y)}$
+with integers $(D_1,D_2)\ne(0,0)$. Then $j(u)=D_1\rd x+D_2\rd y$, so
+$b=2\pi(-D_2,D_1)$ by \eqref{eq:b} and
+$\Sigma(u)=2\pi|b|=4\pi^2\sqrt{D_1^2+D_2^2}=\|\rd u\|_{L^1}$. A minimizing
+connection is a closed level-set geodesic in direction $(-D_2,D_1)$
+traversed $\gcd(|D_1|,|D_2|)$ times, and $u$ itself attains the infimum
+$\Sigma(u)$. With one vortex pair this is no longer the case.
+
+\begin{remark}[A shortest connection need not give a minimizing map]\label{rem:nonattain}
+For $m=1$ the minimum over connections is attained by a segment, but the
+infimum $\Sigma(u)$ over $\mathcal E(u)$ is not attained. Here $b\ne0$,
+since $b=p_1-n_1+\mu_u$ joins a lift of $N$ to a lift of $P$. Suppose that
+$w\in\mathcal E(u)$ had $\|\rd w\|_{L^1}=2\pi|b|$. Write
+$j(w)=j_1\rd x+j_2\rd y$ and $\xi=(-j_2,j_1)$. Then
+$\int_{\T^2}\xi=2\pi b$ by \eqref{eq:b} and Lemma~\ref{lem:class}, while
+$\int_{\T^2}|\xi|=\|\rd w\|_{L^1}=2\pi|b|$. Equality in the triangle
+inequality forces $\xi=|\xi|e$ almost everywhere, where $e=b/|b|$. Hence
+$j(w)\wedge\rd f=|\xi|\,\partial_ef\,\rd x\wedge\rd y$ for smooth $f$, with
+$\partial_e$ the derivative in the direction $e$, and testing
+$Jw=\pi(\delta_P-\delta_N)$ with $f$ gives
+\[
+\int_{\T^2}|\xi|\,\partial_ef\dd x\dd y=2\pi\bigl(f(P)-f(N)\bigr).
+\]
+Choose $f_\eps$ equal to $1$ at $P$ and supported in a rectangle about $P$
+that avoids $N$, of fixed length in the direction $e$ and of width $\eps$
+across it, with $|\partial_ef_\eps|\le C$. The right side is $2\pi$, while
+the left side is at most $C$ times the integral of $|\xi|$ over the
+rectangle, which tends to zero with $\eps$. This is a contradiction.
+
+Nor is the infimum over maps in \eqref{eq:fixed-jacobian} attained. A map
+$w$ with $Jw=Ju$ and $\|\rd w\|_{L^1}=\Sigma'(u)$ lies in
+$\mathcal E(u\overline v)$ for some smooth $v$ by Lemma~\ref{lem:class},
+and it would attain $\Sigma(u\overline v)$, where $u\overline v$ again has
+one vortex pair. Compare \cite[Theorem~3]{BM2018}, where the
+infimum is not attained in a simply connected planar domain when the
+minimal connections cover a set of measure zero. On the sphere, by
+contrast, the levels of the map of Figure~\ref{fig:levels} are minimal
+connections that sweep out the whole surface, and that map attains its
+infimum.
+\end{remark}
+
+\subsection{The winding from edge degrees}
+When $u$ is continuous off a finite set $F\supseteq A$, choose a positively oriented
+lattice basis $\lambda_1,\lambda_2$ of $\Lambda$ and $x_0\in\R^2$ so that the
+boundary of the fundamental parallelogram
+$Q=\{x_0+t_1\lambda_1+t_2\lambda_2:0\le t_1,t_2\le1\}$ avoids the lifts of $F$.
+Taking $p_i,n_i$ in the interior of $Q$ and writing $D_1,D_2\in\Z$ for the
+degrees of $u$ along the bottom and left edges $t_1\mapsto x_0+t_1\lambda_1$
+and $t_2\mapsto x_0+t_2\lambda_2$, we have
+\begin{equation}\label{eq:flux}
+\mu_u=-D_2\lambda_1+D_1\lambda_2.
+\end{equation}
+Indeed, pull $u$ back to $\tilde u(t_1,t_2)=u(x_0+t_1\lambda_1+t_2\lambda_2)$
+on $\R^2/\Z^2$, with $j(\tilde u)=\tilde j_1\rd t_1+\tilde j_2\rd t_2$, and
+let $(t_{a,1},t_{a,2})\in(0,1)^2$ be the coordinates of the lift of $a\in A$
+in $Q$. This change of variables preserves orientation and pulls
+$(\rd x,\rd y)$ back to $\lambda_1\rd t_1+\lambda_2\rd t_2$, so
+$J\tilde u/\pi=\sum_{a\in A}d_a\delta_{(t_{a,1},t_{a,2})}$ and
+$b=T_{\tilde u}(\rd t_1)\lambda_1+T_{\tilde u}(\rd t_2)\lambda_2$.
+
+By Fubini's theorem, $T_{\tilde u}(\rd t_2)=\int_0^1I_1(t_2)\dd t_2$ with
+$I_1(t_2)=\frac1{2\pi}\int_0^1\tilde j_1(t_1,t_2)\dd t_1$. As in the proof of
+Lemma~\ref{lem:quantization}, for almost every $t_2$ the number $I_1(t_2)$ is
+the degree of $\tilde u$ on the circle $t_1\mapsto(t_1,t_2)$. For $t_2$ near
+$0$ this circle is homotopic to the bottom edge within the set where
+$\tilde u$ is continuous, so $I_1=D_1$ almost everywhere near $0$. Let $f$
+be a smooth $1$-periodic function of $t_2$ alone. Then
+$j(\tilde u)\wedge\rd f=\tilde j_1f'\,\rd t_1\wedge\rd t_2$, so testing
+$J\tilde u$ with $f$ gives $\int_0^1I_1f'\dd t_2=\sum_a d_af(t_{a,2})$. Thus
+the distributional derivative of $I_1$ is $-\sum_a d_a\delta_{t_{a,2}}$.
+Starting from the value $D_1$ near $0$, we get
+$I_1(t_2)=D_1-\sum_{t_{a,2}<t_2}d_a$ for almost every $t_2\in(0,1)$.
+Integrating over $(0,1)$ and using $\sum_a d_a=0$ gives
+$T_{\tilde u}(\rd t_2)=D_1+\sum_a d_at_{a,2}$.
+
+For $I_2(t_1)=\frac1{2\pi}\int_0^1\tilde j_2(t_1,t_2)\dd t_2$ the identity
+$\rd t_2\wedge\rd t_1=-\rd t_1\wedge\rd t_2$ reverses two signs, namely
+$T_{\tilde u}(\rd t_1)=-\int_0^1I_2(t_1)\dd t_1$ and
+$\int_0^1I_2f'\dd t_1=-\sum_a d_af(t_{a,1})$ for $f$ a function of $t_1$
+alone. The same argument then gives $I_2(t_1)=D_2+\sum_{t_{a,1}<t_1}d_a$ for
+almost every $t_1\in(0,1)$ and
+$T_{\tilde u}(\rd t_1)=-D_2+\sum_a d_at_{a,1}$. Therefore
+\[
+b=-D_2\lambda_1+D_1\lambda_2+\sum_{a\in A}d_a(t_{a,1}\lambda_1+t_{a,2}\lambda_2).
+\]
+By $\sum_a d_a=0$ and the choice of the lifts $p_i,n_i$, the last sum equals
+$\sum_a d_a(x_0+t_{a,1}\lambda_1+t_{a,2}\lambda_2)=s$, which proves
+\eqref{eq:flux}.
+
+On the square torus $\R^2/(2\pi\Z)^2$ with
+$\lambda_1=(2\pi,0)$ and $\lambda_2=(0,2\pi)$, \eqref{eq:flux} reads
+$\mu_u=2\pi(-D_2,D_1)$, in agreement with the vortex-free maps
+$e^{\ri(D_1x+D_2y)}$ above.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.53\linewidth]{figures/matching.pdf}
+\caption{Winding changes the optimal pairing. The dashed segments
+join nearest partners. The red arcs carry the prescribed winding.
+Both run upwards, with the right arc crossing the identified horizontal
+edges. Their total length $2\pi$ equals $|b|$, so they attain the flux
+bound. The shading gives an argument of $u$ with jumps along the red
+arcs.}
+\label{fig:matching}
+\end{figure}
+
+\begin{example}[A change of pairing]\label{ex:pairing}
+On $\R^2/(2\pi\Z)^2$, place vortices at the corners of a rectangle of width
+$4\pi/5$ and height $\pi$, with equal signs at opposite corners
+(Figure~\ref{fig:matching}). Horizontal neighbours are at distance $4\pi/5$
+and vertical neighbours at distance $\pi$, so the horizontal matching is the
+shorter one and \eqref{eq:main} gives $\Sigma'(u)=16\pi^2/5$. With all four
+lifts in this rectangle, $s=0$. Choose $u$ with $\mu_u=(0,2\pi)$ by
+Remark~\ref{rem:dipole}, so $b=(0,2\pi)$. The two upward vertical arcs have
+displacement $(0,\pi)$ each, so they carry the winding of $u$, and their
+combined length $2\pi=|b|$ attains the flux bound. Hence $\Sigma(u)=4\pi^2$.
+
+Choose instead $u$ with $\mu_u=0$, so $b=0$. The two arcs of the
+horizontal matching have displacements $(\pm4\pi/5,0)$, which cancel, so
+this matching carries the winding of $u$ and
+$\Sigma(u)=\Sigma'(u)=16\pi^2/5$. Thus the flux bound, here $2\pi|b|=0$,
+does not determine the energy when there are several pairs, and changing
+the winding changes which vortices are optimally paired.
+\end{example}
+
+\section{Universal covers and the necessity of closed components}\label{sec:cover}
+
+On a flat torus a curve from $N$ to $P$ is described by the lift of its
+endpoint, and the possible lifts differ by lattice vectors. On a general
+surface the universal cover plays the role of the plane and the deck group
+that of the lattice.
+
+\subsection{The universal cover}
+Let $X\to M$ be the universal cover with the lifted metric $d_X$ and deck group
+$G$. For $g\in G$ let $[g]\in H_1(M;\Z)$ be the class of the projection of a
+path from $x$ to $gx$. It does not depend on $x$ or on the path, and
+$g\mapsto[g]$ is the abelianization of $G$
+\cite[Theorem~2A.1]{Hatcher2002}. Set $\ell(g)=\inf_{x\in X}d_X(x,gx)$,
+the translation length of $g$. These objects correspond to those of
+Section~\ref{sec:explicit} as follows.
+\[
+\begin{array}{lll}
+\text{flat torus }\R^2/\Lambda&\quad&\text{closed surface }M\\[2pt]
+\hline
+\rule{0pt}{2.7ex}\text{the plane }\R^2&&\text{the universal cover }X\\
+\text{the lattice }\Lambda&&\text{the deck group }G\\
+\text{a lattice vector }\mu&&\text{a deck transformation }g\\
+\text{its length }|\mu|&&\text{its translation length }\ell(g)\\
+\text{a sum of lattice vectors}&&\text{a sum of classes }[g]\in H_1(M;\Z)
+\end{array}
+\]
+
+Fix lifts $\tilde n_i,\tilde p_i\in X$ of $N_i,P_i$ and take as
+reference $\cC_0$ in \eqref{eq:homology} the projected paths from $\tilde n_i$
+to $\tilde p_i$ (empty if $m=0$). Permuting the starting points does not alter
+the class $h_u$. Indeed, every $\omega\in\Zforms(M)$ pulls back to $\rd F$
+for a smooth function $F$ on the simply connected surface $X$, so its
+integral over the projected paths from $\tilde n_{\sigma(i)}$ to
+$\tilde p_i$ is $\sum_i(F(\tilde p_i)-F(\tilde n_{\sigma(i)}))$, which is
+independent of $\sigma\in\Sn$. Two such references thus differ by a cycle on
+which all closed forms integrate to zero. This cycle is null-homologous,
+since closed forms distinguish the elements of $H_1(M;\Z)$
+(Remark~\ref{rem:dipole}).
+
+\begin{proposition}\label{prop:cover}
+Suppose $Ju$ is a measure. For every $m\ge0$,
+\[
+\frac{\Sigma(u)}{2\pi}
+=\min\left\{\sum_{i=1}^m d_X(\tilde n_{\sigma(i)},g_i\tilde p_i)
++\sum_{r=1}^q\ell(h_r)\right\},
+\]
+where the minimum runs over $\sigma\in\Sn$, integers $q\ge0$, and
+$g_i,h_r\in G$ satisfying $\sum_{i=1}^m[g_i]+\sum_{r=1}^q[h_r]=h_u$.
+\end{proposition}
+
+\begin{proof}
+Let $\cC$ be a connection for $u$. By the preceding paragraph we may take
+the paths of $\cC_0$ to run from $\tilde n_{\sigma(i)}$ to $\tilde p_i$,
+where $\sigma$ is the permutation of $\cC$. The path of $\cC$ from
+$N_{\sigma(i)}$ to $P_i$ lifts to a path from $\tilde n_{\sigma(i)}$ to
+$g_i\tilde p_i$ for a unique $g_i\in G$. With $\omega$ and $F$ as above, the
+integral of $\omega$ along it minus that along the $i$th path of $\cC_0$ is
+$F(g_i\tilde p_i)-F(\tilde p_i)$, which is the integral of $\omega$ over the
+class $[g_i]$ by its definition. Likewise, the $r$th closed
+curve of $\cC$ lifts to a path from some $x_r$ to $h_rx_r$ with $h_r\in G$,
+and the integral of $\omega$ along it is the integral over $[h_r]$.
+The classes $[\cC-\cC_0]$ and $\sum_i[g_i]+\sum_r[h_r]$ thus have
+the same integrals of closed forms, so they coincide, and by
+\eqref{eq:homology} the constraint in the proposition is equivalent to
+$\cC\sim u$. Moreover, a curve has the length of its lift, so $L(\cC)$ is at
+least the corresponding sum in the proposition.
+
+Conversely, given $\sigma$, $g_i$ and $h_r$ satisfying the constraint,
+project minimizing geodesics of the complete surface $X$ from
+$\tilde n_{\sigma(i)}$ to $g_i\tilde p_i$, and from points $x_r$ to $h_rx_r$
+with $d_X(x_r,h_rx_r)$ arbitrarily close to $\ell(h_r)$. This gives
+connections $\cC\sim u$ whose lengths approach the sum in the proposition.
+Hence the infimum of these sums is $\min_{\cC\sim u}L(\cC)=\Sigma(u)/(2\pi)$
+by Theorem~\ref{thm:surface}, and it is attained by the sum obtained from a
+minimizing connection.
+\end{proof}
+
+On a flat torus $G=\Lambda$ acts on $X=\R^2$ by translations, the class
+$[\mu]$ is the vector $\mu$ itself and $\ell(\mu)=|\mu|$. The proposition
+then reduces to Theorem~\ref{thm:torus}, where for $m\ge1$ the closed
+curves are absorbed into an arc by the triangle inequality.
+
+\subsection{A hyperbolic surface of genus two}
+\begin{example}[A closed component is necessary]\label{ex:genus2}
+On a flat torus every deck transformation has constant displacement, allowing
+one arc to absorb all loops when $m\ge1$. In negative curvature this fails.
+Going around a handle can be much cheaper along a closed geodesic far from
+the vortices than along any arc that joins them. On a closed hyperbolic
+surface of curvature $-1$, each $g\in G\setminus\{1\}$ attains $\ell(g)$ only
+along its axis, with $2\cosh(\ell(g)/2)=|\operatorname{tr}g|$ for a
+determinant-one representative \cite[Chapter~7]{Beardon1983}.
+
+In the Poincar\'e disc with metric $2|\rd z|/(1-|z|^2)$, take the regular
+octagon $O$ centred at $0$ with interior angles $\pi/4$ and one side centred on
+the positive real axis (Figure~\ref{fig:octagon}). For $k=1,2,3,4$, let $s_k$
+be the orientation-preserving isometry matching the clockwise-arrowed side
+labelled $k$ to the counterclockwise-arrowed side labelled $k$, taking $O$ to
+its neighbour across the latter. Around $\partial O$ the pairings form a
+product of two commutators and identify all eight vertices with total angle
+$2\pi$, giving a closed surface $M$ of genus two for which
+$[s_1],\dots,[s_4]$ form a basis of $H_1(M;\Z)\simeq\Z^4$
+\cite{Beardon1983,Hatcher2002}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.515\linewidth]{figures/octagon.pdf}
+\caption{A vortex pair and one turn across a collar on a genus-two
+surface. Identify equally numbered sides along their arrows. The short
+red segment joins the vortices. The longer red curve closes through
+the sides labelled $1$ and carries $h_u=[s_1]$.}
+\label{fig:octagon}
+\end{figure}
+
+Let $u$ have one vortex pair with lifts $\tilde n_1=-1/12$ and
+$\tilde p_1=1/12$, joined by the central segment of length
+$\delta=2\log(13/11)$, and the class $h_u=[s_1]$ relative to this
+segment. Such a map exists by Remark~\ref{rem:dipole}. The triangle formed by
+$0$, a vertex, and an adjacent side midpoint has a right angle at the
+midpoint and angles $\pi/8$ at $0$ and at the vertex. Its side from $0$ to
+the midpoint has length $\rho$, the inradius of $O$, so
+$\cosh\rho=\cos(\pi/8)/\sin(\pi/8)=1+\sqrt2$ by hyperbolic trigonometry
+\cite[Chapter~7]{Beardon1983}.
+
+Consider a connection $\cC\sim u$ whose arc lifts to a path from
+$\tilde n_1$ to $g_1\tilde p_1$ with $g_1\ne1$. The open discs of radius
+$\rho$ about $0$ and $g_10$ lie in the interiors of $O$ and $g_1O$, which are
+disjoint because $O$ is a fundamental polygon for $G$. Hence
+$d_X(0,g_10)\ge2\rho$. Since $\tilde n_1$ and $\tilde p_1$ lie at distance
+$\delta/2$ from $0$, the triangle inequality gives
+\[
+L(\cC)\ge d_X(\tilde n_1,g_1\tilde p_1)\ge d_X(0,g_1 0)-\delta\ge 2\rho-\delta.
+\]
+By contrast, $s_1$ is the rotation by $\pi/2$ about $0$ followed by the
+translation of length $2\rho$ along the real axis towards $1$. Indeed, the
+rotation takes the upper side labelled $1$ to the side centred on the
+negative real axis, and the translation takes that side to the opposite one
+and $O$ to its neighbour across it. In $\mathrm{PSU}(1,1)$ the rotation is
+represented by the diagonal matrix with entries $e^{\pm\ri\pi/4}$, and the
+translation by the matrix with diagonal entries $\cosh\rho$ and off-diagonal
+entries $\sinh\rho$. Their product, the matrix of $s_1$, has diagonal entries
+$e^{\pm\ri\pi/4}\cosh\rho$ and trace $\sqrt2\cosh\rho$, whence
+\[
+\cosh(\ell(s_1)/2)=\frac{\cosh\rho}{\sqrt2}
+<e^{-\delta}\cosh\rho<\cosh(\rho-\delta).
+\]
+The first inequality holds because $e^{-\delta}=(11/13)^2>1/\sqrt2$, and the
+second because
+$\cosh(\rho-\delta)-e^{-\delta}\cosh\rho=e^{-\rho}\sinh\delta>0$. Since
+$e^{\delta}<2<\cosh\rho$, we have $\rho>\delta$, and the monotonicity of
+$\cosh$ on $[0,\infty)$ gives $\ell(s_1)<2\rho-2\delta$. Numerically,
+$\delta\approx0.334$, $\rho\approx1.529$ and $\ell(s_1)\approx2.257$. Thus
+the central segment plus one period of the projected axis of $s_1$ has
+length $\delta+\ell(s_1)\approx2.591$, less than
+$2\rho-\delta\approx2.723$. It carries the winding of $u$, as $g_1=1$
+and $h_1=s_1$ satisfy the constraint of Proposition~\ref{prop:cover}. Every
+minimizing connection for $\Sigma(u)$ therefore has $g_1=1$. Its closed
+curves then carry the class $[s_1]\ne0$, so it contains a closed
+geodesic.
+\end{example}
+
+The class $\mathcal E(u)$ of this example also contains maps built on
+other connections. Let $\gamma$ be an arc from $N_1$ to $P_1$ that leaves
+$O$ through the side labelled $1$ on the positive real axis and returns
+through the other side labelled $1$, without meeting $\partial O$ elsewhere.
+Its lift from $\tilde n_1$ then ends at $s_1\tilde p_1$, because $s_1O$ is
+the neighbour of $O$ across the first of these sides. Then
+$[\gamma-\cC_0]=[s_1]=h_u$ by the proof of
+Proposition~\ref{prop:cover}, so by \eqref{eq:homology} the single arc
+$\gamma$ is a connection carrying the winding of $u$. Let $w$ be a map
+given by
+Lemma~\ref{lem:glue} for this arc. Then
+$T_w(\omega)=\int_\gamma\omega=T_u(\omega)$ for every closed form $\omega$,
+so $w\in\mathcal E(u)$ by Lemma~\ref{lem:class} and $\Sigma(w)=\Sigma(u)$,
+although $\gamma$ is longer than the connection of
+Example~\ref{ex:genus2}. Figure~\ref{fig:classes} shows $u$ and such a map
+$w$, each with an argument that jumps across its connection, and
+Figure~\ref{fig:genus2-3d} shows the same two connections on a genus-two
+surface in space.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/classes.pdf}
+\caption{Two maps in the same class on the surface of
+Figure~\ref{fig:octagon}. Left, the map $u$ of Example~\ref{ex:genus2},
+with the short segment and the closed geodesic used there. Right, a map
+$w\in\mathcal{E}(u)$ whose argument jumps only across one arc from $N_1$
+to $P_1$ through the sides labelled~$1$. Both connections carry the
+winding of $u$, although the second is longer. Lengths are hyperbolic.}
+\label{fig:classes}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/genus2-3d.pdf}
+\caption{The connections of Figure~\ref{fig:classes} on a genus-two
+surface in space, drawn up to homeomorphism; hidden parts are dashed. The
+closed curve around the left handle plays the role of the axis of $s_1$.
+The arc of $w$ turns once around the same handle, so the two connections
+differ by a boundary. The drawing shows the topology only, and lengths
+refer to the hyperbolic metric of Figure~\ref{fig:octagon}.}
+\label{fig:genus2-3d}
+\end{figure}

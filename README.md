@@ -3,7 +3,7 @@
 - `paper/` holds the paper: `main.tex` with the sections `geometry.tex`, `explicit.tex`,
   `nonorientable.tex` and `general.tex`, and the compiled `main.pdf`. Build it with
   `latexmk -pdf main.tex` in that folder. `main-nofigures.pdf` is the same paper without
-  figures; regenerate it with `python3 nofigures.py && latexmk -pdf main-nofigures.tex`.
+  figures or tables; regenerate it with `python3 nofigures.py && latexmk -pdf main-nofigures.tex`.
 - `paper/figures/` holds the figures and the Python scripts that draw them (NumPy and
   Matplotlib; `classes.py` also needs SciPy). Run a script from that folder, for example
   `python3 classes.py`; each one writes the PDF of the same name.

@@ -100,8 +100,8 @@ surface in space.""", r"""Example~\ref{ex:genus2}."""),
     # the correspondence tables, in Sections 4 and 6, said in words
     (TABLE_FLAT, r"""Here $X$, $G$, a deck transformation $g$, its translation length $\ell(g)$
 and a sum of classes $[g]\in H_1(M;\Z)$ play the roles of the plane, the
-lattice, a lattice vector, its length and a sum of lattice vectors in
-Section~\ref{sec:explicit}.
+lattice, a lattice vector, its length and a sum of lattice vectors for the
+flat torus.
 """),
     (TABLE_CURRENTS, r"""In this language an oriented curve becomes a $1$-current $T$, its endpoints
 the boundary $\partial T$, its length (with multiplicity and cancellation)
